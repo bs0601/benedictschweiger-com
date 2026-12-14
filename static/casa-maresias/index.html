@@ -52,28 +52,19 @@
 
 <!-- Google tag (gtag.js) event - WhatsApp click conversion -->
 <script>
-  function gtag_report_conversion(url) {
-    var callback = function () {
-      if (typeof url === 'string') {
-        window.location = url;
-      }
-    };
+  function gtag_report_conversion() {
     // Google Ads conversion — only fires on actual WhatsApp click
     gtag('event', 'conversion', {
       'send_to': 'AW-18156640658',
-      'event_callback': callback,
-      'event_timeout': 2000,
       'value': 4490000.0,
       'currency': 'BRL'
     });
     // GA4 outbound click tracking
     gtag('event', 'manual_event_OUTBOUND_CLICK', {
-      'event_callback': callback,
-      'event_timeout': 2000,
       'value': 4490000.0,
       'currency': 'BRL'
     });
-    return false;
+    return true;
   }
 </script>
 
@@ -1516,6 +1507,7 @@ button, a { touch-action: manipulation; }
  <p class="form-privacy">Seus dados são protegidos. Nunca enviamos spam.</p>
  
  <!-- Qualified lead: WhatsApp unlocked -->
+ </form>
  <div class="form-success" id="formSuccess">
  <h3>✓ Ótimo fit!</h3>
  <p>Com base nas suas respostas, você está dentro do perfil de comprador. Fale diretamente pelo WhatsApp:</p>
@@ -1529,7 +1521,7 @@ button, a { touch-action: manipulation; }
  <p>Obrigado pelo contato. Entraremos em breve pelo WhatsApp.</p>
  <p style="margin-top:8px">Se sua situação mudar, fique à vontade para retornar.</p>
  </div>
- </form>
+
  </div>
 </section>
 
@@ -2070,13 +2062,12 @@ function handleSubmit(e) {
  nome: form.nome.value,
  email: form.email.value,
  telefone: form.telefone.value,
- budget: form.budget.value,
  timeline: form.timeline.value,
  source: 'casa-maresias-landing',
  submittedAt: new Date().toISOString()
  };
  
- console.log('Form data:', data);
+
  
  // Disable button
  btn.disabled = true;
@@ -2088,9 +2079,12 @@ function handleSubmit(e) {
  headers: { 'Content-Type': 'application/json' },
  body: JSON.stringify(data)
  })
- .then(res => res.json())
+ .then(res => {
+ if (!res.ok) throw new Error('Lead request failed');
+ return res.json();
+ })
  .then(result => {
- console.log('Server result:', result);
+ if (!result.success || !result.whatsappUrl) throw new Error('Invalid lead response');
  
  // Process qualification
  const qualified = isQualified(data);
@@ -2104,7 +2098,7 @@ function handleSubmit(e) {
  const waLink = document.getElementById('waLink');
  waLink.href = result.whatsappUrl;
  waLink.onclick = function() {
- return gtag_report_conversion(result.whatsappUrl);
+ return gtag_report_conversion();
  };
  success.classList.add('visible');
  console.log('Showing qualified success state');
@@ -2117,7 +2111,7 @@ function handleSubmit(e) {
  stickyBtn.className = 'btn btn-wa';
  stickyBtn.style.width = '100%';
  stickyBtn.onclick = function() {
- return gtag_report_conversion(result.whatsappUrl);
+ return gtag_report_conversion();
  };
  }
  
@@ -2136,7 +2130,7 @@ function handleSubmit(e) {
  console.error('Form error:', err);
  btn.disabled = false;
  btn.textContent = 'Verificar disponibilidade →';
- alert('Erro ao enviar. Por favor, tente pelo WhatsApp.');
+ alert('Erro ao enviar. Por favor, tente novamente.');
  });
  
  return false;

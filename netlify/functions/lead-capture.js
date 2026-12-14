@@ -46,9 +46,9 @@ Cidade/Estado: ${data.cidade || 'Não informado'}
 
 QUALIFICAÇÃO
 ------------
-Faixa de investimento: ${budgetLabels[data.budget] || data.budget}
+${data.budget ? `Faixa de investimento: ${budgetLabels[data.budget] || data.budget}\n` : ''}
 Timeline: ${timelineLabels[data.timeline] || data.timeline}
-Forma de pagamento: ${financiamentoLabels[data.financiamento] || data.financiamento}
+Forma de pagamento: ${financiamentoLabels[data.financiamento] || data.financiamento || 'Não informado'}
 
 Enviado em: ${new Date(data.submittedAt).toLocaleString('pt-BR')}
 Source: ${data.source}
@@ -65,9 +65,9 @@ Source: ${data.source}
 Meus dados:
 • Nome: ${data.nome}
 • Cidade: ${data.cidade || 'Não informado'}
-• Orçamento: ${budgetLabels[data.budget]}
+${data.budget ? `• Orçamento: ${budgetLabels[data.budget] || data.budget}\n` : ''}
 • Timeline: ${timelineLabels[data.timeline]}
-• Pagamento: ${financiamentoLabels[data.financiamento]}
+• Pagamento: ${financiamentoLabels[data.financiamento] || data.financiamento || 'Não informado'}
 
 Gostaria de agendar uma visita.`);
 
