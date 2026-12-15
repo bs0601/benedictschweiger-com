@@ -52,28 +52,28 @@
   "rubrik": "Preismetrik"
 }
 
-Du entwickelst eine Software für den Kundenservice. Einer deiner Kunden hat 20 Zugänge gebucht, für jeden bezahlt er dir im Monat 100 Euro. Das sind 2.000 Euro monatlich.
+Stell dir vor, du entwickelst Software für den Kundenservice. Ein Kunde bezahlt dir im Monat 100 Euro pro Zugang. Er hat 20 davon, macht 2.000 Euro.
 
-Nach einem halben Jahr Arbeit stellst du ihm deine neue KI vor. Sie erledigt einen großen Teil der wiederkehrenden Anfragen. Beim nächsten Gespräch ist dein Kunde begeistert. Er braucht jetzt nur noch fünf Zugänge.
+Du arbeitest ein halbes Jahr an einer KI, die einen großen Teil der wiederkehrenden Anfragen erledigt. Dein Kunde ist begeistert. Beim nächsten Gespräch sagt er dir, dass er nur noch fünf Zugänge braucht.
 
-Deine nächste Rechnung beläuft sich auf 500 Euro.
+Auf deiner nächsten Rechnung stehen noch 500 Euro.
 
-## Die entscheidende Zeile auf der Rechnung
+## Warum rechnest du eigentlich pro Zugang ab?
 
-Über die 100 Euro pro Zugang könntest du jetzt lange verhandeln. Mich interessiert an diesem fiktiven Beispiel viel mehr, warum da überhaupt „pro Zugang“ steht.
+Über die 100 Euro können wir jetzt lange diskutieren. Ich würde mir erst mal vom Kunden zeigen lassen, wo ihm die Software am meisten Arbeit abnimmt.
 
-Der Kunde hat ein Interesse daran, dass seine Kunden schnell eine vernünftige Antwort bekommen. Wie viele Leute sich dafür morgens in deine Software einloggen, dürfte ihm ziemlich egal sein.
+Dem ist doch wahrscheinlich ziemlich egal, wie viele Leute sich morgens bei dir einloggen. Er möchte, dass seine Kunden schnell eine vernünftige Antwort bekommen.
 
-Ich würde mir zuerst zeigen lassen, wo er durch die neue Software die meiste Arbeit spart. Dann würde ich eine zweite Rechnung schreiben, erst mal nur auf dem Papier. Angenommen, er löst damit 1.000 Kundenanliegen im Monat. Bei zwei Euro pro Fall wäre ich wieder bei meinen 2.000 Euro.
+Eine Idee wäre, pro gelöstem Kundenanliegen abzurechnen. Nehmen wir mal an, ihr kommt auf 1.000 Fälle im Monat. Bei zwei Euro pro Fall wärst du wieder bei deinen 2.000 Euro.
 
-**Dass mir dieser Preis gefällt, weiß ich jetzt. Über den Wert für meinen Kunden weiß ich immer noch erstaunlich wenig.**
+Woher kommen die zwei Euro? Ich habe gerade deinen alten Umsatz durch tausend geteilt.
 
-Ich müsste zum Beispiel wissen, was ihn ein solcher Fall vorher gekostet hat und wie viel Arbeit nach der Antwort der KI noch bei seinem Team landet.
+Ob das für deinen Kunden ein guter Preis ist, weiß ich damit immer noch nicht. Mich würde interessieren, was ihn so ein Fall vorher gekostet hat und wie viel Arbeit sein Team heute noch damit hat, nachdem die KI geantwortet hat.
 
 ## Die Kundin vom Freitag
 
-Am Freitag schließt die Software einen Vorgang. Am Montag schreibt dieselbe Kundin wieder, weil ihr Problem immer noch besteht. Ein Mitarbeiter kümmert sich darum. Auf deiner Rechnung stehen jetzt zwei gelöste Fälle.
+Am Freitag schließt deine Software einen Vorgang. Am Montag schreibt die Kundin wieder, weil ihr Problem immer noch besteht. Ein Mitarbeiter kümmert sich darum.
 
-Spätestens an dieser Stelle würde ich mich mit dem Kunden hinsetzen und mit ihm ein paar echte Vorgänge durchgehen. Für welche davon würde er die zwei Euro gerne bezahlen? Wo fängt die Diskussion an?
+Wenn du ihr Anliegen auf der Rechnung jetzt zweimal als gelöst abrechnest, würde ich als dein Kunde gerne mal mit dir darüber sprechen, was du unter „gelöst“ verstehst.
 
-Eine gute Preiseinheit wächst für mich mit dem Wert, den der Kunde bekommt. Ob wir eine gefunden haben, merke ich oft erst, wenn ich versuche, ihm die Rechnung zu erklären.
+Ich finde eine Preismetrik dann gut, wenn der Betrag auf der Rechnung mit dem Wert wächst, den der Kunde bekommt. Deshalb würde ich vor der Umstellung mit ihm ein paar echte Vorgänge durchgehen und ihm eine Proberechnung zeigen. Ich wäre vor allem gespannt, bei welcher Zeile er anfängt, mit mir zu diskutieren.

@@ -1,0 +1,7 @@
+# Website · Redaktion und Veröffentlichung
+
+Bei jeder Veröffentlichung neuer oder geänderter redaktioneller Website-Texte den installierten Humanizer-Skill vollständig anwenden. Maßgeblich sind Benedicts jüngste Aussagen und die gesicherten Quellen. Behauptungen, Zahlen, Unsicherheit, Namen, Zitate, Beispiele und Links erhalten. Den Text ein zweites Mal auf Rhythmus, erfundene Details und verlorene Aussagen prüfen. Ein Prüfsummenvergleich allein bewertet keine Sprache.
+
+In einem neuen Checkout mit `bash scripts/install-humanizer.sh` die lokale Prüfung installieren. Vor einem Livegang `python3 scripts/humanizer.py review` ausführen. Der lokale Commit prüft Änderungen automatisch. Bei Hinweisen die Formulierungen im Quelltext überarbeiten und erneut prüfen. Einträge in `editorial/humanizer.json` nur von der Prüfung erzeugen lassen. Die redaktionelle Prüfung erteilt keine Veröffentlichungsfreigabe. Vor dem Push muss Benedict die Veröffentlichung ausdrücklich autorisiert haben.
+
+Der Build prüft die gerenderten Texte mit `python3 scripts/humanizer.py verify`. Bei Änderungen ohne passende Prüfung stoppt er. Die beim Einrichten unveränderten Altseiten sind separat als Bestand erfasst. Sie durchlaufen den Skill bei der nächsten Textänderung. Bei einer neuen Skill-Version erst den Inhalt kontrollieren. Keine privaten Unterlagen, Zugangsdaten oder Ausgaben des Sprachmodells veröffentlichen.

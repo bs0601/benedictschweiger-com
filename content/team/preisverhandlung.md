@@ -56,32 +56,26 @@
 
 „Wenn Sie mir die 1.200 Euro entgegenkommen, unterschreibe ich heute.“
 
-Ich finde, das ist ein verdammt guter Satz, um ein Vertriebstraining zu beginnen. Vor allem dann, wenn der Verkäufer den ganzen Vormittag mit der Planung dieser Küche verbracht hat und den Auftrag jetzt unbedingt haben will.
+Ich finde, das ist ein verdammt guter Satz, um ein Vertriebstraining anzufangen. Vor allem, wenn der Verkäufer schon den ganzen Vormittag mit der Planung dieser Küche verbracht hat und den Auftrag jetzt unbedingt haben will.
 
-Spiel das Gespräch einmal mit mir durch.
+Ich spiele mal den Verkäufer. Du hast mir gerade das Angebot vom anderen Küchenstudio auf den Tisch gelegt.
 
 ## Die ersten 700 Euro
 
-Wir legen beide Angebote nebeneinander. Die Geräte sind dieselben. Fronten, Arbeitsplatte und Montage stimmen auch überein. Dann frage ich dich, wer bei dem anderen Angebot deine alte Küche ausbaut und entsorgt.
+Wir legen beide Angebote nebeneinander. Geräte, Fronten und Arbeitsplatte sind identisch. Auch bei der Montage finden wir keinen Unterschied. Dann frage ich dich, wer bei dem anderen Angebot eigentlich deine alte Küche ausbaut und entsorgt.
 
-Dafür hast du dir schon ein separates Angebot eingeholt. 700 Euro.
-
-Wenn du dich für das andere Studio entscheidest, zahlst du diese 700 Euro zusätzlich. Bei uns ist die Leistung enthalten. Von den 1.200 Euro Unterschied bleiben 500 Euro übrig.
-
-Bis hierhin hat es gereicht, die Angebote vernünftig zu lesen.
+Dafür hast du dir schon ein separates Angebot über 700 Euro eingeholt. Die müsstest du beim anderen Studio noch dazurechnen. Bei uns sind Ausbau und Entsorgung schon drin. Damit liegen wir noch 500 Euro auseinander.
 
 ## Die letzten 500 Euro
 
-Ich erkläre dir, dass sich bei uns jemand um die Abstimmung mit dem Elektriker und dem Installateur kümmert. Du schaust mich an und sagst, dass das bei dir der Bauleiter übernimmt.
+Ich erkläre dir, dass bei uns ein Kollege die Termine mit dem Elektriker und dem Installateur abstimmt. Du schaust mich an und sagst, dass das bei dir der Bauleiter übernimmt.
 
-Jetzt hast du einen Punkt.
+Jetzt hast du einen Punkt. Ich kann dir lange erzählen, wie viel Arbeit uns die Koordination macht. Du hast schon jemanden dafür bezahlt.
 
-**Ich kann dir noch so gut erklären, wie viel Arbeit uns die Koordination macht. Du hast schon jemanden dafür bezahlt.**
+Wenn ich dir die Küche auch ohne diese Leistung verkaufen kann, rechne ich dir das gerne aus. Wenn ich bei genau derselben Leistung immer noch teurer bin, möchte ich spätestens jetzt wissen, wie weit ich dir beim Preis entgegenkommen darf.
 
-Wenn wir die Küche auch ohne Koordination anbieten können, würde ich dir diese Variante ausrechnen. Und wenn wir bei exakt gleicher Leistung immer noch teurer sind, möchte ich als Verkäufer wissen, wie weit ich gehen darf.
+## Wie oft muss ich meinen Chef fragen?
 
-## Das Gespräch mit dem eigenen Chef
+In den Preisprojekten war mir immer wichtig, dass wir genau diese Gespräche vorher mit dem Vertrieb üben. Der Leistungskatalog liegt auf dem Tisch, die Preise und die Regeln für Sonderkonditionen auch. Dann kommt ein Kollege mit dem günstigeren Angebot zur Tür rein.
 
-In Preisprojekten war mir wichtig, dass der Vertrieb solche Situationen vorher durchspielt. Auf dem Tisch liegen der Leistungskatalog, die Preise und die Regeln für Ausnahmen. Dann kommt ein Kollege mit dem günstigeren Angebot zur Tür rein.
-
-Spätestens wenn der Verkäufer zum dritten Mal sagt, dass er dafür kurz seinen Chef fragen muss, weißt du als Führungskraft, woran du vor dem nächsten Kundentermin arbeiten kannst.
+Wenn ich als Verkäufer zum dritten Mal aufstehen muss, um kurz meinen Chef zu fragen, hole ich ihn beim nächsten Durchgang direkt dazu. Mich würde interessieren, welche dieser drei Entscheidungen ich beim nächsten Kunden selbst treffen darf.

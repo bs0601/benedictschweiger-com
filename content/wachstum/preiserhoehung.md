@@ -52,24 +52,26 @@
   "rubrik": "Preise erhöhen"
 }
 
-Du willst den Preis von 100 auf 110 Euro erhöhen. Dein Vertriebsleiter lehnt sich zurück und sagt, dass ihm dann jeder fünfte Verkauf durch die Lappen geht.
+Du willst deinen Preis von 100 auf 110 Euro erhöhen. Dein Vertriebsleiter sagt dir, dass ihm dann jeder fünfte Verkauf durch die Lappen geht.
 
-Ich würde ihm ein Blatt Papier rüberschieben und mit ihm die Rechnung machen. Es kann gut sein, dass er mit seiner Einschätzung recht hat und ihr beide hinterher trotzdem ganz entspannt seid.
+Nehmen wir für einen Moment an, er hat recht. Was heißt das für deinen Gewinn? Ich würde mir mit ihm ein Blatt Papier nehmen und das einmal durchrechnen.
 
-## Die zehn Euro bleiben bei dir
+## Was von den zehn Euro übrig bleibt
 
-Angenommen, du verkaufst heute 100 Stück. Für jedes Stück fallen 60 Euro variable Kosten an. Von den 100 Euro Verkaufspreis bleiben dir also 40 Euro, mit denen du deine Fixkosten deckst und Gewinn erwirtschaftest. Macht zusammen 4.000 Euro Deckungsbeitrag.
+Du verkaufst heute 100 Stück zu je 100 Euro. Pro Stück hast du 60 Euro variable Kosten. Dir bleiben also 40 Euro, um deine Fixkosten zu decken und Gewinn zu machen. Bei 100 Verkäufen sind das insgesamt 4.000 Euro Deckungsbeitrag.
 
-Jetzt erhöhst du den Preis um zehn Euro. Solange dich ein Stück weiterhin 60 Euro kostet, bleiben dir pro Verkauf 50 Euro. Um wieder auf 4.000 Euro zu kommen, musst du 80 Stück verkaufen.
+Kostet dich das Stück weiterhin 60 Euro, bleiben dir von den 110 Euro jetzt 50 Euro. Die ganze Preiserhöhung steckt im Deckungsbeitrag.
 
-Dein Vertriebsleiter hat genau den Absatz verloren, den er befürchtet hat. Der Umsatz ist von 10.000 auf 8.800 Euro zurückgegangen. Bei unveränderten Fixkosten ist dein Gewinn gleich geblieben.
+Um wieder auf deine 4.000 Euro zu kommen, musst du also 80 Stück verkaufen.
 
-**Jetzt würde ich das Blatt umdrehen und ihn bitten, mir die Aufträge zu zeigen, die er für gefährdet hält.**
+Dein Vertriebsleiter hat tatsächlich jeden fünften Verkauf verloren. Auf dem Papier steht jetzt ein Umsatz von 8.800 Euro, vorher waren es 10.000 Euro. Solange sich an deinen Fixkosten nichts geändert hat, verdienst du auf den Euro genau dasselbe.
 
-## Der Teil, den der Rechner offenlässt
+## Welche 20 Stück verlieren wir?
 
-Vielleicht meint er einen einzigen großen Kunden, der regelmäßig nachbestellt. Dann interessiert mich, was an den Folgeaufträgen hängt. Vielleicht meint er viele kleine Aufträge, für die das Team heute schon Überstunden macht. Dann würde ich gerne wissen, was wir mit der frei werdenden Zeit anfangen könnten.
+An der Stelle würde ich das Blatt umdrehen und den Vertriebsleiter bitten, mir die Aufträge aufzuschreiben, an die er gerade gedacht hat.
 
-Die Rechnung hilft mir, diese Diskussion zu führen. Wie die Kunden reagieren werden, verrät sie mir nicht.
+Vielleicht reden wir über einen einzigen großen Kunden, der regelmäßig nachbestellt. Da würde ich gerne wissen, was an Folgegeschäft dranhängt. Reden wir über viele kleine Aufträge, für die die Kollegen jetzt schon Überstunden machen, interessiert mich, was sie mit der Zeit sonst anfangen könnten.
 
-Deshalb würde ich die Preise einmal im Jahr durchgehen, jedes Angebot für sich. Wenn du für die aufwendigste Variante inzwischen einen zweiten Projektleiter brauchst, kann dort eine Anpassung überfällig sein. Für die Kunden, die mit deiner einfachsten Variante einsteigen, hat sich womöglich überhaupt nichts geändert.
+Die Rechnung sagt uns, wie viele Stück wir verlieren dürfen. Wie die Kunden reagieren, müssen wir immer noch herausfinden.
+
+Ich würde mir die Preise grundsätzlich einmal im Jahr vornehmen und dabei jedes Angebot einzeln durchgehen. Wenn du für die aufwendigste Variante inzwischen einen zweiten Projektleiter brauchst, ist die Preiserhöhung da vielleicht längst überfällig. Am anderen Ende deiner Preisliste kannst du den Einstiegspreis ruhig stehen lassen, wenn sich für diese Kunden und für dich nichts geändert hat.
