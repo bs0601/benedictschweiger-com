@@ -1,0 +1,15 @@
+{{ partial "buch/kopf.html" . }}
+<main><article class="storyview lesson">
+{{ $own := .RegularPages.ByWeight }}
+{{ $others := where (where site.RegularPages "Type" "lektion") "Section" "ne" .Section }}
+{{ $related := where $others "Params.anschluss" "intersect" (slice .Section) }}
+{{ $list := $own | append $related }}
+{{ if $list }}
+{{ $teaser := partial "buch/liste.html" (dict "entries" $list "own" $own) }}
+{{ replace .Content "<section class=\"lab\">" (printf "%s<section class=\"lab\">" $teaser) | safeHTML }}
+{{ else }}
+{{ .Content }}
+{{ end }}
+<div class="next"><a class="note" href="{{ .Params.nextlink }}">{{ .Params.nexttext }}</a></div></article></main>
+{{ partial "buch/fuss.html" . }}</div>
+{{ partial "buch/navigation.html" . }}</body></html>

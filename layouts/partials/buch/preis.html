@@ -1,0 +1,108 @@
+<section id="preiswerk" aria-labelledby="preistitel">
+<noscript>Für die interaktive Auswertung bitte JavaScript aktivieren. Das Beispiel im Text lässt sich auch von Hand durchgehen.</noscript>
+{{ if eq .RelPermalink "/kunden/preis/" }}
+<h2 id="preistitel">Deine Werttreibermatrix</h2>
+<p>Ein Kunde, ein Kauf, drei mögliche Gründe. Ändere die fiktiven Antworten oder trage die Antworten aus deinem Gespräch ein.</p>
+<p><b>Wichtigkeit</b> von 1 (unwichtig) bis 5 (entscheidend). <b>Vergleich</b> von 1 (viel schlechter) über 3 (gleich gut) bis 5 (viel besser).</p>
+<div id="treiber"></div>
+<p>Für diese Übung zählt eine 4 oder 5 als hoch. Ein fehlender Vergleich bleibt offen.</p>
+<div class="quadrate" aria-live="polite">
+{{ range slice "Wichtig · kein Vorsprung" "Wichtig · Vorsprung" "Weniger wichtig · kein Vorsprung" "Weniger wichtig · Vorsprung" }}<div><b>{{ . }}</b><span></span></div>{{ end }}</div>
+<p id="offen"></p><output id="bilanz"></output>
+<script>
+(()=>{
+const box=document.querySelector('#treiber'),fields=[...document.querySelectorAll('.quadrate span')],rows=[]
+function draw(){
+ const groups=[[],[],[],[],[]]
+ for(const [i,[name,a,b]] of rows.entries()){
+ const title=name.value.trim()||'Faktor '+(i+1)
+ groups[!a.value||!b.value?4:(+a.value>=4?0:2)+(+b.value>=4?1:0)].push(title)
+ }
+ fields.forEach((el,i)=>el.textContent=groups[i].join(' · ')||'—')
+ document.querySelector('#offen').textContent=groups[4].length?'Noch offen · '+groups[4].join(' · '):''
+ document.querySelector('#bilanz').textContent=groups[1].length?'Frag nach „'+groups[1][0]+'“. Woran haben Sie diesen Unterschied schon vor Ihrer Zusage erkannt?':groups[0].length?'Frag nach „'+groups[0][0]+'“. Was hätte Ihnen eine Entscheidung für uns leichter gemacht?':'Welches Kriterium war für Ihre Entscheidung am wichtigsten? Ergänze die Antwort des Kunden.'
+}
+function start(blank){
+ box.replaceChildren();rows.length=0
+ for(const [i,[text,a,b]] of [['Beratung',5,5],['Liefertermin',5,3],['Ausstellung',2,4]].entries()){
+ const div=document.createElement('div');div.className='paar'
+ div.innerHTML='<label>Faktor '+(i+1)+'<input maxlength="55" autocomplete="off"></label><label>Wichtigkeit<select></select></label><label>Vergleich<select></select></label>'
+ const cells=[...div.querySelectorAll('input,select')]
+ cells[0].value=blank?'':text
+ for(const [j,v] of [a,b].entries()){
+ const s=cells[j+1];s.add(new Option('Offen',''))
+ for(let k=1;k<=5;k++)s.add(new Option(k,k))
+ s.value=blank?'':v
+ }
+ rows.push(cells);box.append(div)
+ }
+ draw()
+}
+box.oninput=draw;start(false)
+document.querySelector('#preiswerk').addEventListener('click',e=>{if(e.target.id==='preismuster'||e.target.id==='preisleer')start(e.target.id==='preisleer')})
+})()
+</script>
+<button type="button" id="preisleer">Leeren</button>
+{{ else }}
+<h2 id="preistitel">Was bleibt vom neuen Preis?</h2>
+<p>Ein Angebot, ein Zeitraum, gleiche variable Kosten pro Stück. Gib Nettowerte ein. Probiere auch einen Rabatt aus.</p>
+<div class="paar zahlen">
+{{ range slice (slice "altpreis" "Bisheriger Preis in €" "100") (slice "kosten" "Variable Kosten je Stück in €" "60") (slice "menge" "Bisherige Stückzahl" "100") (slice "neupreis" "Neuer Preis in €" "110") (slice "erwartet" "Erwartete Stückzahl" "80") }}
+<label>{{ index . 1 }}<input type="text" inputmode="decimal" id="{{ index . 0 }}" value="{{ index . 2 }}" autocomplete="off" maxlength="12"></label>{{ end }}</div>
+<output id="bilanz" aria-live="polite"></output>
+<p id="rechnung"></p>
+<p>Die Mindestmenge ist der bisherige Gesamtdeckungsbeitrag geteilt durch den neuen Stückdeckungsbeitrag, auf ganze Stück aufgerundet. Die erwartete Menge ist deine Annahme.</p>
+<script>
+(()=>{
+const root=document.querySelector('#preiswerk'),out=root.querySelector('output'),line=root.querySelector('#rechnung'),inputs=[...root.querySelectorAll('input')]
+const fmt=n=>n.toLocaleString('de-DE',{maximumFractionDigits:2}),eur=n=>fmt(n/100)+' €'
+function calc(){
+ line.textContent=''
+ const values=inputs.map((v,i)=>{
+ const count=i===2||i===4,t=v.value.trim()
+ if(!(count?/^\d+$/:/^\d+([.,]\d{1,2})?$/).test(t))return NaN
+ return Math.round(Number(t.replace(',','.'))*(count?1:100))})
+ const [p,c,q,n,x]=values
+ if(!values.every(Number.isSafeInteger)||p<=0||q<1||n<=0){out.textContent='Bitte alle Felder ausfüllen. Preise ohne Tausenderpunkte und mit höchstens zwei Nachkommastellen eingeben. Die Stückzahlen müssen ganz sein.';return}
+ if(p<=c){out.textContent='Der bisherige Stückdeckungsbeitrag muss positiv sein. Bitte prüfe deine Ausgangswerte.';return}
+ if(n<=c){out.textContent='Der neue Preis deckt höchstens die variablen Kosten. Keine Absatzmenge erreicht den bisherigen positiven Deckungsbeitrag.';return}
+ const old=(p-c)*q,current=(n-c)*x,delta=current-old
+ if(![old,current,p*q,n*x].every(Number.isSafeInteger)){out.textContent='Bitte rechne mit kleineren Beträgen oder einer kürzeren Periode.';return}
+ const min=Math.ceil(old/(n-c)),diff=q-min
+ out.textContent='Mindestens '+fmt(min)+' Stück für den bisherigen Deckungsbeitrag. '+(diff===0?'Du brauchst mindestens die bisherige Stückzahl.':diff>0?'Bis zu '+fmt(diff)+' Stück weniger sind möglich.':'Du brauchst '+fmt(-diff)+' Stück mehr.')
+ line.textContent='Bei '+fmt(x)+' Stück verändert sich der Umsatz von '+eur(p*q)+' auf '+eur(n*x)+'. Gesamtdeckungsbeitrag bisher '+eur(old)+', neu '+eur(current)+'. '+(delta===0?'Er bleibt gleich.':'Das sind '+eur(Math.abs(delta))+(delta>0?' mehr.':' weniger.'))
+}
+root.oninput=calc;root.onclick=e=>{if(e.target.id==='preismuster'){inputs.forEach(i=>i.value=i.defaultValue);calc()}};calc()
+})()
+</script>
+{{ end }}
+<button type="button" id="preismuster">Beispiel wiederherstellen</button>
+<p class="preishinweis">Deine Eingaben bleiben in diesem Fenster. Beim Neuladen gehen sie verloren.</p>
+<a href="#uebung">Zur Übung ↓</a>
+<button id="mitnehmen" type="button" hidden>Ergebnis übernehmen ↓</button>
+<p id="transfer" role="status"></p>
+<script>
+(()=>{
+const button=document.querySelector('#mitnehmen'),root=document.querySelector('#preiswerk')
+button.hidden=false
+button.onclick=()=>{
+ const form=document.querySelector('#plan'),matrix=root.querySelector('#treiber'),msg=root.querySelector('#transfer')
+ if(form.hidden||form.querySelector('fieldset').hidden){msg.textContent='Die Übung läuft schon. Kehre zum ersten Schritt zurück, um dein Ergebnis zu übernehmen.';return}
+ let data=''
+ if(matrix){
+ const entries=[...matrix.querySelectorAll('.paar')].filter(r=>r.querySelector('input').value.trim()&&[...r.querySelectorAll('select')].every(s=>s.value))
+ if(!entries.length){msg.textContent='Bitte fülle zuerst einen Faktor und beide Bewertungen aus.';return}
+ data='Wichtigkeit / Vergleich · '+entries.map(r=>r.querySelector('input').value.trim()+' '+[...r.querySelectorAll('select')].map(s=>s.value).join('/')).join(' · ')
+ }else{
+ if(!root.querySelector('#rechnung').textContent){msg.textContent='Prüfe zuerst die Zahlen oben.';return}
+ data='Stückpreis '+root.querySelector('#altpreis').value+' € → '+root.querySelector('#neupreis').value+' €, variable Kosten '+root.querySelector('#kosten').value+' €, bisher '+root.querySelector('#menge').value+' Stück. '+root.querySelector('#bilanz').textContent
+ }
+ const field=form.querySelectorAll('textarea')[matrix?0:1]
+ if(field.value.trim()&&field.value!==field.dataset.transfer){msg.textContent='Das Feld enthält schon einen eigenen Eintrag. Dein Text bleibt erhalten.';return}
+ field.value=data;field.dataset.transfer=data;field.dispatchEvent(new Event('input',{bubbles:true}))
+ msg.textContent=matrix?'Die Werte stehen jetzt in Schritt 1.':'Die Rechnung steht jetzt in Schritt 2.'
+ document.querySelector('#uebung').scrollIntoView()
+}
+})()
+</script>
+</section>

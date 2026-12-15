@@ -1,0 +1,14 @@
+<div class="auswahl">
+{{ if gt (len .entries) 4 }}
+<label class="finder" hidden>In {{ len .entries }} Lektionen suchen<input type="search" placeholder="Frage oder Stichwort" autocomplete="off"></label>
+<p class="treffer" aria-live="polite"></p>
+{{ end }}
+{{ range $i, $item := .entries }}
+{{ if eq $i 4 }}<details class="archiv"><summary>{{ if eq (len $.entries) 5 }}Eine weitere Lektion{{ else }}Weitere {{ sub (len $.entries) 4 }} Lektionen{{ end }}</summary>{{ end }}
+<a class="kapitel" href="{{ .RelPermalink }}"><small>{{ if in $.own . }}Lektion{{ else }}Passend dazu · {{ .Parent.Title }}{{ end }}{{ with .Params.dauer }} · {{ . }}{{ end }}</small><strong>{{ .Params.frage }}</strong><span>{{ .Params.nutzen }} <b aria-hidden="true">→</b></span></a>
+{{ end }}
+{{ if gt (len .entries) 4 }}</details>
+<script>
+(()=>{let b=document.currentScript.parentElement,i=b.querySelector('input'),more=b.querySelector('details'),items=[...b.querySelectorAll('.kapitel')];i.parentElement.hidden=false;i.oninput=()=>{let q=i.value.trim().toLowerCase(),n=0;for(let a of items){a.hidden=!a.textContent.toLowerCase().includes(q);if(!a.hidden)n++}more.open=!!q;more.hidden=!!q&&!more.querySelector('.kapitel:not([hidden])');more.querySelector('summary').hidden=!!q;b.querySelector('p').textContent=q?(n?n+' Treffer':'Keine passende Lektion. Versuche ein anderes Wort.') : ''}})()
+</script>{{ end }}
+</div>

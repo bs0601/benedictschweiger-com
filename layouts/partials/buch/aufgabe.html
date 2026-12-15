@@ -1,0 +1,57 @@
+{{ with .Params.aufgabe }}
+<section class="lab werk" id="uebung">
+<small>Zum Ausprobieren</small>
+<h2>{{ .titel }}</h2>
+<noscript>Du kannst die Fragen hier lesen und die Seite als Arbeitsblatt drucken. Die interaktive Auswertung benötigt JavaScript.</noscript>
+<form id="plan" autocomplete="off">
+{{ range $i,$s := .schritte }}
+<fieldset><legend>{{ add 1 $i }} · {{ .titel }}</legend><p>{{ .frage }}</p>
+{{ range $j,$label := .felder }}
+<label>{{ $label }}<textarea rows="2" maxlength="400" data-beispiel="{{ index $s.beispiel $j }}" {{ if or (eq $j 0) (gt $i 0) }}required{{ end }}></textarea></label>
+{{ end }}
+{{ with .wahl }}<label>Wie gehst du damit um?<select>{{ range . }}<option>{{ . }}</option>{{ end }}</select></label>{{ end }}
+</fieldset>
+{{ end }}
+<div class="aktion" hidden><button class="forward" type="submit">Plan ansehen →</button><button type="button" class="textbtn" id="muster">Beispiel einsetzen</button></div>
+</form>
+<div class="fertig" hidden tabindex="-1"><h3>{{ .ergebnis }}</h3><dl></dl><p>{{ .rueckblick }}</p><div class="aktion"><button type="button" class="forward" id="kopie">Plan kopieren</button><button type="button" class="textbtn" id="drucken">Drucken / PDF</button><button type="button" class="textbtn" id="edit">Ändern</button></div></div>
+<p class="hinweis" role="status"></p><p class="hinweis">Nur auf dieser Seite. Beim Neuladen gehen die Eingaben verloren.</p>
+<button type="button" class="textbtn" id="reset">Neu anfangen</button>
+</section>
+<script>
+(()=>{
+const area=document.getElementById('uebung'),$=s=>area.querySelector(s), form=$('form'),sets=[...form.querySelectorAll('fieldset')],result=$('.fertig'),msg=$('[role=status]'),sample=$('#muster')
+$('.aktion').hidden=false;let step=0,txt=''
+form.noValidate=true
+const back=document.createElement('button');back.type='button';back.className='textbtn';back.textContent='← Zurück';$('.aktion').prepend(back)
+function show(n,focus=true){
+ step=n;msg.textContent='';result.hidden=true;form.hidden=false
+ sets.forEach((s,i)=>s.hidden=i!==n);back.hidden=n===0
+ $('[type=submit]').textContent=n===sets.length-1?'Plan ansehen →':'Weiter →'
+ sample.hidden=n!==0||[...form.querySelectorAll('textarea')].some(x=>x.value.length>0)
+ if(focus){sets[n].tabIndex=-1;sets[n].focus({preventScroll:true});area.scrollIntoView({block:'start'})}
+}
+form.oninput=()=>{sample.hidden=true;msg.textContent=''}
+sample.onclick=()=>{form.querySelectorAll('textarea').forEach(t=>t.value=t.dataset.beispiel);sample.hidden=true;msg.textContent='Fiktives Küchenstudio · Alle Felder lassen sich ändern.'}
+back.onclick=()=>show(step-1)
+form.onsubmit=e=>{
+ e.preventDefault()
+ let missing=[...sets[step].querySelectorAll('[required]')].find(t=>!t.value.trim())
+ if(missing){msg.textContent='Bitte ergänze das markierte Feld.';missing.focus();missing.setAttribute('aria-invalid','true');missing.oninput=()=>missing.removeAttribute('aria-invalid');return}
+ if(step<sets.length-1){show(step+1);return}
+ form.hidden=true;result.hidden=false;msg.textContent='';$('dl').replaceChildren()
+ for(let field of form.querySelectorAll('textarea,select')){
+  if(!field.value.trim())continue
+  let title=document.createElement('dt'),value=document.createElement('dd');title.textContent=field.parentElement.firstChild.textContent;value.textContent=field.value.trim();$('dl').append(title,value)
+ }
+ txt=$('.fertig h3').textContent+'\n\n'+$('dl').innerText+'\n\n'+$('.fertig p').textContent
+ result.focus({preventScroll:true});area.scrollIntoView()
+}
+$('#kopie').onclick=async()=>{try{await navigator.clipboard.writeText(txt);msg.textContent='Plan kopiert.'}catch{let r=document.createRange();r.selectNodeContents($('dl'));let sel=getSelection();sel.removeAllRanges();sel.addRange(r);msg.textContent='Der Plan ist markiert. Bitte im Menü kopieren.'}}
+$('#drucken').onclick=()=>window.print()
+$('#edit').onclick=()=>show(0)
+$('#reset').onclick=()=>{form.reset();form.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));$('dl').replaceChildren();txt='';show(0)}
+show(0,false)
+})()
+</script>
+{{ end }}

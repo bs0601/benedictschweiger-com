@@ -1,0 +1,10 @@
+<script>const menu=document.getElementById('menu'),links=document.getElementById('links')
+function closeMenu(){menu.setAttribute('aria-expanded','false')}
+menu.onclick=()=>menu.getAttribute('aria-expanded')==='true'?closeMenu():menu.setAttribute('aria-expanded','true')
+links.onclick=closeMenu
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}})
+document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu()})
+
+
+document.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{if(!d.open)d.querySelector("video")?.pause()}))</script>
