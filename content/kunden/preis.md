@@ -1,31 +1,16 @@
 {
-  "title": "Preisstrategie – Wofür zahlen deine Kunden?",
-  "description": "Finde mit der Werttreibermatrix heraus, welche Stärke du vor der nächsten Preisrunde prüfen solltest.",
+  "title": "Preisstrategie – Bestnoten für die Beratung. Was sagt mir das jetzt?",
+  "description": "Wie du mit einer Werttreibermatrix herausfindest, was deine Kunden an dir schätzen und was dich von anderen unterscheidet.",
   "draft": false,
   "date": "2026-12-14",
   "weight": 25,
-  "frage": "Wofür zahlen deine Kunden?",
-  "nutzen": "Finde mit der Werttreibermatrix heraus, welche Stärke du vor der nächsten Preisrunde prüfen solltest.",
-  "anfang": "Preisstrategie.",
-  "akzent": "Wofür zahlen deine Kunden?",
+  "frage": "Bestnoten für die Beratung. Was sagt mir das jetzt?",
+  "nutzen": "Wie du mit einer Werttreibermatrix herausfindest, was deine Kunden an dir schätzen und was dich von anderen unterscheidet.",
+  "anfang": "Bestnoten für die Beratung.",
+  "akzent": "Was sagt mir das jetzt?",
   "dauer": "8 Minuten",
-  "einstieg": "Stell dir vor, du hast monatelang in deine Videos investiert. Als du deine Kunden fragst, warum sie sich für dich entschieden haben, erzählen sie dir von der Frau, die sie beraten hat. Hast du dein Geld falsch investiert?",
   "anschluss": [
     "wachstum"
-  ],
-  "fragen": [
-    {
-      "frage": "Beweist die Matrix einen Aufpreis?",
-      "antwort": "Nein. Jemand kann eure Beratung lieben und bei gleichem Service zum günstigeren Anbieter wechseln. Vergleiche tatsächliche Angebote, Preise und Kaufentscheidungen je Kundengruppe."
-    },
-    {
-      "frage": "Wie prüfe ich die Zahlungsbereitschaft?",
-      "antwort": "Für ein klar beschriebenes Angebot kannst du mit Van Westendorp nach Preisgrenzen fragen. Bei einer Conjoint-Analyse lässt du Kunden zwischen Varianten mit unterschiedlichen Merkmalen und Preisen wählen. Gleiche beides mit echten Käufen ab. Schätzungen aus dem Vertrieb hältst du getrennt."
-    },
-    {
-      "frage": "Wo investiere ich, wenn die Beratung entscheidet?",
-      "antwort": "Frag nach dem einen Moment, der Sicherheit gegeben hat. War es die Zeichnung, das Fachwissen oder der Rückruf? Teste, ob etwa eine bessere Vorbereitung auf den Termin diesen Moment für mehr Kunden möglich macht."
-    }
   ],
   "aufgabe": {
     "titel": "Vom Lob zur Kaufentscheidung",
@@ -63,19 +48,38 @@
     ],
     "ergebnis": "Mein nächstes Kundengespräch",
     "rueckblick": "Halte die Antwort möglichst wörtlich fest. Was würde sich an deinem Angebot ändern, wenn der Kunde recht hat?"
-  }
+  },
+  "rubrik": "Preisstrategie"
 }
 
-## Wie hast du uns gefunden? Warum hast du uns gewählt?
+Angenommen, du fragst zehn Kunden deines Küchenstudios, wie wichtig ihnen gute Beratung ist. Alle zehn geben dir eine Fünf von fünf möglichen Punkten.
 
-Das Video kann den ersten Kontakt geschaffen haben. Die Beraterin hat vielleicht den letzten Zweifel ausgeräumt. Frag den Kunden nach beiden Momenten. Was wusste er jeweils über dich und welche Alternative hatte er?
+Jetzt weißt du ungefähr so viel wie vorher.
 
-## Was macht eine gute Preisstrategie aus?
+Spannend wird es, wenn du dieselben Menschen bittest, sich an das andere Studio zu erinnern, bei dem sie waren. Acht fanden die Beratung dort genauso gut. Zwei sagen, dass ihr euch deutlich mehr Zeit genommen habt.
 
-Leg fest, welche Kunden du gewinnen willst, was sie bei dir bekommen und wie du dafür bezahlt wirst. Rechne deine Kosten durch. Vergleiche die beste Alternative des Kunden mit deinem Angebot. Dann prüfe, was ihm den Unterschied wert ist.
+Mit diesen beiden würde ich gerne sprechen.
 
-## Fang mit einer Vermutung an
+## Was die beiden erlebt haben
 
-Lies Lob und Kritik in Rezensionen. Frag im Team nach, was Kunden im Gespräch beschäftigt. Nimm auch einen Faktor auf, den kaum jemand erwähnt. Vielleicht ist er so selbstverständlich, dass er erst auffällt, wenn er fehlt.
+Bei Simon-Kucher habe ich mich viel damit beschäftigt, welchen Wert eine Leistung für den Kunden hat. Das hat später auch meine Arbeit im Marketing geprägt. Wenn ich verstanden habe, was jemand an unserer Leistung besonders schätzt, kann ich ihm genau das schon vor dem Kauf zeigen.
 
-Bewerte jeden Faktor aus Sicht **derselben Person**. Hat sie keinen anderen Anbieter erlebt, bleibt der Vergleich offen.
+„Wir nehmen uns Zeit für Sie“ könnte allerdings an jedem Küchenstudio stehen.
+
+Deshalb würde ich so lange nachfragen, bis mir einer der beiden von einem konkreten Moment erzählt. Vielleicht hat ihm die Planerin die Schublade direkt neben der Spülmaschine noch einmal aufgezeichnet. Erst da ist ihm aufgefallen, dass er beim Ausräumen jedes Mal die Maschine hätte zumachen müssen.
+
+**Jetzt kann ich zeigen, was eine halbe Stunde mehr Beratung für die nächsten zehn Jahre in dieser Küche bedeutet.**
+
+## Wie ich die richtigen Kunden für ein Gespräch finde
+
+Ich fange gerne bei guten und schlechten Rezensionen an. Eine KI kann mir sortieren, was häufig vorkommt. Aus Gesprächen mit Kunden und Kollegen ergänze ich die Dinge, die kaum einer erwähnt, weil er sie für selbstverständlich hält.
+
+Dann lasse ich für jeden dieser Punkte zwei Bewertungen abgeben. Wie wichtig war er für die Wahl? Wie haben wir im Vergleich zur tatsächlichen Alternative abgeschnitten?
+
+Ich schaue mir die Antworten paarweise an. Wenn eine Hälfte der Kunden viel Wert auf Beratung legt und die andere Hälfte uns darin außergewöhnlich gut findet, können die Durchschnittswerte sehr ordentlich aussehen. Dabei hat womöglich kein einziger Kunde beides gesagt.
+
+## Was mir die Matrix schuldig bleibt
+
+Auch eine begeisterte Kundin kann sich beim nächsten Mal für 500 Euro Ersparnis entscheiden. Für ein konkretes Angebot kann ich mit Van Westendorp zunächst erfragen, welche Preise ihr günstig, teuer oder unglaubwürdig vorkommen. Bei einer Conjoint-Analyse wählt sie zwischen unterschiedlich ausgestatteten Angeboten zu verschiedenen Preisen.
+
+Mir haben solche Daten in Preisprojekten geholfen, die Diskussion im Management zu führen. Die Entscheidung mussten wir immer noch selbst treffen. Am meisten interessiert mich deshalb, was die Kundin gewählt hat, als sie die 500 Euro tatsächlich auf dem Tisch liegen hatte.

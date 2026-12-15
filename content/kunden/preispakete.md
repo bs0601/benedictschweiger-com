@@ -1,27 +1,16 @@
 {
-  "title": "Good, Better, Best – Was gehört ins Basispaket?",
-  "description": "Entwirf drei Preispakete und prüfe, welchen Aufpreis ein Kunde tatsächlich akzeptieren würde.",
+  "title": "Preispakete – Die billigste Küche muss auch passen.",
+  "description": "Wie du mit Good, Better, Best drei Angebote baust, die für unterschiedliche Käufer sinnvoll sind.",
   "draft": false,
   "date": "2026-12-14",
   "weight": 26,
-  "frage": "Was gehört ins Basispaket?",
-  "nutzen": "Entwirf drei Preispakete und prüfe, welchen Aufpreis ein Kunde tatsächlich akzeptieren würde.",
-  "anfang": "Good, Better, Best.",
-  "akzent": "Was gehört ins Basispaket?",
+  "frage": "Die billigste Küche muss auch passen.",
+  "nutzen": "Wie du mit Good, Better, Best drei Angebote baust, die für unterschiedliche Käufer sinnvoll sind.",
+  "anfang": "Die billigste Küche",
+  "akzent": "muss auch passen.",
   "dauer": "6 Minuten",
-  "einstieg": "Dein Küchenstudio bietet drei Pakete an. Nur im teuersten misst jemand nach, ob die Küche in den Raum passt. Würdest du die anderen beiden kaufen?",
   "anschluss": [
     "wachstum"
-  ],
-  "fragen": [
-    {
-      "frage": "Brauche ich immer drei Pakete?",
-      "antwort": "Zwei verständliche Angebote reichen, wenn sie die beiden Kundenprobleme abdecken. Ein drittes braucht einen eigenen Käufer."
-    },
-    {
-      "frage": "Was passiert bei der jährlichen Preisprüfung?",
-      "antwort": "Prüfe jede Stufe einzeln. Wenn nur die Koordination mehr Zeit kostet als geplant, rechne zuerst dieses Paket nach. Der Preis für eine leere Wohnung kann gleich bleiben."
-    }
   ],
   "aufgabe": {
     "titel": "Drei Angebote auf einem Blatt",
@@ -61,21 +50,30 @@
     ],
     "ergebnis": "Meine Paketgrenzen",
     "rueckblick": "Prüfe später die tatsächliche Auswahl und die Zusatzkosten. Wenn niemand den mittleren Umfang will, wozu brauchst du ihn?"
-  }
+  },
+  "rubrik": "Preispakete"
 }
 
-*Fiktiver Fall aus einem Küchenstudio.*
+Stell dir vor, du bestellst eine Küche. Beim Unterschreiben fällt dir auf, dass nur im teuersten Paket jemand zu dir nach Hause kommt und nachmisst, ob die Küche überhaupt in den Raum passt.
 
-## Was darf bei keiner Küche fehlen?
+Auf einmal fragst du dich, was du da eigentlich für ein Angebot vor dir liegen hast.
 
-Wer eine fertig montierte Küche bestellt, muss sich auf das Aufmaß verlassen können. Das gehört für mich in jedes Paket. Interessant wird es bei der Frage, welche Arbeit der Kunde selbst übernehmen möchte.
+So geht es mir mit vielen Preisstaffeln. Ich kann sehr gut nachvollziehen, warum der Anbieter möchte, dass ich die teure Variante kaufe. Ich verstehe nur nicht, wem er die günstige guten Gewissens verkaufen würde.
 
-**Good · Einbauen.** Die Wohnung ist leer. Ihr plant die Küche, messt aus und montiert sie zum vereinbarten Termin.
+## Drei Kunden für dieselbe Küche
 
-**Better · Austauschen.** In der Wohnung steht noch die alte Küche. Ihr kümmert euch zusätzlich um Abbau und Entsorgung.
+Die erste Kundin zieht in eine leere Wohnung. Sie braucht eine Küche, die zum vereinbarten Termin eingebaut wird. Planung, Aufmaß und Montage gehören in unserem Beispiel zusammen. Mit diesem Basispaket hat sie alles, was sie braucht.
 
-**Best · Umbau koordinieren.** Mehrere Gewerke müssen vor der Montage in die Wohnung. Eine Person übernimmt zusätzlich die Abstimmung und informiert den Kunden bei Änderungen.
+Beim zweiten Kunden steht noch die alte Küche in der Wohnung. Er kennt niemanden, der ihm beim Ausbau helfen kann. Wenn das Studio die Küche abbaut und entsorgt, löst es für ihn ein zusätzliches Problem.
 
-## Wo liegt der Unterschied in Euro?
+Die dritte Kundin muss vor dem Einbau noch Wasseranschlüsse und Steckdosen versetzen lassen. Sie lebt 400 Kilometer entfernt. Für sie kann es sich lohnen, wenn eine Person vor Ort alle Termine mit den Handwerkern koordiniert.
 
-Angenommen, Abbau und Entsorgung kosten einzeln 700 € und im Paket 550 € extra. Der Kunde spart 150 €, wenn er beides ohnehin kaufen wollte. Für jemanden mit leerer Wohnung ist derselbe Vorteil wertlos. Verwende zum Vergleich nur Preise, zu denen die Leistungen tatsächlich erhältlich sind.
+Das ist für mich der Sinn von Good, Better, Best. **Ich möchte jeder dieser drei Personen ein anderes Paket empfehlen können und jedes Mal das Gefühl haben, gut beraten zu haben.**
+
+## Wem du 150 Euro sparst
+
+Nehmen wir an, das Studio bietet Abbau und Entsorgung einzeln für 700 Euro an. Im Paket kosten sie 550 Euro zusätzlich. Dem zweiten Kunden kannst du ganz sauber vorrechnen, dass er 150 Euro spart.
+
+Der Frau mit der leeren Wohnung sparst du keinen Cent.
+
+Bevor ich einen Paketvorteil bewerbe, würde ich deshalb einmal mit dem Verkauf durchgehen, für wen er tatsächlich gilt. Und ich würde mir die Kunden ansehen, die das günstige Paket genommen haben. Wenn bei ihnen am Ende regelmäßig dieselbe Leistung fehlt, gehört sie womöglich schon in die Basis.

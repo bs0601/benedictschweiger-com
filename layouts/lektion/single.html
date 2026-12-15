@@ -1,27 +1,14 @@
 {{ partial "buch/kopf.html" . }}
-<main><article class="storyview lesson lernen">
+<main><article class="storyview lesson lernen leser">
 <a class="sub" href="{{ .Parent.RelPermalink }}">← {{ .Parent.Title }}</a>
-<div class="eyebrow">{{ .Params.dauer }}{{ with .Params.video }} · Video {{ .dauer }}{{ end }}</div>
+<div class="eyebrow">{{ .Params.rubrik }} · {{ .Params.dauer }} mit Übung</div>
 <h1>{{ .Params.anfang }} <em>{{ .Params.akzent }}</em></h1>
-<div class="prose"><p>{{ .Params.einstieg }}</p></div>
-<a class="forward" href="{{ if or (eq .RelPermalink "/kunden/preis/") (eq .RelPermalink "/wachstum/preiserhoehung/") }}#preiswerk{{ else }}#uebung{{ end }}">Selbst ausprobieren <span aria-hidden="true">↓</span></a>
-{{ with .Params.video }}
-<figure class="film">
-<video controls playsinline preload="none" poster="{{ .pfad }}/cover.jpg" aria-label="{{ .titel }}"><source src="{{ .pfad }}/clip.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="{{ .pfad }}/clip.vtt"></video>
-<figcaption>{{ .hinweis }}</figcaption></figure>
-{{ $v := readFile (printf "static%s/clip.vtt" .pfad) }}
-<details class="wort"><summary>Video als Text lesen</summary><p>{{ range after 1 (split (trim $v "\n") "\n\n") }}{{ delimit (after 1 (split . "\n")) " " }} {{ end }}</p></details>
-{{ end }}
-{{ if in (slice "/kunden/preis/" "/kunden/preispakete/" "/kunden/preismetrik/" "/wachstum/preiserhoehung/" "/team/preisverhandlung/") .RelPermalink }}
-<nav aria-label="Preisstrategie" class="preisnav">{{ $here := .RelPermalink }}{{ range $url := slice "/kunden/preis/" "/kunden/preispakete/" "/kunden/preismetrik/" "/wachstum/preiserhoehung/" "/team/preisverhandlung/" }}{{ with site.GetPage $url }}<a href="{{ $url }}" {{ if eq $here $url }}aria-current="page"{{ end }}>{{ .Params.anfang | strings.TrimSuffix "." }}</a>{{ end }}{{ end }}</nav>{{ end }}
-<div class="lesetext">{{ .Content }}</div>
+<div class="essaytext">{{ .Content }}</div>
 {{ if or (eq .RelPermalink "/kunden/preis/") (eq .RelPermalink "/wachstum/preiserhoehung/") }}{{ partial "buch/preis.html" . }}{{ end }}
 {{ partial "buch/aufgabe.html" . }}
-{{ with .Params.fragen }}<section class="deeper"><h2>Weiterführende Fragen</h2>{{ range . }}<details class="reflect"><summary><span>{{ .frage }}</span></summary><p>{{ .antwort }}</p></details>{{ end }}</section>{{ end }}
-{{ $next := dict "/kunden/preis/" "/kunden/preispakete/" "/kunden/preispakete/" "/kunden/preismetrik/" "/kunden/preismetrik/" "/wachstum/preiserhoehung/" "/wachstum/preiserhoehung/" "/team/preisverhandlung/" }}
-{{ with index $next .RelPermalink }}{{ with site.GetPage . }}<div class="auswahl"><a class="kapitel folge" href="{{ .RelPermalink }}"><small>Nächste Übung · {{ .Parent.Title }}</small><strong>{{ .Params.frage }}</strong><span>{{ .Params.nutzen }} →</span></a></div>{{ end }}{{ end }}
-<div class="auswahl">
-{{ range .Params.anschluss }}{{ with site.GetPage (printf "/%s" .) }}<a class="kapitel" href="{{ .RelPermalink }}"><small>Weiterdenken · {{ .Title }}</small><strong>{{ .Description }} <b>→</b></strong></a>{{ end }}{{ end }}
-</div>
+{{ $here := .RelPermalink }}
+<aside class="weitere"><h2>Mehr zum Thema Preis</h2>
+{{ range slice "/kunden/preis/" "/kunden/preispakete/" "/kunden/preismetrik/" "/wachstum/preiserhoehung/" "/team/preisverhandlung/" }}{{ if ne $here . }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}"><small>{{ .Params.rubrik }}</small><strong>{{ .Params.frage }} →</strong></a>{{ end }}{{ end }}{{ end }}
+{{ range .Params.anschluss }}{{ with site.GetPage (printf "/%s" .) }}<a href="{{ .RelPermalink }}"><small>{{ .Title }}</small><strong>{{ .Params.essay }} →</strong></a>{{ end }}{{ end }}</aside>
 <div class="next"><a href="/themen/">Alle sechs Fähigkeiten →</a></div>
 </article></main>{{ partial "buch/fuss.html" . }}</div>{{ partial "buch/navigation.html" . }}</body></html>

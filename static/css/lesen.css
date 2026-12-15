@@ -1,0 +1,27 @@
+#anfang.book .storyview.leser{width:min(100% - 2 * var(--pad),790px);display:block;text-align:center}
+#anfang.book .leser .sub:first-child{display:table;color:#595754;font:500 15px/1.3 system-ui;margin-bottom:12px}
+#anfang.book .leser .symbol{display:block;margin:0 auto 10px;width:42px;height:42px}
+#anfang.book .leser .eyebrow{letter-spacing:.105em;margin:14px auto 18px;color:#b5141d}
+#anfang.book .leser h1{font:700 clamp(34px,5.4vw,64px)/1.06 "Helvetica Neue",Helvetica,Arial,sans-serif;max-width:23ch;letter-spacing:-.057em;margin:0 auto;text-wrap:balance;hyphens:manual}
+#anfang.book .leser h1 em{display:block;font:italic 1.05em/1.04 Georgia,serif;letter-spacing:-.045em;color:var(--red);margin:3px auto 0}
+#anfang.book .leser .essaytext,#anfang.book .leser .anwendung,#anfang.book .leser .weitere{width:100%;max-width:638px;margin:clamp(32px,5vw,57px) auto;text-align:left}
+#anfang.book .leser .essaytext p,#anfang.book .leser .anwendung p{font:400 clamp(19px,1.65vw,22px)/1.59 Georgia,"Times New Roman",serif;letter-spacing:-.006em;color:#201e1d;margin:0 0 1.05em;max-width:none;text-align:left;text-wrap:pretty;overflow-wrap:break-word}
+#anfang.book .leser .essaytext p strong{font-weight:700;letter-spacing:-.018em}
+#anfang.book .leser .essaytext h2,#anfang.book .leser .anwendung h2,#anfang.book .leser .weitere h2{font:700 clamp(25px,2.6vw,33px)/1.12 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.042em;margin:1.75em 0 .62em;text-wrap:balance;text-align:left;hyphens:manual;overflow-wrap:break-word}
+#anfang.book .leser .anwendung{padding:26px clamp(18px,3vw,32px) 25px;background:#f8f6f2;border-top:2px solid #c11920}
+#anfang.book .leser .anwendung h2{margin:.38em 0 .56em;font-size:clamp(23px,2.2vw,28px)}
+#anfang.book .leser .anwendung p{font-size:clamp(18px,1.6vw,20px);margin-bottom:0}
+#anfang.book .leser .anwendung .forward{display:inline-flex;font:600 16px/1.35 system-ui;margin:18px 0 0;padding:0;background:transparent;color:#a2161b;letter-spacing:-.01em;white-space:normal}
+#anfang.book .leser .weitere a{display:grid;gap:6px;padding:19px 0;border-top:1px solid #d8d5cf}
+#anfang.book .leser .weitere strong{font:600 clamp(18px,1.6vw,22px)/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.03em;text-wrap:pretty}
+#anfang.book .leser .weitere a:hover strong{color:#ac141b}
+#anfang.book .leser :is(.anwendung,.weitere) small{font:650 11px/1.35 system-ui;text-transform:uppercase;letter-spacing:.1em;color:#ae1218}
+#anfang.book .leser .einschub{margin:34px auto;width:min(100%,370px);text-align:center}
+#anfang.book .leser .einschub video{width:min(100%,285px);max-height:62svh;background:black;border-radius:9px;margin:0 auto}
+#anfang.book .leser .einschub figcaption{display:block;font:500 14px/1.45 system-ui;color:#625d58;margin:12px 0}
+#anfang.book .leser .next a{white-space:normal;line-height:1.5}
+@media(max-width:560px){#anfang.book .leser h1{font-size:clamp(29px,8.4vw,43px);hyphens:auto}#anfang.book .leser .essaytext p{font-size:clamp(18px,4.92vw,20px);line-height:1.52}#anfang.book .leser .essaytext h2{hyphens:auto}#anfang.book .leser .essaytext{margin-top:32px}}
+@media print{.leser :is(.weitere,.einschub,.next,.net){display:none!important}}
+
+#anfang.book .leser h1,#anfang.book .leser h1 em,#anfang.book .leser .essaytext h2{hyphens:manual;overflow-wrap:normal}
+@media(max-width:560px){#anfang.book .leser h1{font-size:clamp(27px,8.1vw,42px)}}

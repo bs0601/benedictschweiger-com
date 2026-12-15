@@ -1,23 +1,16 @@
 {
-  "title": "Preismetrik – Wofür schickst du die Rechnung?",
-  "description": "Vergleiche Nutzer und gelöste Fälle als Abrechnungseinheit für eine KI im Kundenservice.",
+  "title": "Preismetrik – Dein bester Kunde spart Zeit. Du verlierst 75 % Umsatz.",
+  "description": "Wie die Einheit auf deiner Rechnung bestimmt, ob sich ein besseres Produkt auch für dich lohnt.",
   "draft": false,
   "date": "2026-12-14",
   "weight": 28,
-  "frage": "Wofür schickst du die Rechnung?",
-  "nutzen": "Vergleiche Nutzer und gelöste Fälle als Abrechnungseinheit für eine KI im Kundenservice.",
-  "anfang": "Preismetrik.",
-  "akzent": "Wofür schickst du die Rechnung?",
+  "frage": "Dein bester Kunde spart Zeit. Du verlierst 75 % Umsatz.",
+  "nutzen": "Wie die Einheit auf deiner Rechnung bestimmt, ob sich ein besseres Produkt auch für dich lohnt.",
+  "anfang": "Dein bester Kunde spart Zeit.",
+  "akzent": "Du verlierst 75 % Umsatz.",
   "dauer": "5 Minuten",
-  "einstieg": "Deine Software spart dem Kunden so viel Arbeit, dass sein Team mit fünf Zugängen auskommt. Vorher waren es zwanzig. Du verlangst 100 € pro Zugang im Monat. Der Kunde ist begeistert. Dein Umsatz mit ihm fällt von 2.000 € auf 500 €.",
   "anschluss": [
     "ki"
-  ],
-  "fragen": [
-    {
-      "frage": "Was, wenn sich der Nutzen schwer beziffern lässt?",
-      "antwort": "Vergleiche die Kosten deiner Leistung, den Preis einer realistischen Alternative und den erwarteten Vorteil des Kunden. Frag nach, welchen Teil davon er selbst beeinflussen kann. Das gibt dir eine Grundlage für die Verhandlung."
-    }
   ],
   "aufgabe": {
     "titel": "Eine Rechnung auf Probe",
@@ -55,17 +48,32 @@
     ],
     "ergebnis": "Mein Vorschlag für die nächste Rechnung",
     "rueckblick": "Spiel den Streitfall einmal aus Sicht des Kunden durch. Bei welcher Rechnung würdest du selbst nachfragen?"
-  }
+  },
+  "rubrik": "Preismetrik"
 }
 
-*Gedankenexperiment mit fiktiven Zahlen.*
+Du entwickelst eine Software für den Kundenservice. Einer deiner Kunden hat 20 Zugänge gebucht, für jeden bezahlt er dir im Monat 100 Euro. Das sind 2.000 Euro monatlich.
 
-## Woran erkennt der Kunde den Wert?
+Nach einem halben Jahr Arbeit stellst du ihm deine neue KI vor. Sie erledigt einen großen Teil der wiederkehrenden Anfragen. Beim nächsten Gespräch ist dein Kunde begeistert. Er braucht jetzt nur noch fünf Zugänge.
 
-Wenn du stattdessen 2 € pro gelöstem Fall berechnest, erzielst du bei 1.000 Fällen wieder 2.000 €. Das beantwortet deine Umsatzfrage. Ob 2 € dem Kunden etwas bringen, hängt davon ab, was die Lösung bisher gekostet hat und ob sie genauso gut ist.
+Deine nächste Rechnung beläuft sich auf 500 Euro.
 
-## Was zählt als gelöst?
+## Die entscheidende Zeile auf der Rechnung
 
-Der Assistent schließt am Freitag einen Vorgang. Am Montag meldet sich die Kundin mit demselben Problem. Berechnest du jetzt zwei Fälle? Schon diese Frage zeigt, welches Verhalten du mit deiner Rechnung belohnst.
+Über die 100 Euro pro Zugang könntest du jetzt lange verhandeln. Mich interessiert an diesem fiktiven Beispiel viel mehr, warum da überhaupt „pro Zugang“ steht.
 
-Prüfe deine Einheit an drei echten Rechnungen. Rechne durch, was der Kunde bei viel und bei wenig Arbeit zahlt. Kann er den Betrag vorab abschätzen und anschließend nachvollziehen?
+Der Kunde hat ein Interesse daran, dass seine Kunden schnell eine vernünftige Antwort bekommen. Wie viele Leute sich dafür morgens in deine Software einloggen, dürfte ihm ziemlich egal sein.
+
+Ich würde mir zuerst zeigen lassen, wo er durch die neue Software die meiste Arbeit spart. Dann würde ich eine zweite Rechnung schreiben, erst mal nur auf dem Papier. Angenommen, er löst damit 1.000 Kundenanliegen im Monat. Bei zwei Euro pro Fall wäre ich wieder bei meinen 2.000 Euro.
+
+**Dass mir dieser Preis gefällt, weiß ich jetzt. Über den Wert für meinen Kunden weiß ich immer noch erstaunlich wenig.**
+
+Ich müsste zum Beispiel wissen, was ihn ein solcher Fall vorher gekostet hat und wie viel Arbeit nach der Antwort der KI noch bei seinem Team landet.
+
+## Die Kundin vom Freitag
+
+Am Freitag schließt die Software einen Vorgang. Am Montag schreibt dieselbe Kundin wieder, weil ihr Problem immer noch besteht. Ein Mitarbeiter kümmert sich darum. Auf deiner Rechnung stehen jetzt zwei gelöste Fälle.
+
+Spätestens an dieser Stelle würde ich mich mit dem Kunden hinsetzen und mit ihm ein paar echte Vorgänge durchgehen. Für welche davon würde er die zwei Euro gerne bezahlen? Wo fängt die Diskussion an?
+
+Eine gute Preiseinheit wächst für mich mit dem Wert, den der Kunde bekommt. Ob wir eine gefunden haben, merke ich oft erst, wenn ich versuche, ihm die Rechnung zu erklären.

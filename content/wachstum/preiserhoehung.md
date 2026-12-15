@@ -1,31 +1,16 @@
 {
-  "title": "Preise erhöhen – Wie viel Absatz darfst du verlieren?",
-  "description": "Berechne, wann eine Preiserhöhung oder ein Rabatt deinen Deckungsbeitrag verändert.",
+  "title": "Preise erhöhen – 20 % weniger verkaufen. Derselbe Gewinn.",
+  "description": "Was bei einer Preiserhöhung mit Absatz, Umsatz und Deckungsbeitrag passiert, wenn variable Stückkosten und Fixkosten gleich bleiben.",
   "draft": false,
   "date": "2026-12-14",
   "weight": 27,
-  "frage": "Wie viel Absatz darfst du verlieren?",
-  "nutzen": "Berechne, wann eine Preiserhöhung oder ein Rabatt deinen Deckungsbeitrag verändert.",
-  "anfang": "Preise erhöhen.",
-  "akzent": "Wie viel Absatz darfst du verlieren?",
+  "frage": "20 % weniger verkaufen. Derselbe Gewinn.",
+  "nutzen": "Was bei einer Preiserhöhung mit Absatz, Umsatz und Deckungsbeitrag passiert, wenn variable Stückkosten und Fixkosten gleich bleiben.",
+  "anfang": "20 % weniger verkaufen.",
+  "akzent": "Derselbe Gewinn.",
   "dauer": "6 Minuten",
-  "einstieg": "Du verkaufst 100 Stück zu je 100 €. Jetzt willst du 110 € verlangen. Dein Vertrieb befürchtet, dass jeder fünfte Verkauf wegfällt. Ist das ein Grund, den Preis zu lassen?",
   "anschluss": [
     "kunden"
-  ],
-  "fragen": [
-    {
-      "frage": "Warum rechnest du mit Stück statt Kunden?",
-      "antwort": "Ein Großkunde kann viele Stück abnehmen. Wenn er wegfällt, sagt die Zahl der verlorenen Kunden wenig über den Absatz aus."
-    },
-    {
-      "frage": "Sollte ich die Preise jedes Jahr erhöhen?",
-      "antwort": "Ich würde sie jährlich prüfen. Je nach Ziel kann der Einstiegspreis bleiben und nur das umfangreichste Angebot teurer werden. Auch alles so zu lassen ist eine Entscheidung."
-    },
-    {
-      "frage": "Wann reicht diese Rechnung nicht?",
-      "antwort": "Wenn sich der Produktmix ändert, eine weitere Schicht nötig wird oder Folgekäufe wegfallen, rechne diese Auswirkungen separat durch."
-    }
   ],
   "aufgabe": {
     "titel": "Die nächste Preisrunde vorbereiten",
@@ -63,15 +48,28 @@
     ],
     "ergebnis": "Mein Preisversuch",
     "rueckblick": "Vergleiche dieselbe Kundengruppe über gleich lange Zeiträume. Was könnte den Unterschied außer dem Preis erklären?"
-  }
+  },
+  "rubrik": "Preise erhöhen"
 }
 
-## Rechne erst den einzelnen Verkauf durch
+Du willst den Preis von 100 auf 110 Euro erhöhen. Dein Vertriebsleiter lehnt sich zurück und sagt, dass ihm dann jeder fünfte Verkauf durch die Lappen geht.
 
-Bei 60 € variablen Kosten bleiben bisher 40 € pro Stück. Bei 110 € sind es 50 €. Dein bisheriger Deckungsbeitrag liegt bei 4.000 €. Um ihn wieder zu erreichen, brauchst du 4.000 € geteilt durch 50 €, also **80 Verkäufe**.
+Ich würde ihm ein Blatt Papier rüberschieben und mit ihm die Rechnung machen. Es kann gut sein, dass er mit seiner Einschätzung recht hat und ihr beide hinterher trotzdem ganz entspannt seid.
 
-Der Absatz sinkt um 20 %, der Umsatz um 12 %. Der gesamte Deckungsbeitrag bleibt gleich. Wenn sich auch die Fixkosten nicht ändern, bleibt in diesem Beispiel ebenso viel Gewinn übrig.
+## Die zehn Euro bleiben bei dir
 
-## Was würdest du im Vertrieb fragen?
+Angenommen, du verkaufst heute 100 Stück. Für jedes Stück fallen 60 Euro variable Kosten an. Von den 100 Euro Verkaufspreis bleiben dir also 40 Euro, mit denen du deine Fixkosten deckst und Gewinn erwirtschaftest. Macht zusammen 4.000 Euro Deckungsbeitrag.
 
-„Welche Aufträge würden uns bei dem neuen Preis vermutlich entgehen? Was haben diese Kunden zuletzt stattdessen gewählt?“ Eine Grenze lässt sich ausrechnen. Wie sich Kunden tatsächlich entscheiden, musst du herausfinden.
+Jetzt erhöhst du den Preis um zehn Euro. Solange dich ein Stück weiterhin 60 Euro kostet, bleiben dir pro Verkauf 50 Euro. Um wieder auf 4.000 Euro zu kommen, musst du 80 Stück verkaufen.
+
+Dein Vertriebsleiter hat genau den Absatz verloren, den er befürchtet hat. Der Umsatz ist von 10.000 auf 8.800 Euro zurückgegangen. Bei unveränderten Fixkosten ist dein Gewinn gleich geblieben.
+
+**Jetzt würde ich das Blatt umdrehen und ihn bitten, mir die Aufträge zu zeigen, die er für gefährdet hält.**
+
+## Der Teil, den der Rechner offenlässt
+
+Vielleicht meint er einen einzigen großen Kunden, der regelmäßig nachbestellt. Dann interessiert mich, was an den Folgeaufträgen hängt. Vielleicht meint er viele kleine Aufträge, für die das Team heute schon Überstunden macht. Dann würde ich gerne wissen, was wir mit der frei werdenden Zeit anfangen könnten.
+
+Die Rechnung hilft mir, diese Diskussion zu führen. Wie die Kunden reagieren werden, verrät sie mir nicht.
+
+Deshalb würde ich die Preise einmal im Jahr durchgehen, jedes Angebot für sich. Wenn du für die aufwendigste Variante inzwischen einen zweiten Projektleiter brauchst, kann dort eine Anpassung überfällig sein. Für die Kunden, die mit deiner einfachsten Variante einsteigen, hat sich womöglich überhaupt nichts geändert.
