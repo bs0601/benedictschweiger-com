@@ -10,5 +10,5 @@
 <aside class="weitere"><h2>Mehr zum Thema Preis</h2>
 {{ range slice "/kunden/preis/" "/kunden/preispakete/" "/kunden/preismetrik/" "/wachstum/preiserhoehung/" "/team/preisverhandlung/" }}{{ if ne $here . }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}"><small>{{ .Params.rubrik }}</small><strong>{{ .Params.frage }} →</strong></a>{{ end }}{{ end }}{{ end }}
 {{ range .Params.anschluss }}{{ with site.GetPage (printf "/%s" .) }}<a href="{{ .RelPermalink }}"><small>{{ .Title }}</small><strong>{{ .Params.essay }} →</strong></a>{{ end }}{{ end }}</aside>
-<div class="next"><a href="/themen/">Alle sechs Fähigkeiten →</a></div>
+<div class="next"><a href="/themen/">Alle Themen zur Führung →</a></div>
 </article></main>{{ partial "buch/fuss.html" . }}</div>{{ partial "buch/navigation.html" . }}</body></html>

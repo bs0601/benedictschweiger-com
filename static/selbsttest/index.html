@@ -4,13 +4,13 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Zwei Tage ohne dich · Benedict Schweiger</title><link rel="canonical" href="https://benedictschweiger.com/selbsttest/">
-<meta name="description" content="Zwei Tage ohne dich. Finde mit zwei Fragen heraus, wo dein Team im Tagesgeschäft auf dich angewiesen ist.">
+<meta name="description" content="Was wartet auf dich, wenn du zwei Tage fehlst? Zwei Fragen und eine Gesprächsvorlage für die nächste Übergabe im Team.">
 <meta property="og:title" content="Zwei Tage ohne dich · Benedict Schweiger">
-<meta property="og:description" content="Zwei Tage ohne dich. Finde mit zwei Fragen heraus, wo dein Team im Tagesgeschäft auf dich angewiesen ist.">
+<meta property="og:description" content="Was wartet auf dich, wenn du zwei Tage fehlst? Zwei Fragen und eine Gesprächsvorlage für die nächste Übergabe im Team.">
 <meta property="og:locale" content="de_DE"><meta property="og:type" content="website">
 <meta property="og:url" content="https://benedictschweiger.com/selbsttest/"><meta property="og:image" content="https://benedictschweiger.com/images/j27-742a93e637b8.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/css/junto27.css"></head><body><div id="anfang" class="book selbsttest"><header class="wrap"><a class="mark" href="/">Benedict Schweiger</a><button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menü"></button><nav id="links"><a class="navitem" href="/">Startseite</a><a class="navitem" href="/warum/">Warum das wichtig ist</a><a class="navitem" href="/themen/">Fähigkeiten</a><a class="navitem" href="/faktoren/">Zehn Faktoren</a><a class="navitem" href="/selbsttest/">Selbsttest</a><a class="navitem" href="/junto27/">Junto27</a><a class="navitem" href="/impressum/">Impressum</a><a class="navitem" href="/datenschutz/">Datenschutz</a></nav></header><main><section class="wrap essay" id="selbsttest"><canvas id="seed" width="160" height="160" aria-hidden="true"></canvas><div class="tag">Selbsttest</div><div class="embedded" id="j27-kurz" lang="de">
+<link rel="stylesheet" href="/css/junto27.css"></head><body><div id="anfang" class="book selbsttest"><header class="wrap"><a class="mark" href="/">Benedict Schweiger</a><button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menü"></button><nav id="links"><a class="navitem" href="/">Startseite</a><a class="navitem" href="/warum/">Über mich</a><a class="navitem" href="/themen/">Drei Dimensionen</a><a class="navitem" href="/faktoren/">Zehn Faktoren</a><a class="navitem" href="/selbsttest/">Selbsttest</a><a class="navitem" href="/junto27/">Junto 27</a><a class="navitem" href="/warum/#beratung">Beratung</a><a class="navitem" href="/impressum/">Impressum</a><a class="navitem" href="/datenschutz/">Datenschutz</a></nav></header><main><section class="wrap essay" id="selbsttest"><canvas id="seed" width="160" height="160" aria-hidden="true"></canvas><div class="tag">Selbsttest</div><div class="embedded" id="j27-kurz" lang="de">
 <style>
 #j27-kurz{padding:12px 7px;container-type:inline-size}
 #j27-kurz .probe{color:#111;background:#fff;text-align:center;font:17px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.022em;padding:26px clamp(14px,5cqw,32px) 16px;max-width:460px;margin:0 auto;border:1px solid #e5e5e5;border-radius:12px;box-sizing:border-box}
@@ -89,7 +89,7 @@ function render(){
  root.querySelectorAll('.steps span').forEach((s,k)=>s.classList.toggle('filled',k<=n))
  set('.question',done?'':n===0?'Was bleibt ohne dich liegen?':'')
  set('.detail',opened?cards[card][1]:done?result[2]:'')
- set('.message',opened?cards[card][2]:done?['Hol dir die Vorlage, mit der du die nächste Freigabe ans Team abgibst.','Hol dir die Vorlage, mit der du Vorbereitung und Entscheidung aufteilst.','Hol dir die Vorlage für eure nächste Vertretung.','Hol dir die Vorlage, mit der ihr die Mehrarbeit sichtbar macht.'][card]:'')
+ set('.message',opened?cards[card][2]+' '+['Eine KI darf fehlende Angaben markieren. Die Freigabe bleibt bei euch.','Wer prüft die Zahlen im Entwurf am Original, bevor du unterschreibst?','Welche Zeit hältst du dir bei der nächsten Vertretung frei?','Welche Aufgabe kannst du selbst streichen, um dein Team zu entlasten?'][card]:done?['Hol dir die Vorlage, mit der du die nächste Freigabe ans Team abgibst.','Hol dir die Vorlage, mit der du Vorbereitung und Entscheidung aufteilst.','Hol dir die Vorlage für eure nächste Vertretung.','Hol dir die Vorlage, mit der ihr die Mehrarbeit sichtbar macht.'][card]:'')
  options.replaceChildren()
  if(!done)(n===0?topics:i===2?team:delays).forEach(([label,hint],v)=>{
  const b=document.createElement('button')
@@ -113,7 +113,7 @@ render()
 })()
 </script>
 </div>
-</section><a class="sub" href="/systeme/">Zurück zu den Systemen</a></main><footer class="wrap"><a class="note" href="/themen/">Alle Fähigkeiten</a><a class="note" href="/">Startseite</a></footer></div><script>const menu=document.getElementById('menu'),links=document.getElementById('links')
+</section><a class="sub" href="/systeme/">Zurück zu den Systemen</a><a class="sub" href="/junto27/">Mit deinem Fall zu Junto 27 →</a></main><footer class="wrap"><a class="note" href="/themen/">Drei Dimensionen</a><a class="note" href="/">Startseite</a></footer></div><script>const menu=document.getElementById('menu'),links=document.getElementById('links')
 function closeMenu(){menu.setAttribute('aria-expanded','false')}
 menu.onclick=()=>menu.getAttribute('aria-expanded')==='true'?closeMenu():menu.setAttribute('aria-expanded','true')
 links.onclick=closeMenu
