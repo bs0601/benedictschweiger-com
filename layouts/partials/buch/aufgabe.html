@@ -32,7 +32,7 @@ function show(n,focus=true){
  if(focus){sets[n].tabIndex=-1;sets[n].focus({preventScroll:true});area.scrollIntoView({block:'start'})}
 }
 form.oninput=()=>{sample.hidden=true;msg.textContent=''}
-sample.onclick=()=>{form.querySelectorAll('textarea').forEach(t=>t.value=t.dataset.beispiel);sample.hidden=true;msg.textContent='Fiktives Küchenstudio · Alle Felder lassen sich ändern.'}
+sample.onclick=()=>{form.querySelectorAll('textarea').forEach(t=>t.value=t.dataset.beispiel);sample.hidden=true;msg.textContent='{{ if .frei }}Fiktives Beispiel · Alle Felder lassen sich ändern.{{ else }}Fiktives Küchenstudio · Alle Felder lassen sich ändern.{{ end }}'}
 back.onclick=()=>show(step-1)
 form.onsubmit=e=>{
  e.preventDefault()

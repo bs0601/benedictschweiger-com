@@ -1,11 +1,15 @@
 {{ partial "buch/kopf.html" . }}
 <main><article class="storyview lesson leser">
 {{ .Content }}
+<div class="leseweg"><small>{{ if eq .Section "wachstum" }}Die zehn Prinzipien umgedreht{{ else }}Nächster Essay{{ end }}</small><a href="{{ .Params.nextlink }}">{{ .Params.nexttext }}</a></div>
+{{ if eq .Section "fokus" }}<a class="sub" href="/life-design/wochenplan/">Life Design · Meine Woche planen →</a>{{ end }}
+{{ if eq .Section "kunden" }}<a class="sub" href="/marketing-growth/kaufentscheidung/">Wie wir herausgefunden haben, weshalb Kunden bei uns kaufen →</a>{{ end }}
+{{ if eq .Section "wachstum" }}<a class="sub" href="/marketing-growth/aufrufe/">Was mir die Aufrufe über unsere Kunden verraten →</a>{{ end }}
 {{ $own := .RegularPages.ByWeight }}
 {{ $others := where (where site.RegularPages "Type" "lektion") "Section" "ne" .Section }}
 {{ $list := $own | append (where $others "Params.anschluss" "intersect" (slice .Section)) }}
-{{ if $list }}<aside class="weitere"><h2>{{ if gt (len $list) 1 }}Zum Weiterlesen{{ else }}Passend dazu{{ end }}</h2>
+{{ if $list }}<aside class="weitere"><h2>Im Vertrieb ausprobieren</h2>
 {{ range $list }}<a href="{{ .RelPermalink }}"><small>{{ .Params.rubrik }}</small><strong>{{ .Params.frage }} →</strong></a>{{ end }}</aside>{{ end }}
-<div class="next"><a class="note" href="{{ .Params.nextlink }}">{{ .Params.nexttext }}</a></div></article></main>
+</article></main>
 {{ partial "buch/fuss.html" . }}</div>
 {{ if eq .Section "systeme" }}{{ partial "buch/animation.html" . }}{{ else }}{{ partial "buch/navigation.html" . }}{{ end }}</body></html>

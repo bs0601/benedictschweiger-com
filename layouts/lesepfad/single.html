@@ -1,0 +1,11 @@
+{{ partial "buch/kopf.html" . }}
+<main><article class="storyview lesson lernen leser">
+<a class="sub" href="{{ .Parent.RelPermalink }}">← {{ .Parent.Title }}</a>
+<div class="eyebrow">{{ .Params.rubrik }}</div>
+<h1>{{ .Params.anfang }} <em>{{ .Params.akzent }}</em></h1>
+<div class="essaytext">{{ .Content }}</div>
+{{ partial "buch/aufgabe.html" . }}
+{{ with .PrevInSection }}<div class="leseweg"><small>Weiterlesen · {{ .Parent.Title }}</small><a href="{{ .RelPermalink }}">{{ .Title }} →</a></div>{{ end }}
+{{ range .Params.more }}<div class="leseweg"><small>{{ .label }}</small><a href="{{ .url }}">{{ .title }} →</a></div>{{ end }}
+<a class="sub" href="{{ .Parent.RelPermalink }}">Alle Beiträge zu {{ .Parent.Title }}</a>
+</article></main>{{ partial "buch/fuss.html" . }}</div>{{ partial "buch/navigation.html" . }}</body></html>

@@ -33,18 +33,18 @@
           "Beleg"
         ],
         "beispiel": [
-          "Wie ist bei beiden Angeboten der Ausbau und die Entsorgung geregelt?",
+          "Wer baut bei den beiden Angeboten die alte Küche aus und entsorgt sie?",
           "Der Kunde hat ein separates Angebot über 700 € dafür. Es bleiben 500 € Unterschied."
         ]
       },
       {
         "titel": "Spielraum",
-        "frage": "Was darf der Vertrieb allein entscheiden und wann holt er jemanden dazu?",
+        "frage": "Wie weit darfst du beim Preis selbst gehen? Wann brauchst du die Zustimmung deines Chefs?",
         "felder": [
-          "Leitplanke"
+          "Das darf ich selbst entscheiden"
         ],
         "beispiel": [
-          "Ein Paket ohne Koordination zum Listenpreis anbieten. Bei einem Sonderpreis für denselben Umfang zuerst die Marge prüfen und die Leitung einbeziehen."
+          "Ich darf das Paket ohne die Terminplanung zum normalen Preis anbieten. Will der Kunde dieselbe Leistung günstiger, rechne ich aus, was uns bleibt, und frage meine Chefin."
         ]
       }
     ],
@@ -56,26 +56,28 @@
 
 „Wenn Sie mir die 1.200 Euro entgegenkommen, unterschreibe ich heute.“
 
-Ich finde, das ist ein verdammt guter Satz, um ein Vertriebstraining anzufangen. Vor allem, wenn der Verkäufer schon den ganzen Vormittag mit der Planung dieser Küche verbracht hat und den Auftrag jetzt unbedingt haben will.
+Wenn ich jetzt 1.200 Euro nachlasse, weiß ich noch gar nicht, ob ich dir einen Rabatt gebe oder eine Leistung schenke, die dir das andere Küchenstudio extra berechnet. Genau diesen Moment würde ich mit einem Verkäufer üben. Nach einem ganzen Vormittag Küchenplanung will er den Auftrag wahrscheinlich genauso gerne haben wie ich.
 
-Ich spiele mal den Verkäufer. Du hast mir gerade das Angebot vom anderen Küchenstudio auf den Tisch gelegt.
+Ich spiele mal den Verkäufer. Du hast mir gerade das Angebot vom anderen Küchenstudio auf den Tisch gelegt. Bevor wir über den Preis sprechen, würde ich gerne wissen, wer sich bei dir zu Hause um die alte Küche kümmert.
 
 ## Die ersten 700 Euro
 
-Wir legen beide Angebote nebeneinander. Geräte, Fronten und Arbeitsplatte sind identisch. Auch bei der Montage finden wir keinen Unterschied. Dann frage ich dich, wer bei dem anderen Angebot eigentlich deine alte Küche ausbaut und entsorgt.
+Auf den ersten Blick sieht es tatsächlich nach derselben Küche aus. Geräte, Schranktüren und Arbeitsplatte stimmen überein. Auch der Einbau steht in beiden Angeboten. Für den Ausbau und die Entsorgung der alten Küche findest du beim anderen Studio aber keinen Preis.
 
-Dafür hast du dir schon ein separates Angebot über 700 Euro eingeholt. Die müsstest du beim anderen Studio noch dazurechnen. Bei uns sind Ausbau und Entsorgung schon drin. Damit liegen wir noch 500 Euro auseinander.
+Dafür hast du dir ein eigenes Angebot über 700 Euro geholt. Bei uns ist beides schon im Preis enthalten. Wenn du die 700 Euro zum günstigeren Angebot dazurechnest, schrumpft der Unterschied von 1.200 auf 500 Euro.
 
 ## Die letzten 500 Euro
 
 Ich erkläre dir, dass bei uns ein Kollege die Termine mit dem Elektriker und dem Installateur abstimmt. Du schaust mich an und sagst, dass das bei dir der Bauleiter übernimmt.
 
-Jetzt hast du einen Punkt. Ich kann dir lange erzählen, wie viel Arbeit uns die Koordination macht. Du hast schon jemanden dafür bezahlt.
+Jetzt hast du einen Punkt. Ich kann dir noch so lange erklären, wie viele Telefonate uns das kostet. Du hast dafür schon jemanden bezahlt.
 
 Wenn ich dir die Küche auch ohne diese Leistung verkaufen kann, rechne ich dir das gerne aus. Wenn ich bei genau derselben Leistung immer noch teurer bin, möchte ich spätestens jetzt wissen, wie weit ich dir beim Preis entgegenkommen darf.
 
 ## Wie oft muss ich meinen Chef fragen?
 
-In den Preisprojekten war mir immer wichtig, dass wir genau diese Gespräche vorher mit dem Vertrieb üben. Der Leistungskatalog liegt auf dem Tisch, die Preise und die Regeln für Sonderkonditionen auch. Dann kommt ein Kollege mit dem günstigeren Angebot zur Tür rein.
+Wenn ich Unternehmen bei ihren Preisen beraten habe, wollte ich solche Gespräche vorher mit den Verkäufern üben. Wir legen auf den Tisch, welche Leistungen im Preis enthalten sind, was jede einzeln kostet und wann wir einen Rabatt geben dürfen. Dann spielt ein Kollege den Kunden mit dem günstigeren Angebot.
 
 Wenn ich als Verkäufer zum dritten Mal aufstehen muss, um kurz meinen Chef zu fragen, hole ich ihn beim nächsten Durchgang direkt dazu. Mich würde interessieren, welche dieser drei Entscheidungen ich beim nächsten Kunden selbst treffen darf.
+
+Als Chef würde ich in der zweiten Runde selbst den Verkäufer spielen. Dann merke ich ziemlich schnell, ob ich mit meinen eigenen Regeln vor dem Kunden eine vernünftige Entscheidung treffen kann.

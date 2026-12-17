@@ -1,11 +1,11 @@
 <section id="preiswerk" aria-labelledby="preistitel">
 <noscript>Für die interaktive Auswertung bitte JavaScript aktivieren. Das Beispiel im Text lässt sich auch von Hand durchgehen.</noscript>
 {{ if eq .RelPermalink "/kunden/preis/" }}
-<h2 id="preistitel">Deine Werttreibermatrix</h2>
-<p>Ein Kunde, ein Kauf, drei mögliche Gründe. Ändere die fiktiven Antworten oder trage die Antworten aus deinem Gespräch ein.</p>
+<h2 id="preistitel">Was gab den Ausschlag?</h2>
+<p>Trag für einen Kunden drei mögliche Kaufgründe ein. Gib jedem Grund die beiden Noten, die der Kunde genannt hat. Zum Ausprobieren stehen schon erfundene Antworten in den Feldern.</p>
 <p><b>Wichtigkeit</b> von 1 (unwichtig) bis 5 (entscheidend). <b>Vergleich</b> von 1 (viel schlechter) über 3 (gleich gut) bis 5 (viel besser).</p>
 <div id="treiber"></div>
-<p>Für diese Übung zählt eine 4 oder 5 als hoch. Ein fehlender Vergleich bleibt offen.</p>
+<p>Eine 4 oder 5 zählt hier als hohe Note. Hat dein Kunde keinen Vergleich, wähle „Offen“. Schau zuerst auf die Gründe, die ihm wichtig waren und bei denen ihr besser wart.</p>
 <div class="quadrate" aria-live="polite">
 {{ range slice "Wichtig · kein Vorsprung" "Wichtig · Vorsprung" "Weniger wichtig · kein Vorsprung" "Weniger wichtig · Vorsprung" }}<div><b>{{ . }}</b><span></span></div>{{ end }}</div>
 <p id="offen"></p><output id="bilanz"></output>
@@ -20,7 +20,7 @@ function draw(){
  }
  fields.forEach((el,i)=>el.textContent=groups[i].join(' · ')||'—')
  document.querySelector('#offen').textContent=groups[4].length?'Noch offen · '+groups[4].join(' · '):''
- document.querySelector('#bilanz').textContent=groups[1].length?'Frag nach „'+groups[1][0]+'“. Woran haben Sie diesen Unterschied schon vor Ihrer Zusage erkannt?':groups[0].length?'Frag nach „'+groups[0][0]+'“. Was hätte Ihnen eine Entscheidung für uns leichter gemacht?':'Welches Kriterium war für Ihre Entscheidung am wichtigsten? Ergänze die Antwort des Kunden.'
+ document.querySelector('#bilanz').textContent=groups[1].length?'Frag nach „'+groups[1][0]+'“. Woran haben Sie diesen Unterschied schon vor Ihrer Zusage erkannt?':groups[0].length?'Frag nach „'+groups[0][0]+'“. Was hätte Ihnen eine Entscheidung für uns leichter gemacht?':'Was war Ihnen beim Kauf am wichtigsten? Ergänze die Antwort des Kunden.'
 }
 function start(blank){
  box.replaceChildren();rows.length=0
@@ -45,13 +45,13 @@ document.querySelector('#preiswerk').addEventListener('click',e=>{if(e.target.id
 <button type="button" id="preisleer">Leeren</button>
 {{ else }}
 <h2 id="preistitel">Was bleibt vom neuen Preis?</h2>
-<p>Ein Angebot, ein Zeitraum, gleiche variable Kosten pro Stück. Gib Nettowerte ein. Probiere auch einen Rabatt aus.</p>
+<p>Vergleiche denselben Artikel über gleich lange Zeiträume. Gib Preise und Kosten ohne Mehrwertsteuer ein. Die Kosten pro Stück bleiben in dieser Rechnung gleich. Du kannst auch einen niedrigeren Preis ausprobieren.</p>
 <div class="paar zahlen">
 {{ range slice (slice "altpreis" "Bisheriger Preis in €" "100") (slice "kosten" "Variable Kosten je Stück in €" "60") (slice "menge" "Bisherige Stückzahl" "100") (slice "neupreis" "Neuer Preis in €" "110") (slice "erwartet" "Erwartete Stückzahl" "80") }}
 <label>{{ index . 1 }}<input type="text" inputmode="decimal" id="{{ index . 0 }}" value="{{ index . 2 }}" autocomplete="off" maxlength="12"></label>{{ end }}</div>
 <output id="bilanz" aria-live="polite"></output>
 <p id="rechnung"></p>
-<p>Die Mindestmenge ist der bisherige Gesamtdeckungsbeitrag geteilt durch den neuen Stückdeckungsbeitrag, auf ganze Stück aufgerundet. Die erwartete Menge ist deine Annahme.</p>
+<p>So findest du die Mindestmenge. Teile den Betrag, der dir bisher insgesamt vor den Fixkosten blieb, durch den Betrag, der dir jetzt pro Stück bleibt. Runde auf das nächste ganze Stück auf. Wie viele Stück du tatsächlich verkaufen wirst, schätzt du selbst.</p>
 <script>
 (()=>{
 const root=document.querySelector('#preiswerk'),out=root.querySelector('output'),line=root.querySelector('#rechnung'),inputs=[...root.querySelectorAll('input')]
@@ -64,13 +64,13 @@ function calc(){
  return Math.round(Number(t.replace(',','.'))*(count?1:100))})
  const [p,c,q,n,x]=values
  if(!values.every(Number.isSafeInteger)||p<=0||q<1||n<=0){out.textContent='Bitte alle Felder ausfüllen. Preise ohne Tausenderpunkte und mit höchstens zwei Nachkommastellen eingeben. Die Stückzahlen müssen ganz sein.';return}
- if(p<=c){out.textContent='Der bisherige Stückdeckungsbeitrag muss positiv sein. Bitte prüfe deine Ausgangswerte.';return}
- if(n<=c){out.textContent='Der neue Preis deckt höchstens die variablen Kosten. Keine Absatzmenge erreicht den bisherigen positiven Deckungsbeitrag.';return}
+ if(p<=c){out.textContent='Für diesen Vergleich muss der bisherige Preis höher sein als die variablen Kosten pro Stück.';return}
+ if(n<=c){out.textContent='Bei diesem Preis bleibt pro Stück nichts für deine Fixkosten übrig. Auch mit mehr Verkäufen erreichst du den bisherigen Betrag nicht.';return}
  const old=(p-c)*q,current=(n-c)*x,delta=current-old
  if(![old,current,p*q,n*x].every(Number.isSafeInteger)){out.textContent='Bitte rechne mit kleineren Beträgen oder einer kürzeren Periode.';return}
  const min=Math.ceil(old/(n-c)),diff=q-min
  out.textContent='Mindestens '+fmt(min)+' Stück für den bisherigen Deckungsbeitrag. '+(diff===0?'Du brauchst mindestens die bisherige Stückzahl.':diff>0?'Bis zu '+fmt(diff)+' Stück weniger sind möglich.':'Du brauchst '+fmt(-diff)+' Stück mehr.')
- line.textContent='Bei '+fmt(x)+' Stück verändert sich der Umsatz von '+eur(p*q)+' auf '+eur(n*x)+'. Gesamtdeckungsbeitrag bisher '+eur(old)+', neu '+eur(current)+'. '+(delta===0?'Er bleibt gleich.':'Das sind '+eur(Math.abs(delta))+(delta>0?' mehr.':' weniger.'))
+ line.textContent='Bei '+fmt(x)+' Stück verändert sich der Umsatz von '+eur(p*q)+' auf '+eur(n*x)+'. Vor Abzug der Fixkosten bleiben dir bisher '+eur(old)+', neu '+eur(current)+'. '+(delta===0?'Der Betrag bleibt gleich.':'Das sind '+eur(Math.abs(delta))+(delta>0?' mehr.':' weniger.'))
 }
 root.oninput=calc;root.onclick=e=>{if(e.target.id==='preismuster'){inputs.forEach(i=>i.value=i.defaultValue);calc()}};calc()
 })()

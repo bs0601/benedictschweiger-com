@@ -1,11 +1,11 @@
 {
   "title": "Preisstrategie – Bestnoten für die Beratung. Was sagt mir das jetzt?",
-  "description": "Wie du mit einer Werttreibermatrix herausfindest, was deine Kunden an dir schätzen und was dich von anderen unterscheidet.",
+  "description": "Wie wichtig war die Beratung beim Kauf? Und war sie anderswo genauso gut? Zwei Fragen, mit denen du herausfindest, warum ein Kunde bei dir kauft.",
   "draft": false,
   "date": "2026-12-14",
   "weight": 25,
   "frage": "Bestnoten für die Beratung. Was sagt mir das jetzt?",
-  "nutzen": "Wie du mit einer Werttreibermatrix herausfindest, was deine Kunden an dir schätzen und was dich von anderen unterscheidet.",
+  "nutzen": "Wie wichtig war die Beratung beim Kauf? Und war sie anderswo genauso gut? Zwei Fragen, mit denen du herausfindest, warum ein Kunde bei dir kauft.",
   "anfang": "Bestnoten für die Beratung.",
   "akzent": "Was sagt mir das jetzt?",
   "dauer": "8 Minuten",
@@ -17,7 +17,7 @@
     "schritte": [
       {
         "titel": "Vermutung",
-        "frage": "Welchen Vorteil vermutest du bei einer konkreten Kundengruppe?",
+        "frage": "Was schätzen bestimmte Kunden an euch mehr als an anderen Anbietern?",
         "felder": [
           "Kundengruppe und Vorteil"
         ],
@@ -27,7 +27,7 @@
       },
       {
         "titel": "Kundengespräch",
-        "frage": "Frag jemanden, der diesen Vorteil wichtig fand und euch besser bewertet hat. Was war vor der Zusage schon klar?",
+        "frage": "Frag einen Kunden, dem dieser Unterschied wichtig war. Woran hat er ihn vor dem Kauf erkannt?",
         "felder": [
           "Meine offene Frage"
         ],
@@ -37,7 +37,7 @@
       },
       {
         "titel": "Gegenprobe",
-        "frage": "Welcher verlorene Auftrag könnte deine Erklärung ins Wanken bringen?",
+        "frage": "Wer hat trotz dieses Vorteils woanders gekauft? Was möchtest du von dieser Person wissen?",
         "felder": [
           "Wen ich frage und was ich prüfen will"
         ],
@@ -52,36 +52,40 @@
   "rubrik": "Preisstrategie"
 }
 
-Du fragst zehn Kunden deines Küchenstudios, wie wichtig ihnen eine gute Beratung ist. Alle zehn geben dir eine Fünf von fünf möglichen Punkten.
+Wenn zehn Kunden deiner Beratung die Bestnote geben, würde ich noch keinen Euro mehr dafür verlangen. Mich interessiert, welche dieser zehn Kunden bei dir etwas bekommen haben, das ihnen im Küchenstudio nebenan gefehlt hat.
 
-Damit kann ich erst mal wenig anfangen. Ich würde dieselben zehn Leute bitten, eure Beratung mit der im anderen Küchenstudio zu vergleichen. Acht fanden sie dort genauso gut. Zwei erzählen dir, dass ihr euch deutlich mehr Zeit genommen habt.
+Stell dir vor, du fragst die zehn zuerst, wie wichtig ihnen die Beratung beim Kauf ihrer Küche war. Alle geben fünf von fünf möglichen Punkten. Dann fragst du, wie gut ihr im Vergleich zum anderen Studio wart. Acht fanden die Beratung dort genauso gut. Zwei erzählen dir, dass ihr euch deutlich mehr Zeit genommen habt.
 
-Mit den beiden würde ich mich gerne unterhalten.
+Mit den beiden würde ich mich gerne unterhalten. Denn „mehr Zeit“ kann auch heißen, dass der Termin eine halbe Stunde länger gedauert hat.
 
 ## Die Schublade neben der Spülmaschine
 
-Bei Simon-Kucher habe ich mich viel damit auseinandergesetzt, welchen Wert eine Leistung für den Kunden hat. Das war später die Grundlage für vieles, was ich im Marketing gemacht habe. Wenn ich weiß, was die Leute an unserer Arbeit besonders schätzen, kann ich ihnen das schon zeigen, bevor sie bei uns kaufen.
+Als ich bei der Unternehmensberatung Simon-Kucher an Preisen gearbeitet habe, ging es oft darum, was eine Leistung für den Käufer wert ist. Das hat später meine Arbeit im Marketing geprägt. Wenn ich weiß, was Kunden an unserer Beratung schätzen, kann ich schon vor dem Kauf zeigen, was sie davon haben.
 
 Nur könnte sich „Wir nehmen uns Zeit für Sie“ so ziemlich jedes Küchenstudio ans Fenster schreiben.
 
-Wofür hat sich die Beraterin denn Zeit genommen?
+Ich will wissen, was in dieser halben Stunde passiert ist.
 
-Vielleicht hat sie einem der beiden noch einmal aufgezeichnet, wie weit sich die Schublade neben der Spülmaschine rausziehen lässt. Erst auf der Zeichnung hat er gesehen, dass er beim Ausräumen jedes Mal die Spülmaschine zumachen müsste, um die Schublade zu öffnen.
+Vielleicht hat die Beraterin einem der beiden aufgezeichnet, wie weit die Schublade neben der Spülmaschine aufgeht. Erst auf der Zeichnung sieht er das Problem. Um das Besteck einzuräumen, müsste er jedes Mal erst die Spülmaschine schließen.
 
-Mit der Zeichnung könnte ich dir ziemlich gut zeigen, was dir eine halbe Stunde mehr Beratung in den nächsten zehn Jahren bringt.
+Wenn die beiden die Schublade jetzt noch an eine andere Stelle setzen, spart ihm die halbe Stunde Beratung in den nächsten zehn Jahren jeden Tag einen Handgriff.
 
-## Wen ich nach der Umfrage anrufen würde
+## Wie ich die beiden Kunden finde
 
-Ich lese mir gerne die guten und die schlechten Google-Rezensionen durch. Eine KI kann mir die Themen danach sortieren, wie oft sie vorkommen. Die Liste ergänze ich mit dem, was ich von Kollegen und in Kundengesprächen höre. Manche Dinge sind für die Leute so selbstverständlich, dass sie sie in einer Bewertung gar nicht erwähnen.
+Wenn du am Ende der Umfrage jemanden finden willst, der dir so eine Geschichte erzählen kann, brauchst du am Anfang eine Idee davon, worauf deine Kunden beim Kauf achten. Ich lese mir dafür bei Google die guten und die schlechten Bewertungen durch. Eine künstliche Intelligenz (KI) kann zählen, wie oft jemand die Beratung oder die Lieferzeit erwähnt. Ich ergänze, was ich von Kollegen und Kunden höre. Manche Dinge sind für die Leute so selbstverständlich, dass sie sie gar nicht aufschreiben.
 
-Jeden dieser Punkte lasse ich von den Kunden zweimal bewerten, jeweils von eins bis fünf. Wie wichtig war dir das bei deiner Entscheidung? Und wie haben wir dabei im Vergleich zu dem anderen Anbieter abgeschnitten?
+Jeder Kunde gibt für jeden Punkt zwei Noten von eins bis fünf. Die erste sagt mir, wie wichtig ihm zum Beispiel die Beratung war. Mit der zweiten vergleicht er uns mit dem anderen Anbieter. Eine Drei heißt, dass beide gleich gut waren. Eine Fünf heißt, dass wir viel besser waren.
 
-Für die Interviews interessiert mich, wer beim selben Punkt zweimal eine hohe Bewertung gegeben hat. Es kann nämlich sein, dass der einen Hälfte die Beratung besonders wichtig ist und die andere Hälfte uns darin besonders gut findet. Die beiden Durchschnittswerte sehen ganz ordentlich aus, aber womöglich hat kein einziger Kunde beides gesagt.
+Ich suche nach Menschen, die uns beim selben Punkt zweimal eine hohe Note geben. Warum schaue ich mir dafür die einzelnen Antworten an? Stell dir vor, fünf Kunden finden Beratung wichtig, sehen aber keinen Unterschied zwischen den Studios. Die anderen fünf finden uns besser, für ihre Entscheidung war das aber egal. Wenn ich nur die Durchschnittswerte lese, kann ich das leicht übersehen.
 
 ## Würde er dafür auch mehr bezahlen?
 
-Selbst die Kundin, die von deiner Beratung begeistert ist, kann sich am Ende für die 500 Euro Ersparnis entscheiden.
+Stell dir vor, das andere Küchenstudio bietet dieselbe Küche für 500 Euro weniger an. Selbst eine Kundin, die von deiner Beratung begeistert ist, kann sich am Ende für die Ersparnis entscheiden.
 
-Für ein konkretes Angebot haben wir oft mit Van Westendorp gearbeitet. Du fragst die Leute, ab wann ihnen ein Preis verdächtig niedrig vorkommt, was sie günstig finden, ab wann es teuer wird und wo es ihnen endgültig zu teuer ist. Bei einer Conjoint-Analyse lässt du sie zwischen unterschiedlich ausgestatteten Angeboten zu verschiedenen Preisen wählen.
+Bei Simon-Kucher haben wir für ein bestimmtes Angebot oft vier Fragen gestellt. Bei welchem Preis wirst du misstrauisch, weil er dir so niedrig vorkommt? Was findest du günstig? Ab wann wird es teuer? Und wo ist es dir endgültig zu teuer? Diese Art der Befragung heißt Van Westendorp.
 
-Mir haben diese Daten vor allem in der Diskussion mit dem Management geholfen. Irgendwann mussten wir uns auf einen Preis einigen. Was ich dann wissen will, ist, wie sich die Kundin entschieden hat, als die 500 Euro tatsächlich auf dem Tisch lagen.
+Manchmal haben wir den Kunden auch mehrere Angebote mit unterschiedlichen Preisen zur Wahl gestellt. Stell dir eine Küche mit und eine ohne Ausbau der alten Küche vor. Wie ändert sich deine Wahl, wenn der Ausbau 500 Euro mehr kostet? Mit vielen solchen Vergleichen lässt sich abschätzen, was ein Zusatz den Kunden wert ist. Das nennt sich Conjoint-Analyse.
+
+Solche Antworten haben uns geholfen, mit der Geschäftsleitung über den Preis zu sprechen. Am Ende mussten wir gemeinsam entscheiden, welchen Preis wir tatsächlich anbieten wollten. Um zu sehen, ob wir richtiglagen, interessiert mich, was die Kundin getan hat, als sie die 500 Euro wirklich hätte sparen können.
+
+Bevor ich den Preis ändere, würde ich mir vom Verkäufer und von der Kundin getrennt erzählen lassen, wann ihre Entscheidung gefallen ist. Vielleicht redet er die ganze Zeit über den Preis und sie erzählt mir von der Schublade.

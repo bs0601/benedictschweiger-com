@@ -1,0 +1,47 @@
+#anfang.book .auftakt{padding-top:clamp(30px,6vh,78px);margin-top:0;outline:none;scroll-margin-top:0}
+#anfang.book .auftakt .essaytext{margin-top:0}
+#anfang.book .auftakt .essaytext>p:first-child{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.023em;line-height:1.32}
+#anfang.book .leser .essaytext a{color:#ac141b;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#anfang.book .leser .essaytext .schluss{font:italic clamp(25px,2.4vw,34px)/1.2 Georgia,serif;color:#be1721;letter-spacing:-.03em;margin:1.3em 0}
+#anfang.book .leseweg{border-top:1px solid #c9c6c1;padding:26px 0;max-width:638px;margin:24px auto;text-align:left}
+#anfang.book .leseweg small{display:block;text-transform:uppercase;color:#ae1218;letter-spacing:.095em;font:600 12px system-ui;margin:0 0 12px}
+#anfang.book .leseweg a{font:700 clamp(24px,2.1vw,33px)/1.12 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;color:#171717}
+#anfang.book .leseweg a em{font:italic 1.1em Georgia;color:#c71921}
+#anfang.book .leseweg a:hover{text-decoration:underline}
+#anfang.book .leser #beratung{scroll-margin-top:50px}
+#anfang.book .directory.leser{max-width:900px}
+#anfang.book .directory.leser .entries .entry b{font-size:clamp(20px,2.1vw,29px);letter-spacing:-.038em;line-height:1.11;text-wrap:balance}
+#anfang.book .directory.leser .entry .case-question{font-size:clamp(16px,1.32vw,20px);line-height:1.25;text-wrap:balance}
+#anfang.book .leser .eyebrow{font:650 12px/1.4 system-ui;text-transform:uppercase}
+@media(max-width:550px){#anfang.book .directory.leser .entries .entry b{font-size:clamp(18px,4.9vw,23px)}}
+#anfang.book.home .home-links a.forward{width:max-content;max-width:100%;white-space:nowrap;text-wrap:nowrap;min-width:185px;justify-content:center}
+#anfang.book .regal{width:min(89%,820px);margin:clamp(36px,6vw,80px) auto 90px;text-align:left}
+#anfang.book .regal h1{margin:0 auto clamp(34px,5vw,60px);font:700 clamp(39px,5.1vw,74px)/1.02 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.063em;text-align:center;text-wrap:balance}
+#anfang.book .regal h1 em{display:block;color:#ca1821;font:italic 1.055em/1 Georgia,serif;letter-spacing:-.05em}
+#anfang.book .thema{--pic:clamp(42px,6vw,78px);--gap:clamp(14px,2.6vw,37px);border-top:1px solid #cbc9c6;padding:clamp(22px,3.4vw,39px) 0}
+#anfang.book .thema:last-child{border-bottom:1px solid #cbc9c6}
+#anfang.book .regal .weg{display:grid;grid-template-columns:var(--pic) minmax(0,1fr) 26px;gap:var(--gap);align-items:start;color:#191817;text-align:left}
+#anfang.book .regal .weg .symbol{display:block;width:100%;height:auto;margin:2px 0 0;color:#c61924}
+#anfang.book .regal .weg strong{display:block;font:700 clamp(24px,3.25vw,43px)/1.07 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.052em}
+#anfang.book .regal .weg p{font:clamp(18px,1.72vw,23px)/1.32 Georgia,serif;margin:10px 0 0;letter-spacing:-.015em;text-align:left;text-wrap:pretty}
+#anfang.book .regal .weg span,#anfang.book .auswahl i{color:#be1520;font:400 24px/1.2 Arial}
+#anfang.book .regal .einstieg{display:block;margin:14px 8px 0 calc(var(--pic) + var(--gap));font:500 clamp(15px,1.23vw,17px)/1.38 "Helvetica Neue",Arial;color:#514f4d;letter-spacing:-.014em}
+#anfang.book .regal small,#anfang.book .auswahl small{display:block;color:#b3131e;font:600 11px/1.42 system-ui;letter-spacing:.10em;text-transform:uppercase;margin-bottom:4px}
+#anfang.book .regal .weg:hover strong,#anfang.book .regal .einstieg:hover,#anfang.book .auswahl a:hover strong,#anfang.book .themenzeile a:hover{color:#b71720}
+#anfang.book .auswahl{max-width:638px;margin:0 auto 44px;text-align:left}
+#anfang.book .auswahl a{display:grid;grid-template-columns:32px 1fr 24px;gap:12px;border-top:1px solid #d2ceca;padding:24px 0;color:#161513}
+#anfang.book .auswahl a:last-child{border-bottom:1px solid #d2ceca}
+#anfang.book .auswahl span{font:italic 21px Georgia;color:#b6151d}
+#anfang.book .auswahl strong{font:650 clamp(21px,2.2vw,29px)/1.11 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.037em;text-wrap:pretty}
+#anfang.book .themenzeile{display:flex;flex-wrap:wrap;gap:10px 23px;justify-content:center;border-top:1px solid #ddd9d5;padding-top:24px;margin:18px auto;max-width:638px;font:600 17px/1.35 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.024em}
+#anfang.book .themenzeile a{color:#24221f;padding:6px 0}
+@media(max-width:550px){
+#anfang.book .regal .weg{grid-template-columns:var(--pic) 1fr 17px}
+#anfang.book .regal .weg span{font-size:18px}
+#anfang.book .regal .einstieg{margin-right:2px}
+#anfang.book .themenzeile{font-size:15px;gap:5px 14px}
+#anfang.book .auswahl a{gap:8px;grid-template-columns:26px 1fr 18px}
+}
+@media print{.themenzeile,.leseweg{display:none}}
+
+#anfang.book .regal .einstieg{text-wrap:balance}

@@ -1,0 +1,13 @@
+{{ partial "buch/kopf.html" . }}
+<main><article class="storyview leser pfad">
+<a class="sub" href="/themen/">← Alle Themen</a>
+<div class="eyebrow">{{ .Title }}</div><h1>{{ .Params.headline }} <em>{{ .Params.accent }}</em></h1>
+<div class="essaytext">{{ .Content }}</div>
+<div class="auswahl">
+{{ range $i,$p := .RegularPages.ByWeight }}<a href="{{ $p.RelPermalink }}"><span>{{ printf "%02d" (add $i 1) }}</span><div><small>{{ $p.Params.rubrik }}</small><strong>{{ $p.Title }}</strong></div><i aria-hidden="true">↗</i></a>{{ end }}
+</div>
+{{ if eq .Section "marketing-growth" }}<div class="leseweg"><small>Video · Wachstumschancen erkennen</small><a href="/wachstum/">924 Aufrufe. Fünf Jahre später. →</a></div>{{ end }}
+<aside class="weitere"><h2>{{ if eq .Section "life-design" }}Zum Weiterlesen{{ else }}Wofür Kunden bezahlen{{ end }}</h2>
+{{ range .Params.more }}<a href="{{ .url }}"><small>{{ .label }}</small><strong>{{ .title }} →</strong></a>{{ end }}</aside>
+<a class="sub" href="/themen/">Zurück zu allen Themen</a>
+</article></main>{{ partial "buch/fuss.html" . }}</div>{{ partial "buch/navigation.html" . }}</body></html>

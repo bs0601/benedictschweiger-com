@@ -1,11 +1,11 @@
 {
   "title": "Preispakete – Die billigste Küche muss auch passen.",
-  "description": "Wie du mit Good, Better, Best drei Angebote baust, die für unterschiedliche Käufer sinnvoll sind.",
+  "description": "Ausmessen, Einbauen und die alte Küche mitnehmen. Was gehört in jedes Angebot und wofür würde jemand extra bezahlen?",
   "draft": false,
   "date": "2026-12-14",
   "weight": 26,
   "frage": "Die billigste Küche muss auch passen.",
-  "nutzen": "Wie du mit Good, Better, Best drei Angebote baust, die für unterschiedliche Käufer sinnvoll sind.",
+  "nutzen": "Ausmessen, Einbauen und die alte Küche mitnehmen. Was gehört in jedes Angebot und wofür würde jemand extra bezahlen?",
   "anfang": "Die billigste Küche",
   "akzent": "muss auch passen.",
   "dauer": "6 Minuten",
@@ -17,20 +17,20 @@
     "schritte": [
       {
         "titel": "Basis",
-        "frage": "Was musst du jedem Käufer zusichern, damit dein Versprechen hält?",
+        "frage": "Was muss in jedem Paket enthalten sein, damit der Kunde seine Küche wie besprochen nutzen kann?",
         "felder": [
           "In jedem Paket"
         ],
         "beispiel": [
-          "Aufmaß, Planung und fachgerechter Einbau zum vereinbarten Termin."
+          "Ausmessen der Küche, Planung und fachgerechter Einbau zum vereinbarten Termin."
         ]
       },
       {
         "titel": "Unterschied",
         "frage": "Welche zwei konkreten Probleme lösen die größeren Pakete?",
         "felder": [
-          "Zusatz in Better",
-          "Zusatz in Best"
+          "Zusätzlich im mittleren Paket",
+          "Zusätzlich im teuersten Paket"
         ],
         "beispiel": [
           "Abbau und Entsorgung der vorhandenen Küche.",
@@ -39,26 +39,26 @@
       },
       {
         "titel": "Beleg",
-        "frage": "Welche Wahl würde zeigen, dass der Zusatz seinen Preis wert ist?",
+        "frage": "Woran würdest du erkennen, dass Kunden den Aufpreis wirklich bezahlen wollen?",
         "felder": [
-          "Beobachtbarer Test"
+          "Das will ich beobachten"
         ],
         "beispiel": [
           "Kunden mit einer alten Küche sehen beide echten Preise. Wir erfassen, wer die Entsorgung für 550 € dazubucht und warum."
         ]
       }
     ],
-    "ergebnis": "Meine Paketgrenzen",
-    "rueckblick": "Prüfe später die tatsächliche Auswahl und die Zusatzkosten. Wenn niemand den mittleren Umfang will, wozu brauchst du ihn?"
+    "ergebnis": "Das steckt in meinen drei Paketen",
+    "rueckblick": "Schau dir später an, was die Kunden gewählt haben und was euch die Extras kosten. Wenn niemand das mittlere Paket will, wozu brauchst du es?"
   },
   "rubrik": "Preispakete"
 }
 
 Du sitzt im Küchenstudio, den Stift schon in der Hand. Beim Durchlesen fällt dir auf, dass nur beim teuersten Paket jemand zu dir nach Hause kommt und nachmisst, ob die Küche überhaupt in den Raum passt.
 
-Würdest du jetzt noch eins der beiden anderen Pakete kaufen?
+Würdest du jetzt noch eins der beiden anderen Pakete kaufen? Ich hätte bei jeder Schranktür die Sorge, dass sie hinterher irgendwo anstößt.
 
-Bei manchen Angeboten verstehe ich sehr gut, warum der Verkäufer mir gerne die teuerste Variante verkaufen würde. Ich frage mich nur, wem er die günstigste guten Gewissens empfehlen kann.
+Deshalb gehört für mich alles, was jeder Kunde für eine funktionierende Küche braucht, schon ins günstigste Paket. Wenn ich dir mehr verkaufen möchte, muss ich erst mal wissen, welche Arbeit bei dir zu Hause noch anfällt.
 
 ## Dreimal dieselbe Küche
 
@@ -68,12 +68,14 @@ Beim zweiten Kunden steht noch die alte Küche in der Wohnung. Er kennt niemande
 
 Die dritte Kundin wohnt 400 Kilometer entfernt. Bevor wir die neue Küche einbauen können, müssen in der Wohnung noch Wasseranschlüsse und Steckdosen versetzt werden. Ich kann mir gut vorstellen, dass sie gerne dafür bezahlt, wenn sich jemand vor Ort zusätzlich um die Termine mit den Handwerkern kümmert.
 
-Wenn ich mit Good, Better, Best arbeite, gehört für mich alles, was jeder Kunde voraussetzt, ins Basispaket. Bei jedem Zusatz möchte ich wissen, wer dafür mehr bezahlen würde und warum.
+Im Verkauf heißen diese drei Stufen oft Good, Better, Best. Ob wir die Pakete vernünftig zusammengestellt haben, merke ich daran, ob ich der ersten Kundin mit gutem Gewissen das günstigste empfehlen kann. Und ob ich dem zweiten Kunden erklären kann, warum es sich für ihn lohnt, mehr auszugeben.
 
 ## Wem du 150 Euro sparst
 
-Sagen wir mal, für Abbau und Entsorgung berechnest du einzeln 700 Euro. Im Paket mit der neuen Küche kommen 550 Euro dazu.
+Nehmen wir an, Abbau und Entsorgung kosten zusammen 700 Euro, wenn du sie einzeln bestellst. Im Paket mit der neuen Küche zahlst du dafür 550 Euro zusätzlich.
 
 Dem zweiten Kunden kannst du vorrechnen, dass er 150 Euro spart. Versuch das mal bei der Frau mit der leeren Wohnung.
 
-Deshalb würde ich mich vor der nächsten Preisrunde mit dem Verkauf zusammensetzen. Geht die Kunden durch, denen ihr das günstigste Paket verkauft habt. Wenn ihr denen hinterher regelmäßig dieselbe Leistung nachliefern müsst, würde ich mir überlegen, ob die schon in die Basis gehört.
+Bevor ich die Preise neu festlege, würde ich die Kollegen im Verkauf fragen, was bei den letzten Kunden mit dem günstigsten Paket passiert ist. Welche Leistung mussten wir hinterher immer wieder nachliefern? Vielleicht gehört sie von Anfang an ins Paket.
+
+Das möchte ich klären, bevor wir die Pakete anbieten. Sonst steht der Monteur in der Küche und muss entscheiden, ob er die zusätzliche Arbeit umsonst macht oder der Familie erklärt, warum sie mehr zahlen soll.

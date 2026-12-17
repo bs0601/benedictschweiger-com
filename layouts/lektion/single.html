@@ -1,6 +1,6 @@
 {{ partial "buch/kopf.html" . }}
 <main><article class="storyview lesson lernen leser">
-<a class="sub" href="{{ .Parent.RelPermalink }}">← {{ .Parent.Title }}</a>
+<a class="sub" href="/marketing-growth/">← Marketing &amp; Growth</a>
 <div class="eyebrow">{{ .Params.rubrik }} · {{ .Params.dauer }} mit Übung</div>
 <h1>{{ .Params.anfang }} <em>{{ .Params.akzent }}</em></h1>
 <div class="essaytext">{{ .Content }}</div>
@@ -10,5 +10,5 @@
 <aside class="weitere"><h2>Mehr zum Thema Preis</h2>
 {{ range slice "/kunden/preis/" "/kunden/preispakete/" "/kunden/preismetrik/" "/wachstum/preiserhoehung/" "/team/preisverhandlung/" }}{{ if ne $here . }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}"><small>{{ .Params.rubrik }}</small><strong>{{ .Params.frage }} →</strong></a>{{ end }}{{ end }}{{ end }}
 {{ range .Params.anschluss }}{{ with site.GetPage (printf "/%s" .) }}<a href="{{ .RelPermalink }}"><small>{{ .Title }}</small><strong>{{ .Params.essay }} →</strong></a>{{ end }}{{ end }}</aside>
-<div class="next"><a href="/themen/">Alle Themen zur Führung →</a></div>
+<div class="next"><a href="/themen/">Alle Themen →</a></div>
 </article></main>{{ partial "buch/fuss.html" . }}</div>{{ partial "buch/navigation.html" . }}</body></html>
