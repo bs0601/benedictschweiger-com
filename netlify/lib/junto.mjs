@@ -41,14 +41,17 @@ function lead(body){
   return {email,profile,source,measurement:body.measurement===true,consent:legal,offer:'workshop-v1',created:new Date().toISOString()};
 }
 async function brevo(path,body) {
-  if(!process.env.BREVO_API_KEY)return {status:0};
+  const apiKey=process.env.JUNTO27_BREVO_API_KEY?.trim();
+  if(!apiKey)return {status:0};
   const res=await fetch('https://api.brevo.com/v3/'+path,{method:body?'POST':'GET',redirect:'error',
-    headers:{'api-key':process.env.BREVO_API_KEY,'content-type':'application/json',accept:'application/json'},
+    headers:{'api-key':apiKey,'content-type':'application/json',accept:'application/json'},
     body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(4500)});
   return {status:res.status,body:await res.json().catch(()=>({}))};
 }
 async function attach(store,id,email,list){
-  if(!Number.isSafeInteger(list?.id))return false;
+  if(!Number.isSafeInteger(list?.id)||[8,9,10,11].includes(list.id))return false;
+  const check=await brevo('contacts/lists/'+list.id);
+  if(check.status!==200||check.body?.name!==listName||check.body.id!==list.id)return false;
   const res=await brevo('contacts',{email,listIds:[list.id],updateEnabled:true});
   if(![201,204].includes(res.status))return false;
   await store.setJSON('synced/'+id,{at:new Date().toISOString()});
@@ -62,20 +65,32 @@ async function operator(request,body,store,pub){
   const list=await read(store,'config/list');
   if(cmd.op==='status'||cmd.op==='setup'){
     const info=await brevo('contacts/lists?limit=50');
-    if(info.status!==200)return result(200,{storage:true,brevo:info.status});
+    const status={storage:true,integration:'junto27-v1',brevo:info.status};
+    if(info.status!==200){
+      const message=String(info.body?.message||'');
+      const reason=!info.status?'missing':/ip address|unauthori.ed ip/i.test(message)?'ip':/key not found/i.test(message)?'key':'access';
+      return result(200,{...status,reason});
+    }
     const candidates=info.body.lists.filter(x=>x.name===listName);
-    if(cmd.op==='status')return result(200,{storage:true,brevo:200,list:list?.id||null,verified:!!list && candidates.some(x=>x.id===list.id)});
+    if(cmd.op==='status')return result(200,{...status,list:list?.id||null,verified:!!list && candidates.some(x=>x.id===list.id),
+      knownLists:info.body.lists.filter(x=>[8,9,10,11].includes(x.id)).map(x=>x.id),matches:candidates.length,
+      count:info.body.count});
     if(list||candidates.length>1||info.body.count>50)return result(409);
     let id=candidates[0]?.id;
     if(!id){
-      const folderId=info.body.lists.find(x=>x.id===8)?.folderId;
+      let folderId=info.body.lists.find(x=>x.id===8)?.folderId;
+      if(!Number.isSafeInteger(folderId)){
+        const reference=await brevo('contacts/lists/8');
+        if(reference.status===200 && reference.body.id===8)folderId=reference.body.folderId;
+      }
       if(!Number.isSafeInteger(folderId))return result(409);
       const created=await brevo('contacts/lists',{folderId,name:listName});
       if(created.status!==201)return result(502,{status:created.status});
       id=created.body.id;
     }
+    if(!Number.isSafeInteger(id)||[8,9,10,11].includes(id))return result(409);
     const check=await brevo('contacts/lists/'+id);
-    if(check.status!==200||check.body?.name!==listName||!Number.isSafeInteger(id))return result(409);
+    if(check.status!==200||check.body?.name!==listName||check.body.id!==id)return result(409);
     await store.setJSON('config/list',{id},{onlyIfNew:true});
     return result(200,{id});
   }

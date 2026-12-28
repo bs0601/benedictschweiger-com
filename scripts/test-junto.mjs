@@ -15,9 +15,11 @@ const op=v=>{
   return req(v,{'x-j27-time':t,'x-j27-signature':sign(null,Buffer.from('junto27:v1:'+t+':'+JSON.stringify(v)),signers.privateKey).toString('base64')});
 };
 let configured=false,calls=0,up=false;
-process.env.BREVO_API_KEY='mock';
+process.env.BREVO_API_KEY='newsletter-only';
+delete process.env.JUNTO27_BREVO_API_KEY;
 const name='Junto 27 | Workshop-Interesse | v1';
-global.fetch=async(url,{body})=>{
+global.fetch=async(url,{body,headers})=>{
+  assert.equal(headers['api-key'],'mock-junto');
   if(url.endsWith('lists?limit=50'))return Response.json({lists:[{id:8,folderId:7},...configured?[{id:99,name}]:[]],count:2});
   if(url.endsWith('contacts/lists')){assert.deepEqual(JSON.parse(body),{folderId:7,name});configured=true;return Response.json({id:99},{status:201});}
   if(url.endsWith('lists/99'))return Response.json({id:99,name});
@@ -27,6 +29,8 @@ global.fetch=async(url,{body})=>{
 };
 assert.equal((await req({op:'export'},{'x-j27-signature':'bad'})).status,403);
 assert.equal((await req({email:'a@example.org'})).status,400);
+assert.equal((await (await op({op:'status'})).json()).reason,'missing');
+process.env.JUNTO27_BREVO_API_KEY=' mock-junto ';
 assert.equal((await (await op({op:'setup'})).json()).id,99);
 assert.equal((await (await op({op:'status'})).json()).verified,true);
 const email='test@example.org',lead={email,consent:'j27-interest-v1',source:{utm_content:'marketing'},role:'owner'};
