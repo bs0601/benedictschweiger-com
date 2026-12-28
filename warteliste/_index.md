@@ -1,5 +1,5 @@
 ---
-title: "Weniger Nachhaken, mehr Eigenverantwortung"
+title: "2027 bewusster führen und das Beste aus deinem Team herausholen"
 summary: "90 Minuten mit Benedict Schweiger · Ein schriftlicher Plan für dein nächstes Teamgespräch"
 topics:
   - label: Ziel
