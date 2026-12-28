@@ -63,6 +63,11 @@ async function operator(request,body,store,pub){
     !verify(null,Buffer.from('junto27:v1:'+stamp+':'+body),pub.sign,Buffer.from(sig,'base64')))return result(403);
   const cmd=JSON.parse(body);
   const list=await read(store,'config/list');
+  if(cmd.op==='directory'){
+    const [folders,lists]=await Promise.all([brevo('contacts/folders?limit=50'),brevo('contacts/lists?limit=50')]);
+    return result(200,{folders:folders.status,ids:folders.body?.folders?.map(f=>f.id),
+      known:lists.body?.lists?.filter(l=>[8,9,10,11].includes(l.id)).map(l=>[l.id,l.folderId])});
+  }
   if(cmd.op==='status'||cmd.op==='setup'){
     const info=await brevo('contacts/lists?limit=50');
     const status={storage:true,integration:'junto27-v1',brevo:info.status};
@@ -83,9 +88,22 @@ async function operator(request,body,store,pub){
         const reference=await brevo('contacts/lists/8');
         if(reference.status===200 && reference.body.id===8)folderId=reference.body.folderId;
       }
-      if(!Number.isSafeInteger(folderId))return result(409);
+      const folders=await brevo('contacts/folders?limit=50');
+      if(folders.status===200){
+        const ids=folders.body.folders.map(f=>f.id);
+        if(!ids.includes(folderId)){
+          const known=info.body.lists.filter(l=>[9,10,11].includes(l.id)).map(l=>l.folderId);
+          folderId=ids.find(id=>known.includes(id))??(ids.length===1?ids[0]:undefined);
+        }
+        if(cmd.folderId && ids.includes(cmd.folderId))folderId=cmd.folderId;
+      }
+      if(!Number.isSafeInteger(folderId)||folderId<1)return result(409,{reason:'folder'});
       const created=await brevo('contacts/lists',{folderId,name:listName});
-      if(created.status!==201)return result(502,{status:created.status});
+      if(created.status!==201){
+        const detail=String(created.body?.message||'');
+        const reason=/folder/i.test(detail)?'folder':/permission|scope|authoriz/i.test(detail)?'permission':/list name/i.test(detail)?'name':'other';
+        return result(502,{status:created.status,code:String(created.body?.code||'').replace(/[^a-z_]/gi,'').slice(0,50),reason});
+      }
       id=created.body.id;
     }
     if(!Number.isSafeInteger(id)||[8,9,10,11].includes(id))return result(409);
