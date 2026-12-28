@@ -11,9 +11,7 @@
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://benedictschweiger.com/newsletter/"/>
 <link rel="canonical" href="https://benedictschweiger.com/newsletter/"/>
-<!-- Google tag -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BE73N9F42M"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BE73N9F42M');</script>
+
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -56,7 +54,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;color:#1a1a1a;-webkit-font-smoot
 .footer a{color:#ccc;text-decoration:none}
 .footer a:hover{color:#aaa}
 </style>
-</head>
+<script defer src="/js/messung.js"></script></head>
 <body>
 
 <div class="wrap">
@@ -90,6 +88,7 @@ async function subscribe() {
   const email = document.getElementById('nl-email').value.trim();
   const msg = document.getElementById('nl-msg');
   const btn = document.querySelector('.btn');
+  if (btn.disabled) return;
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     msg.className = 'msg error';
@@ -108,6 +107,7 @@ async function subscribe() {
     });
     const data = await res.json().catch(() => ({}));
     if (res.ok && data.success) {
+      if (data.accepted === true) window.bsMeasurement?.signup();
       msg.className = 'msg success';
       msg.textContent = "You're in. First issue lands shortly.";
       document.querySelector('.form-wrap').style.display = 'none';

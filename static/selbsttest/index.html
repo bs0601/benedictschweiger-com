@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self' https://www.facebook.com; connect-src https://www.facebook.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; base-uri 'none'; form-action 'none'">
 <title>Zwei Tage ohne dich · Benedict Schweiger</title><link rel="canonical" href="https://benedictschweiger.com/selbsttest/">
 <meta name="description" content="Wo wartet dein Team auf dich? Zwei Fragen und ein Einstieg ins Gespräch über die nächste Entscheidung.">
 <meta property="og:title" content="Zwei Tage ohne dich · Benedict Schweiger">
@@ -10,7 +10,7 @@
 <meta property="og:locale" content="de_DE"><meta property="og:type" content="website">
 <meta property="og:url" content="https://benedictschweiger.com/selbsttest/"><meta property="og:image" content="https://benedictschweiger.com/images/j27-742a93e637b8.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/css/junto27.css"></head><body><div id="anfang" class="book selbsttest"><header class="wrap"><a class="mark" href="/">Benedict Schweiger</a><button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menü"></button><nav id="links"><a class="navitem" href="/">Startseite</a><a class="navitem" href="/warum/">Über mich</a><a class="navitem" href="/themen/">Alle Themen</a><a class="navitem" href="/fuehrung/">Führung</a><a class="navitem" href="/life-design/">Life Design</a><a class="navitem" href="/marketing-growth/">Marketing &amp; Growth</a><a class="navitem" href="/selbsttest/">Selbsttest</a><a class="navitem" href="/junto27/">Junto 27</a><a class="navitem" href="/warum/#beratung">Beratung</a><a class="navitem" href="/impressum/">Impressum</a><a class="navitem" href="/datenschutz/">Datenschutz</a></nav></header><main><section class="wrap essay" id="selbsttest"><canvas id="seed" width="160" height="160" aria-hidden="true"></canvas><div class="tag">Selbsttest</div><div class="embedded" id="j27-kurz" lang="de">
+<link rel="stylesheet" href="/css/junto27.css"><script defer src="/js/messung.js"></script></head><body><div id="anfang" class="book selbsttest"><header class="wrap"><a class="mark" href="/">Benedict Schweiger</a><button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menü"></button><nav id="links"><a class="navitem" href="/">Startseite</a><a class="navitem" href="/warum/">Über mich</a><a class="navitem" href="/themen/">Alle Themen</a><a class="navitem" href="/fuehrung/">Führung</a><a class="navitem" href="/life-design/">Life Design</a><a class="navitem" href="/marketing-growth/">Marketing &amp; Growth</a><a class="navitem" href="/selbsttest/">Selbsttest</a><a class="navitem" href="/junto27/">Junto 27</a><a class="navitem" href="/warum/#beratung">Beratung</a><a class="navitem" href="/impressum/">Impressum</a><a class="navitem" href="/datenschutz/">Datenschutz</a></nav></header><main><section class="wrap essay" id="selbsttest"><canvas id="seed" width="160" height="160" aria-hidden="true"></canvas><div class="tag">Selbsttest</div><div class="embedded" id="j27-kurz" lang="de">
 <style>
 #j27-kurz{padding:12px 7px;container-type:inline-size}
 #j27-kurz .probe{color:#111;background:#fff;text-align:center;font:17px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.022em;padding:26px clamp(14px,5cqw,32px) 16px;max-width:460px;margin:0 auto;border:1px solid #e5e5e5;border-radius:12px;box-sizing:border-box}
@@ -95,7 +95,7 @@ function render(){
  const b=document.createElement('button')
  b.type='button';b.textContent=label
  if(hint){const sub=document.createElement('small');sub.textContent=hint;b.append(sub)}
- b.onclick=()=>{a.push(v);save()}
+ b.onclick=()=>{a.push(v);save();if(a.length===2)window.bsMeasurement?.quiz()}
  options.append(b)
  })
  cta.hidden=!done||opened;el('.tip').hidden=!done;back.hidden=n===0;back.textContent=opened?'← Ergebnis':'← Zurück'

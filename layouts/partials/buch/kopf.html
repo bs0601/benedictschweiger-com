@@ -1,7 +1,7 @@
 <!doctype html><html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self'; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self' https://www.facebook.com; connect-src https://www.facebook.com https://connect.facebook.net; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; base-uri 'none'; form-action 'none'">
 {{ if or .Draft (eq hugo.Environment "preview") }}<meta name="robots" content="noindex,nofollow">{{ end }}
 <title>{{ .Params.essay | default .Title }} · Benedict Schweiger</title>
 <link rel="canonical" href="{{ .Permalink }}"><meta name="description" content="{{ .Description }}">
@@ -10,4 +10,4 @@
 <meta property="og:url" content="{{ .Permalink }}"><meta property="og:image" content="{{ "images/j27-742a93e637b8.webp" | absURL }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/css/junto27.css"><link rel="stylesheet" href="/css/lektion.css">
-<link rel="stylesheet" href="/css/lesen.css"><link rel="stylesheet" href="/css/essays.css"></head><body><div id="anfang" class="book {{ .Section }}">{{ partial "buch/menue.html" . }}
+<link rel="stylesheet" href="/css/lesen.css"><link rel="stylesheet" href="/css/essays.css"><script defer src="/js/messung.js"></script></head><body><div id="anfang" class="book {{ .Section }}">{{ partial "buch/menue.html" . }}

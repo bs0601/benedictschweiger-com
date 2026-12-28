@@ -93,7 +93,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--blk);background:var(
 footer{padding:32px 20px;text-align:center;border-top:1px solid var(--lg)}
 footer p{font-size:13px;color:var(--mg)}
 </style>
-</head>
+<script defer src="/js/messung.js"></script></head>
 <body>
 
 <!-- HERO -->
@@ -286,7 +286,9 @@ async function joinWaitlist() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email, source: 'waitlist' })
     });
-    if (res.ok) {
+    const result = await res.json().catch(() => ({}));
+    if (res.ok && result.success === true) {
+      if (result.accepted === true) window.bsMeasurement?.signup();
       btn.textContent = 'You\'re on the list ✓';
       btn.style.background = '#2a7a4e';
       document.getElementById('waitlist-email').value = '';

@@ -98,7 +98,7 @@ main{max-width:var(--max);margin:0 auto;padding:40px 20px calc(var(--sb) + 40px)
 /* ── HONEYPOT ── */
 .hp{position:absolute;left:-9999px;opacity:0}
 </style>
-</head>
+<script defer src="/js/messung.js"></script></head>
 <body>
 
 <nav>
@@ -211,12 +211,13 @@ async function handleWorkbookSignup(e) {
       })
     });
 
-    if (res.ok) {
-      window.location.href = '/workbook-welcome/';
+    const result = await res.json().catch(() => ({}));
+    if (res.ok && result.success === true) {
+      if (result.accepted === true) window.bsMeasurement?.signup();
+      setTimeout(() => { window.location.href = '/workbook-welcome/'; }, 300);
       return;
     } else {
-      const data = await res.json().catch(() => ({}));
-      throw new Error(data.error || 'Something went wrong');
+      throw new Error(result.error || 'Something went wrong');
     }
   } catch (err) {
     status.textContent = err.message || 'Something went wrong. Please try again.';

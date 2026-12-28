@@ -1,14 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BE73N9F42M"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-BE73N9F42M');
-</script>
+<script defer src="/js/messung.js"></script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="theme-color" content="#ffffff"/>
@@ -416,7 +409,7 @@ const _utmParams=(function(){
 
 // GA4 helper
 function _track(event,params){
-  if(typeof gtag==='function')gtag('event',event,params||{});
+  if(typeof gtag==='function')gtag('event',event);
 }
 let demoPage=0;
 let dm={revenue:346410,adspend:30000,aov:316,revenue_raw:50,adspend_raw:50,aov_raw:50,margin:null};
@@ -888,9 +881,8 @@ function submitOptin(){
   const pct=totalPct(total);
   const scores=calcDimScores();
   const zone=getZone(pct);
-  _track('email_submitted',{score:pct,zone:zone.label,newsletter:newsletterOptIn});
   fetch('/.netlify/functions/subscribe',{
-    method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},
+    method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
     body:JSON.stringify({
       // Identity
       timestamp:new Date().toISOString(),
@@ -931,8 +923,16 @@ function submitOptin(){
       utm_campaign:_utmParams.utm_campaign,
       utm_content:_utmParams.utm_content,
     })
-  }).catch(()=>{});
-  window.location.href = '/methodology-preview/';
+  }).then(async response=>{
+    if (!response.ok) return;
+    const result=await response.json();
+    if (result.success===true && result.accepted===true) {
+      window.bsMeasurement?.signup();
+      _track('email_submitted');
+    }
+  }).catch(()=>{}).finally(()=>{
+    setTimeout(()=>{ window.location.href='/methodology-preview/'; },300);
+  });
 }
 
 function buildPlan(){

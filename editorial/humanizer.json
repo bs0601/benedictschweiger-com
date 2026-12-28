@@ -57,6 +57,8 @@
     },
     "reference": "ee3529c273b576d57befee88e2821943195fc88040fd1c3e44a952970525af8b",
     "reviewed": {
+      "js/messung.js/de#interaktiv": "fb692b5201fa1f2ca6d995d57953f638fef3f3292ce1f10df9a14e8de18c20ee",
+      "js/messung.js/en#interaktiv": "6618a217aa64339a6558eb4f56e2286d9bb8d065253c9ac758655d23d9d9d6a7",
       "kunden/preis/index.html#interaktiv": "acabc23a607572dc8222a6aa62146b6dcecc9245f325958a8bc63f82035fb256",
       "kunden/preismetrik/index.html#interaktiv": "d704b4835794f87aa84e64d0800984a0c250f6c233b1029c3064399df7cb4874",
       "kunden/preispakete/index.html#interaktiv": "d704b4835794f87aa84e64d0800984a0c250f6c233b1029c3064399df7cb4874",
@@ -107,6 +109,8 @@
     "fokus/index.html": "9021ffea9143a0a5d8692fbb87c92b37a1de761b9c5bda21ed46c0f98f850088",
     "fuehrung/index.html": "ed1b948a8e41342e950756d9665143d32605e4926915acf7c7fd51283408c012",
     "index.html": "3a7fbcc39ff6aa9e5945f57fac91c4de7ebe9cc559cd3b4e19fa5b2a21d11a63",
+    "js/messung.js/de#interaktiv": "fb692b5201fa1f2ca6d995d57953f638fef3f3292ce1f10df9a14e8de18c20ee",
+    "js/messung.js/en#interaktiv": "6618a217aa64339a6558eb4f56e2286d9bb8d065253c9ac758655d23d9d9d6a7",
     "junto27/index.html": "28d9fbd97aec277eb0fed6a018672ce0a95fe63a56b97a45e993aa46b8de2b0f",
     "ki/index.html": "9a539b27bc872f9408344e9aa7e9b3502ba7dd14a090f5c79d82dadf383f5e9e",
     "kunden/index.html": "1fa1707f670765dadd87cc2f68d807901b933c6d44ff936dc062f28b329c8428",

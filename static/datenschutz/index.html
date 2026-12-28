@@ -39,7 +39,7 @@ footer{border-top:1px solid var(--hair);margin-top:64px;padding-top:24px;font-si
 footer a{color:var(--sub)}
 @media(max-width:360px){main{overflow-wrap:anywhere}h1{font-size:26px}}
 </style>
-</head>
+<script defer src="/js/messung.js"></script></head>
 <body>
 <nav><a class="nav-name" href="/">Benedict Schweiger</a></nav>
 <main>
@@ -70,47 +70,31 @@ footer a{color:var(--sub)}
     gestützt.
   </p>
 
-  <h2>3. Einwilligung für Messung (Consent-Banner)</h2>
-  <p>
-    Auf den Kampagnenseiten (<span class="sub">/start/ und /training/</span>) fragen wir vor dem Setzen von
-    Messtechnologien Ihre Einwilligung ab. Erst nach Ihrer Zustimmung werden die in den Abschnitten 5 bis 7
-    beschriebenen Dienste (Meta-Pixel, Meta Conversions API, Google Analytics 4) geladen. Ihre Auswahl wird
-    lokal in Ihrem Browser gespeichert (localStorage-Schlüssel <code>mm-consent</code>). Sie können Ihre
-    Einwilligung jederzeit widerrufen, indem Sie diesen Wert in Ihrem Browser löschen. Rechtsgrundlage für
-    das Speichern und Auslesen von Informationen auf Ihrem Endgerät ist § 25 Abs. 1 TDDDG sowie Art. 6 Abs. 1
-    lit. a DSGVO.
-  </p>
+  <h2 id="messung">3. Ihre Wahl zur Werbemessung</h2>
+  <p>Sie können die Website auch ohne Werbemessung nutzen. Erst wenn Sie zustimmen, lädt Ihr Browser auf den redaktionellen Seiten und den Seiten unserer Angebote den Meta-Pixel. Sie können Ihre Einwilligung hier jederzeit für die Zukunft widerrufen.</p>
+  <p><button type="button" id="messung-aendern">Cookie-Einstellungen ändern</button></p>
+  <p>Wir merken uns Ihre Entscheidung und den Zeitpunkt für 180 Tage in Ihrem Browser unter <code>bs.measure.v1</code>. Wenn Sie die Website-Daten löschen, fragen wir erneut. Für die Werbemessung stützen wir uns auf Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO.</p>
 
   <h2>4. Newsletter, Workbook und kostenloses Training (Brevo)</h2>
   <p>
     Wenn Sie sich für das Workbook, das kostenlose Training oder den Newsletter eintragen, verarbeiten wir
     die von Ihnen angegebene E-Mail-Adresse und Ihren Vornamen, um Ihnen die angeforderten Inhalte und die
     zugehörige E-Mail-Serie zuzusenden. Der Versand erfolgt über <strong>Brevo</strong> (Sendinblue GmbH,
-    Köpenicker Straße 126, 10179 Berlin; Konzernmutter Sendinblue SAS, Frankreich). Die Anmeldung erfolgt im
-    Double-Opt-in-Verfahren: Sie erhalten zunächst eine Bestätigungs-E-Mail und werden erst nach Klick auf den
-    Bestätigungslink eingetragen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Einwilligung). Sie können
+    Köpenicker Straße 126, 10179 Berlin; Konzernmutter Sendinblue SAS, Frankreich). Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Einwilligung). Sie können
     Ihre Einwilligung jederzeit über den Abmeldelink in jeder E-Mail widerrufen. Mit Brevo besteht ein
     Auftragsverarbeitungsvertrag.
   </p>
 
-  <h2>5. Meta-Pixel und Meta Conversions API</h2>
-  <p>
-    Nach Ihrer Einwilligung nutzen wir auf den Kampagnenseiten das <strong>Meta-Pixel</strong> sowie die
-    serverseitige <strong>Meta Conversions API</strong> der Meta Platforms Ireland Ltd. (4 Grand Canal Square,
-    Dublin 2, Irland). Damit messen wir, ob unsere Werbeanzeigen zu Handlungen auf der Website führen (z. B.
-    Seitenaufruf, Eintragung, Start des Kaufvorgangs). Dabei werden u. a. Ihre IP-Adresse, Browser- und
-    Geräteinformationen, ein Ereignis-Kennzeichen sowie Meta-Cookies (z. B. <code>_fbp</code>) verarbeitet.
-    Browser- und Servermessung werden über ein gemeinsames Ereignis-Kennzeichen entdoppelt. Rechtsgrundlage
-    ist Art. 6 Abs. 1 lit. a DSGVO (Einwilligung). Eine Datenübermittlung an Meta in den USA kann nicht
-    ausgeschlossen werden; sie wird auf die EU-Standardvertragsklauseln und den EU-US Data Privacy Framework
-    gestützt. Weitere Informationen:
+  <h2>5. Meta-Pixel</h2>
+  <p>Wir möchten wissen, ob Besucher über eine Anzeige auf unser Angebot aufmerksam werden und sich etwa für den Newsletter anmelden. Wenn Sie zustimmen, erhält Meta Platforms Ireland Ltd. (4 Grand Canal Square, Dublin 2, Irland) dafür Ihre IP-Adresse, Browser- und Geräteinformationen, Seitenadresse und gegebenenfalls die Herkunftsseite. Meta kann Cookies wie <code>_fbp</code> und <code>_fbc</code> setzen und diese Daten mit Ihrem Profil verbinden, um Werbung zu messen und zu personalisieren.</p>
+  <p>Wir melden Seitenaufrufe, Aufrufe einzelner Angebote, den Abschluss des Selbsttests, erfolgreiche Formularanfragen und den Start eines Bestellvorgangs. Ihre Antworten, Ihr Ergebnis und die Inhalte der Anmeldefelder geben wir dabei nicht als Ereignisdaten weiter. Eine Übermittlung in die USA ist möglich. Mehr erfahren Sie in der
     <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Datenschutzrichtlinie von Meta</a>.
   </p>
 
   <h2>6. Google Analytics 4</h2>
   <p>
     Nach Ihrer Einwilligung nutzen wir <strong>Google Analytics 4</strong> (Google Ireland Ltd., Gordon House,
-    Barrow Street, Dublin 4, Irland), auch in Verbindung mit dem serverseitigen Measurement Protocol, um die
+    Barrow Street, Dublin 4, Irland), um die
     Nutzung der Kampagnenseiten auszuwerten. Dabei werden pseudonyme Nutzungsdaten verarbeitet, darunter eine
     gekürzte bzw. pseudonymisierte Kennung, aufgerufene Seiten und Ereignisse. Rechtsgrundlage ist Art. 6
     Abs. 1 lit. a DSGVO (Einwilligung). Eine Datenübermittlung an Google in den USA kann nicht ausgeschlossen
@@ -173,7 +157,7 @@ footer a{color:var(--sub)}
     sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO).
   </p>
 
-  <p class="sub">Stand: <span class="placeholder">[DATUM EINFÜGEN]</span></p>
+  <p class="sub">Stand: 28. Dezember 2026</p>
 
   <footer>
     <p>Benedict Schweiger · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>

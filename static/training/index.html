@@ -70,19 +70,9 @@ footer{border-top:1px solid var(--hair);padding-top:24px;text-align:center}
 footer p{font-size:13px;color:var(--sub);line-height:1.6}
 footer a{color:var(--sub);text-decoration:underline}
 
-/* consent bar */
-.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:200;background:var(--ink);color:var(--mist);
-  border-radius:var(--r-card);padding:16px 24px;display:none;gap:16px;align-items:center;flex-wrap:wrap;
-  box-shadow:0 8px 30px rgba(0,0,0,.08)}
-.consent.show{display:flex}
-.consent p{font-size:13px;line-height:1.5;flex:1;min-width:220px}
-.consent button{min-height:44px;border-radius:980px;padding:10px 20px;font-family:inherit;font-size:13px;
-  font-weight:600;cursor:pointer;border:1px solid var(--sub);background:transparent;color:var(--mist)}
-.consent button.yes{background:var(--mist);color:var(--ink);border-color:var(--mist)}
-
 @media (prefers-reduced-motion: reduce){*{transition-duration:.01ms!important}}
 </style>
-</head>
+<script defer src="/js/messung.js"></script></head>
 <body>
 
 <nav><a class="nav-name" href="/">Benedict Schweiger</a></nav>
@@ -121,109 +111,27 @@ footer a{color:var(--sub);text-decoration:underline}
   </footer>
 </main>
 
-<div class="consent" id="consent">
-  <p>I use Meta and Google measurement on this page to see whether it works. No tracking before you say yes.</p>
-  <button class="yes" id="consent-yes">That's fine</button>
-  <button id="consent-no">No thanks</button>
-</div>
-
 <script>
-/* ─────────────────────────────────────────────────────────────
-   CONFIG — OpenClaw: replace before launch.
-   videoAspect: "16:9" or "9:16" depending on the final master.
-   ───────────────────────────────────────────────────────────── */
 const MM = {
-  metaPixelId: "REPLACE_META_PIXEL_ID",
-  ga4Id:       "REPLACE_GA4_ID",
-  capiEndpoint:"/.netlify/functions/capi",
   youtubeId:   "REPLACE_YOUTUBE_ID",       // unlisted training video
   videoAspect: "16:9",
   stripeRecordingUrl: "https://buy.stripe.com/3cIbJ28JobBa5H48GL9ws05"
 };
-
-/* ── consent (same minimal stopgap as /start/) ── */
-function consentState(){ return localStorage.getItem("mm-consent"); }
-document.getElementById("consent-yes").addEventListener("click",()=>{
-  localStorage.setItem("mm-consent","yes");
-  document.getElementById("consent").classList.remove("show");
-  initTracking(); trackViewContent();
-});
-document.getElementById("consent-no").addEventListener("click",()=>{
-  localStorage.setItem("mm-consent","no");
-  document.getElementById("consent").classList.remove("show");
-});
-
-let trackingReady=false;
-function initTracking(){
-  if (trackingReady || consentState()!=="yes") return;
-  if (!MM.metaPixelId.startsWith("REPLACE")){
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,"script","https://connect.facebook.net/en_US/fbevents.js");
-    fbq("init", MM.metaPixelId);
-    fbq("track","PageView");
-  }
-  if (!MM.ga4Id.startsWith("REPLACE")){
-    const s=document.createElement("script");s.async=true;
-    s.src="https://www.googletagmanager.com/gtag/js?id="+MM.ga4Id;document.head.appendChild(s);
-    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
-    gtag("js",new Date());gtag("config",MM.ga4Id);
-  }
-  trackingReady=true;
-}
-function newEventId(){
-  return (crypto.randomUUID ? crypto.randomUUID() : Date.now()+"-"+Math.random().toString(36).slice(2));
-}
-function track(metaName, ga4Name, params, custom){
-  if (consentState()!=="yes") return;
-  const eventId=newEventId();
-  if (window.fbq){ custom ? fbq("trackCustom",metaName,params||{},{eventID:eventId})
-                          : fbq("track",metaName,params||{},{eventID:eventId}); }
-  if (window.gtag) gtag("event", ga4Name, params||{});
-  fetch(MM.capiEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({event_name:metaName,event_id:eventId,event_source_url:location.href,...(params||{})})
-  }).catch(()=>{});
-}
-let vcFired=false;
-function trackViewContent(){
-  if (vcFired) return; vcFired=true;
-  track("ViewContent","view_item",{content_name:"free-training"});
-}
-
 /* ── video: YouTube unlisted via privacy-enhanced embed + IFrame API ── */
 if (MM.videoAspect==="9:16") document.getElementById("video-wrap").classList.add("vertical");
 
-let player, fired={};
+let player;
 function onYouTubeIframeAPIReady(){
   if (MM.youtubeId.startsWith("REPLACE")) return;
   document.getElementById("video-placeholder").style.display="none";
   player=new YT.Player("yt-player",{
     host:"https://www.youtube-nocookie.com",
     videoId:MM.youtubeId,
-    playerVars:{rel:0,modestbranding:1,playsinline:1},
-    events:{onStateChange:onPlayerStateChange}
-  });
-}
-let progressTimer=null;
-function onPlayerStateChange(e){
-  if (e.data===YT.PlayerState.PLAYING && !progressTimer){
-    progressTimer=setInterval(checkProgress,5000);
-  }
-}
-function checkProgress(){
-  if (!player || !player.getDuration) return;
-  const d=player.getDuration(); if(!d) return;
-  const pct=(player.getCurrentTime()/d)*100;
-  [25,50,75,95].forEach(t=>{
-    if (pct>=t && !fired[t]){
-      fired[t]=true;
-      track("VideoProgress","video_progress",{percent:t,content_name:"free-training"},true);
-    }
+    playerVars:{rel:0,modestbranding:1,playsinline:1}
   });
 }
 (function loadYT(){
+  if (MM.youtubeId.startsWith("REPLACE")) return;
   const tag=document.createElement("script");
   tag.src="https://www.youtube.com/iframe_api";
   document.head.appendChild(tag);
@@ -231,15 +139,11 @@ function checkProgress(){
 
 /* ── offer CTA → Stripe (hosted checkout) ── */
 const buyBtn=document.getElementById("buy-btn");
-if (!MM.stripeRecordingUrl.startsWith("REPLACE")) buyBtn.href=MM.stripeRecordingUrl;
-buyBtn.addEventListener("click",function(ev){
+if (buyBtn && !MM.stripeRecordingUrl.startsWith("REPLACE")) buyBtn.href=MM.stripeRecordingUrl;
+buyBtn?.addEventListener("click",function(ev){
   if (MM.stripeRecordingUrl.startsWith("REPLACE")){ ev.preventDefault(); return; }
-  track("InitiateCheckout","begin_checkout",{value:27,currency:"USD",content_name:"margin-os-recording"});
+  window.bsMeasurement?.checkout();
 });
-
-/* ── boot ── */
-if (!consentState()) document.getElementById("consent").classList.add("show");
-else if (consentState()==="yes"){ initTracking(); trackViewContent(); }
 </script>
 </body>
 </html>

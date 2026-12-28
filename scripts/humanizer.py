@@ -91,6 +91,13 @@ def collect(directory):
         messages = interactive_copy(raw)
         if messages:
             result[name + '#interaktiv'] = '\n'.join(messages)
+    # The shared consent component is rendered outside the editorial main.
+    measurement = directory/'js/messung.js'
+    if measurement.is_file():
+        raw = measurement.read_text(encoding='utf-8')
+        copy = json.JSONDecoder().raw_decode(raw.partition('const copy = ')[2])[0]
+        for lang in ('de','en'):
+            result[f'js/messung.js/{lang}#interaktiv'] = '\n'.join(copy[lang].values())
     return result
 
 def digest(text):

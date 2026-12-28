@@ -25,6 +25,14 @@ class Checks(unittest.TestCase):
         self.report.update(skill=h.PIN)
         self.report['essay'].update(skill=h.ESSAY_PIN, reference=h.EXAMPLE_PIN)
 
+    def test_measurement_dialog(self):
+        (self.root/'js').mkdir()
+        source = self.root/'js/messung.js'
+        source.write_text('const copy = {"de":{"yes":"Erlauben"},"en":{"yes":"Allow"}};')
+        pages = h.collect(self.root)
+        self.assertEqual(pages['js/messung.js/de#interaktiv'], 'Erlauben')
+        self.assertEqual(pages['js/messung.js/en#interaktiv'], 'Allow')
+
     def test_add_and_change(self):
         with self.assertRaises(ValueError):h.check(self.pages,self.report)
         with self.assertRaises(ValueError):h.check(self.pages,self.report,lambda *_: {'decision':'revise','reasons':['zu allgemein']})

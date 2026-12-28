@@ -156,5 +156,5 @@ exports.handler = async function(event) {
     }).catch(() => {});
   }
 
-  return { statusCode: 200, body: JSON.stringify({ success: true }) };
+  return { statusCode: 200, body: JSON.stringify({ success: true, accepted: isSuccess }) };
 };
