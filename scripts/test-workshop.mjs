@@ -44,7 +44,7 @@ for (const width of [390,1440,320,850]){
       return route.fulfill({json,status:res.status});
     }
     if(u.pathname.includes('/.netlify/'))errors.push(u.pathname);
-    const path='public'+u.pathname+(u.pathname.endsWith('/')?'index.html':'');
+    const path=createRequire(import.meta.url)('./waitlist-test-path.cjs')(u.pathname);
     return fs.existsSync(path)?route.fulfill({path}):route.fulfill({status:404,body:''});
   });
   const p=await ctx.newPage();p.setDefaultTimeout(3500);
@@ -57,6 +57,12 @@ for (const width of [390,1440,320,850]){
     const ad=lanes[(i+1)%3];
     const query=i===2?'':'?utm_source=meta&utm_medium=paid_social&utm_campaign=j27_workshop_lanes_v1&utm_content='+ad+'&ad_id=4321';
     await p.goto(origin+'/workshop/'+lane+'/'+query);
+    if(width!==850) {
+      const img=p.locator('img.photo');
+      await img.evaluate(el=>el.decode());
+      assert.ok(await img.evaluate(el=>el.naturalWidth===1920));
+    }
+    if(!i && [1440,390].includes(width))await p.screenshot({path:'/tmp/j27-first-'+width+'.png',fullPage:true});
     if(!i)await p.click(consent?'#yes':'#no');
     await fits();
     assert.ok(await p.locator('footer .navitem').isVisible());
@@ -68,10 +74,7 @@ for (const width of [390,1440,320,850]){
     await f.locator('[name=email]').fill('demo'+width+'-'+(i%3)+'@example.invalid');
     await f.locator('button').click();
     assert.equal(count,i);
-    if(i===1){
-      await p.click('summary');await fits();
-      await p.selectOption('[name=problem]','performance');
-    }
+    assert.equal(await f.locator('select').count(),0);
     await f.locator('[name=consent]').check();
     await f.locator('button').click();
     await p.waitForSelector('#j27-success');
@@ -79,7 +82,7 @@ for (const width of [390,1440,320,850]){
     if(i<3){
       assert.equal(record.source.lane,consent?lane:undefined);
       assert.equal(record.source.utm_content,consent&&i!==2?ad:undefined);
-      if(i===1)assert.equal(record.profile.problem,'performance');
+      assert.deepEqual(record.profile,{});
       if(!consent)assert.deepEqual(record.source,{});
     }
     assert.equal((await events()).includes('Lead'),consent&&i===0);

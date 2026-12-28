@@ -1,35 +1,4 @@
-{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  {{- range .Site.Pages }}
-  {{- if and (not .Draft) (ne .Kind "taxonomy") (ne .Kind "term") }}
-  <url>
-    <loc>{{ .Permalink }}</loc>
-    {{- if not .Lastmod.IsZero }}
-    <lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05+00:00" }}</lastmod>
-    {{- end }}
-    <changefreq>weekly</changefreq>
-    <priority>{{ if eq .Kind "home" }}1.0{{ else if eq .Section "blog" }}0.8{{ else }}0.6{{ end }}</priority>
-  </url>
-  {{- end }}
-  {{- end }}
-  <!-- Static pages not managed by Hugo -->
-  <url>
-    <loc>{{ .Site.BaseURL }}autonomy-score/</loc>
-    <lastmod>2026-04-25T00:00:00+00:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>{{ .Site.BaseURL }}resources/</loc>
-    <lastmod>2026-04-25T00:00:00+00:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url><loc>https://benedictschweiger.com/warum/</loc></url>
-  <url><loc>https://benedictschweiger.com/themen/</loc></url>
-  <url><loc>https://benedictschweiger.com/faktoren/</loc></url>
-  <url><loc>https://benedictschweiger.com/selbsttest/</loc></url>
-  <url><loc>https://benedictschweiger.com/junto27/</loc></url>
-  <url><loc>https://benedictschweiger.com/fuehrung/</loc></url>
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{ range slice "" "impressum/" "datenschutz/" }}<url><loc>{{ . | absURL }}</loc></url>{{ end }}
 </urlset>

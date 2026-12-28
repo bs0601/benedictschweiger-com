@@ -2,7 +2,8 @@
 # Build script for Netlify
 
 # Build Hugo site
-hugo || exit 1
+hugo --cleanDestinationDir || exit 1
+python3 scripts/check-waitlist.py || exit 1
 python3 scripts/humanizer.py verify || exit 1
 
 # Inject Google Client ID into auth-init page

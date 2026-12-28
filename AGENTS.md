@@ -1,5 +1,13 @@
 # Website · Redaktion und Veröffentlichung
 
+## Autorenschaft ab 28. Dezember 2026
+
+Benedict schreibt sämtliche redaktionellen Sätze der Website selbst. Seine gelieferten Texte und freigegebenen Zitate wörtlich übernehmen. Bei fehlendem Original nur bestätigte Fakten, Stichpunkte und knappe Bedienelemente verwenden. Keine KI-Essays, Geschichten, Beispiele oder Verkaufsversprechen ergänzen. Beide Prüfungen dürfen auf Probleme hinweisen. Änderungen am Wortlaut kommen von Benedict.
+
+Aktuell ist nur die Workshop-Warteliste mit Impressum und Datenschutz öffentlich vorgesehen. Das frühere redaktionelle Material bleibt außerhalb der veröffentlichten Ausgabe. Die separate Infrastruktur und Casa Maresias bleiben eigenständig.
+
+## Redaktionelle Prüfung
+
 Für jeden neuen oder geänderten redaktionellen Text auf benedictschweiger.com gelten zwei Durchgänge. Das gilt auch für die Startseite, Junto 27, Blogbeiträge, Einführungen, Übungen und die Antworten im Selbsttest.
 
 1. **Gedankengang vor dem Schreiben.** Lies den installierten Skill `benedict-essay` und seine Referenz `references/fuehrung.md`. Bestimme die zentrale Aussage und den Nutzen für jemanden ohne Vorwissen. Entwickle den Gedanken von Absatz zu Absatz. Prüfe die Übergänge ohne Überschriften und lies den Schluss direkt nach dem Einstieg. Bei einer kurzen Erklärung, einer Auswahl oder einem Angebot zählt, ob der Leser den Zusammenhang und den nächsten Schritt versteht. Gib solchen Texten keine künstliche Essayform.

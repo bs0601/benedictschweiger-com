@@ -4,8 +4,8 @@
   if (window.bsMeasurement || location.origin !== 'https://benedictschweiger.com' || self !== top) return;
   const copy = {
     "de": {
-      "title": "Darf ich messen, welche Anzeigen wirken?",
-      "body": "Mit deiner Erlaubnis setzt Meta Cookies und erfährt, welche Seiten du besuchst, ob du den Selbsttest abschließt, dich anmeldest oder zur Kasse gehst. Meta kann das deinem Profil zuordnen und für Werbung nutzen. Du kannst deine Wahl jederzeit ändern.",
+      "title": "Freiwillige Werbemessung mit Meta",
+      "body": "Meta-Cookies für Seitenaufrufe und Anmeldungen · Mögliche Zuordnung zu deinem Meta-Profil und Nutzung für Werbung · Jederzeit widerrufbar ·",
       "yes": "Erlauben", "no": "Ablehnen", "settings": "Cookie-Einstellungen", "privacy": "Datenschutz",
       "remove": "Widerrufen"
     },
@@ -24,8 +24,8 @@
   const settingsOnly = path === '/datenschutz';
   const hasAnalytics = /^\/blog(?:\/|$)/.test(path) || ['/newsletter','/resources','/thanks','/autonomy-score'].includes(path);
   const age = 180 * 86400000;
-  const offers = {'/junto27':'junto27', '/training':'free-training', '/recording':'margin-os-recording'};
-  const signups = {'/junto27':'workshop-v1', '/autonomy-score':'diagnostic', '/newsletter':'newsletter', '/workbook-signup':'workbook', '/methodology-preview':'waitlist'};
+  const offers = {'/':'workshop', '/workshop':'workshop', '/junto27':'junto27', '/training':'free-training', '/recording':'margin-os-recording'};
+  const signups = {'/':'workshop-v1', '/workshop':'workshop-v1', '/junto27':'workshop-v1', '/autonomy-score':'diagnostic', '/newsletter':'newsletter', '/workbook-signup':'workbook', '/methodology-preview':'waitlist'};
   const lane = path.match(/^\/workshop\/(eigenverantwortung|team-performance|freiheit)$/)?.[1];
   if (lane) {
     offers[path]='workshop-'+lane;
@@ -138,6 +138,15 @@
   button{background:transparent;color:inherit;padding:9px 10px;border:1px solid #07594e;cursor:pointer;border-radius:9px;flex:1;min-height:44px;font-weight:550}
   button:hover,button:focus-visible{background:#ffda49}div{display:flex;gap:10px}label{display:block;margin:0 0 10px}
   button.settings{font:12px system-ui;min-height:34px;padding:6px 10px} [hidden]{display:none!important}`;
+  // On the opt-in page keep the form and the optional cookie choice independent.
+  const placement = document.getElementById('measurement-choice');
+  if (placement) css.textContent += `
+    section {position:static;width:100%;box-shadow:none;border:1px solid #fff4;border-radius:6px;background:#02201c;color:#fffdf5;max-height:none;padding:14px 18px}
+    button {border-color:#fff9} button:hover,button:focus-visible{color:#02201c}
+    @media(min-width:860px){
+      section{display:grid;grid-template-columns:1fr 270px;column-gap:28px;align-items:center}
+      p{margin:4px 0 0}div{grid-area:1/2/3/3}
+    }`;
   const section = document.createElement('section');
   section.setAttribute('role','dialog');
   section.setAttribute('aria-labelledby','question');
@@ -201,7 +210,7 @@
   if (privacyButton) privacyButton.onclick=settings.onclick;
   section.onkeydown=e=>{if(e.key==='Escape')show(false);};
   ui.append(css,settings,section);
-  document.body.append(host);
+  (placement || document.body).append(host);
   window.addEventListener('storage',e=>{if(e.key===key || e.key===null) { memory=null; sync(); }});
   window.addEventListener('pageshow',e=>{if(e.persisted) sync();});
   document.addEventListener('prerenderingchange',sync);

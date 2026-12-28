@@ -1,41 +1,56 @@
-<!doctype html><html lang="de"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-
+{{- $formJS := readFile "static/js/junto-interest.js" -}}
+{{- $measureJS := readFile "static/js/messung.js" -}}
+{{- $formHash := (resources.FromString "js/workshop-form.js" $formJS | fingerprint "sha256").Data.Integrity -}}
+{{- $measureHash := (resources.FromString "js/workshop-measure.js" $measureJS | fingerprint "sha256").Data.Integrity -}}
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#02201C">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self' https://www.facebook.com; connect-src https://www.facebook.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; base-uri 'none'; form-action 'none'">
-<title>Wie führe ich mein Team, wenn KI uns Arbeit abnimmt? · Benedict Schweiger</title><link rel="canonical" href="https://benedictschweiger.com/">
-<meta name="description" content="Wem gehört der Freitagnachmittag, den ein Mitarbeiter mit KI spart? Warum ich ihn als Chef so gerne verplane und was mir dabei entgeht.">
-<meta property="og:title" content="Wie führe ich mein Team, wenn KI uns Arbeit abnimmt? · Benedict Schweiger">
-<meta property="og:description" content="Wem gehört der Freitagnachmittag, den ein Mitarbeiter mit KI spart? Warum ich ihn als Chef so gerne verplane und was mir dabei entgeht.">
-<meta property="og:locale" content="de_DE"><meta property="og:type" content="website">
-<meta property="og:url" content="https://benedictschweiger.com/"><meta property="og:image" content="https://benedictschweiger.com/images/terrasse.webp">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/css/junto27.css"><link rel="stylesheet" href="/css/lesen.css"><link rel="stylesheet" href="/css/essays.css"><script defer src="/js/messung.js"></script><meta name="theme-color" content="#02201C"><link rel="stylesheet" href="/css/kanal.css"></head><body><div id="anfang" class="book home"><header class="wrap"><a class="mark" href="/">Benedict Schweiger</a><button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menü"></button><nav id="links"><a class="navitem" href="/">Startseite</a><a class="navitem" href="/warum/">Über mich</a><a class="navitem" href="/themen/">Alle Themen</a><a class="navitem" href="/fuehrung/">Führung</a><a class="navitem" href="/life-design/">Life Design</a><a class="navitem" href="/marketing-growth/">Marketing &amp; Growth</a><a class="navitem" href="/selbsttest/">Selbsttest</a><a class="navitem" href="/junto27/">Junto 27</a><a class="navitem" href="/warum/#beratung">Beratung</a><a class="navitem" href="/impressum/">Impressum</a><a class="navitem" href="/datenschutz/">Datenschutz</a></nav></header><main><section class="cover"><figure class="scene"><img src="/images/terrasse.webp" fetchpriority="high" width="1920" height="1080" alt="Benedict Schweiger am Laptop auf der Terrasse"></figure><div class="covertext"><h1>Wie führe ich mein Team, <em>wenn KI uns Arbeit abnimmt?</em></h1><div class="home-links"><a class="forward" href="#essay">Den Essay lesen <span aria-hidden="true">↓</span></a><a class="sub" href="/themen/">Alle Themen</a></div></div></section>
-<article id="essay" tabindex="-1" class="storyview leser auftakt"><div class="essaytext"><p>Stell dir vor, einer meiner Mitarbeiter ist dank künstlicher Intelligenz am Freitag schon mittags mit der Arbeit fertig. Mir fallen auf Anhieb fünf Dinge ein, die er am Nachmittag noch erledigen könnte.</p>
-<p>Genau damit würde ich ihm womöglich die Zeit nehmen, in der er auf die Idee kommt, wie er sich auch noch den Vormittag sparen kann.</p>
-<p>Ich glaube, dass es eine meiner wichtigsten Aufgaben als Chef ist, meinen Leuten Zeit zu verschaffen, um über ihre eigene Arbeit nachzudenken. Wie viel diese Zeit wert sein kann, habe ich zuerst bei mir selbst gemerkt.</p>
-<h2>Wofür ich heute Zeit habe</h2>
-<p>Als ich beim Uhrenhändler ALTHERR angefangen habe, habe ich unter anderem unsere YouTube-Videos selbst geschnitten. Ich wollte die Beratung, die du bei uns in der Filiale bekommst, möglichst vielen Menschen zugänglich machen.</p>
-<p>Wenn du das nächste Video fertigkriegen willst, kannst du einen ganzen Nachmittag damit verbringen, die richtigen Bilder für die ersten dreißig Sekunden zu finden. Für die Frage, wie du in zwei Jahren die bestmögliche Beratung ins Wohnzimmer eines Kunden bekommst, bleibt an so einem Tag wenig Zeit.</p>
-<p>Heute leite ich unser Marketing und habe mich aus dem Tagesgeschäft weitgehend zurückgezogen. Ich schaue mir zum Beispiel an, wie andere Unternehmen künstliche Intelligenz einsetzen, und überlege, was wir davon für uns nutzen können.</p>
-<p>Inzwischen finde ich es ziemlich selbstverständlich, dass ich mir dafür Zeit nehme. Der Kollege, der jeden Tag an unseren Texten arbeitet, kennt die Möglichkeiten in seinem Bereich viel besser als ich. Warum sollte ausgerechnet er weniger Zeit haben, sich damit zu beschäftigen?</p>
-<figure class="moment"><img loading="lazy" decoding="async" src="/images/j27-742a93e637b8.webp" width="1920" height="1080" alt="Benedict Schweiger erklärt einen Gedanken aus seinem Notizbuch"></figure>
-<h2>Was passiert mit einer guten Idee?</h2>
-<p>Einmal in der Woche nehme ich mir 90 Minuten für mein Team. Da zeigt zum Beispiel ein Kollege, wie er mit KI die Texte auf unserer Website überarbeitet. Während er noch erzählt, überlege ich schon, ob wir damit auch ältere Beiträge in unserem Magazin verbessern könnten.</p>
-<p>Ich mag diese Gespräche, weil ich in wenigen Minuten etwas verstehe, wofür ein anderer vielleicht tagelang verschiedene Dinge ausprobiert hat. Und genau diesen Teil der Arbeit übersieht man schnell. Ich sehe die paar Minuten, die er heute für einen Text braucht. Die Nachmittage, die er gebraucht hat, um so weit zu kommen, sehe ich kaum.</p>
-<p>Wenn ich ihm jetzt auch noch das Magazin auf den Tisch lege, ist sein Freitag wieder voll. Beim nächsten Mal müsste er seine Idee dann wohl am Samstag ausprobieren.</p>
-<h2>Was ich mit dem Kollegen vereinbaren würde</h2>
-<p>Bleiben wir beim Magazin. Nehmen wir an, wir wollen, dass mehr Menschen unsere älteren Artikel über die Suche finden. Ich würde ihm gern den Freitagnachmittag dafür lassen, sich einen Artikel auszusuchen und auszuprobieren, was er daran ändern würde.</p>
-<p>Das kann bedeuten, dass ich jemandem, dem ich für Freitag schon etwas versprochen habe, absagen muss. Und wenn ein Kunde auf eine dringende Antwort wartet, wird der Versuch auch mal bis nächste Woche warten müssen. Dann will ich allerdings wissen, wann in der nächsten Woche wir uns die Zeit dafür nehmen.</p>
-<p>Denn wenn ich mir jede Woche die Zeit nehme, über die Zukunft unserer Arbeit nachzudenken, und alle anderen meine Ideen abarbeiten, hängt die Zukunft unseres Teams davon ab, was mir allein einfällt.</p>
-<p class="schluss">Den Freitagnachmittag freizuhalten ist dabei noch der einfache Teil. Schwieriger wird es, wenn der Kollege mir am Montag erzählt, was er vorhat, und ich meine eigene Idee viel besser finde.</p></div><div class="leseweg"><small>Weiterlesen</small><a href="/team/">Wie viel Freiheit <em>verträgt mein Ego?</em> →</a></div>
-<div class="themenzeile" aria-label="Themen"><a href="/fuehrung/">Führung</a><a href="/life-design/">Life Design</a><a href="/marketing-growth/">Marketing &amp; Growth</a></div><a class="sub" href="/warum/">Über mich</a></article></main><footer class="wrap"><a class="note" href="/faktoren/">Zehn Führungsfehler</a><a class="note" href="#anfang">Nach oben ↑</a></footer></div><script>const menu=document.getElementById('menu'),links=document.getElementById('links')
-function closeMenu(){menu.setAttribute('aria-expanded','false')}
-menu.onclick=()=>menu.getAttribute('aria-expanded')==='true'?closeMenu():menu.setAttribute('aria-expanded','true')
-links.onclick=closeMenu
-
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}})
-document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu()})
-
-
-</script></body></html>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self' https://www.facebook.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; script-src 'self' '{{ $formHash }}' '{{ $measureHash }}' https://connect.facebook.net; base-uri 'none'; form-action 'none'">
+<title>{{ .Title }} · Benedict Schweiger</title>
+<meta name="description" content="{{ .Params.summary }}">
+<meta property="og:title" content="{{ .Title }} · Benedict Schweiger">
+<meta property="og:description" content="{{ .Params.summary }}">
+<meta property="og:locale" content="de_DE">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ "images/terrasse.webp" | absURL }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<style>{{ readFile "static/css/warteliste.css" | safeCSS }}</style>
+</head>
+<body>
+<header><span class="mark">Benedict Schweiger</span><span class="brand">Junto 27</span></header>
+<main id="workshop">
+  <section class="intro" aria-labelledby="thema">
+    <div class="eyebrow">Teamführung <span>90 Minuten</span></div>
+    <h1 id="thema">Workshop für <em>Führungskräfte</em></h1>
+    <ul>{{ range .Params.topics }}<li>{{ . }}</li>{{ end }}</ul>
+  </section>
+  <section class="signup" id="warteliste" aria-labelledby="heading">
+    <h2 id="heading">Warteliste</h2>
+    <p>Unverbindlich · Keine Buchung · Kein Newsletter</p>
+    <form method="post" id="j27-form" hidden>
+      <label for="email">E-Mail-Adresse</label>
+      <input id="email" type="email" name="email" autocomplete="email" required maxlength="254">
+      <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
+      <label class="consent">
+        <input type="checkbox" name="consent" value="j27-interest-v1" required>
+        <span>Einwilligung zur einmaligen E-Mail mit Termin und Preis sowie zur Speicherung und Auswertung meiner Angaben für die Workshopplanung · <a href="/datenschutz/#workshop" target="_blank" rel="noopener">Jederzeit widerrufbar</a></span>
+      </label>
+      <button type="submit">Auf die Warteliste <span aria-hidden="true">→</span></button>
+      <p id="j27-error" role="alert" hidden>Eintrag fehlgeschlagen · E-Mail-Adresse prüfen und erneut versuchen</p>
+    </form>
+    <noscript>JavaScript für die Anmeldung erforderlich</noscript>
+    <p id="j27-success" tabindex="-1" role="status" hidden>Eintrag bestätigt · Termin und Preis per E-Mail</p>
+  </section>
+  <img class="photo" src="/images/terrasse.webp" alt="Benedict Schweiger am Laptop auf der Terrasse" width="1920" height="1080">
+</main>
+<div id="measurement-choice"></div>
+<footer id="links"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></footer>
+<script>{{ $formJS | safeJS }}</script>
+<script>{{ $measureJS | safeJS }}</script>
+</body>
+</html>

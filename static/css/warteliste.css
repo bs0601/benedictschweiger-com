@@ -1,0 +1,91 @@
+/* Junto 27 · Die Seite und das Formular funktionieren auch ohne Bildabruf. */
+:root {
+  --ink:#02201c;
+  --gold:#ffda49;
+  --paper:#fffdf5;
+  --title:"Avenir Next",Avenir,"Segoe UI",Helvetica,Arial,sans-serif;
+  --rule:1px solid #fffdf541;
+  background:var(--ink);
+  color:var(--paper);
+  font:17px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {
+  margin:0;
+  background:linear-gradient(165deg,rgba(2,32,28,.68),#02201c 72%),url("/images/kueste.webp") center/cover;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  min-height:100svh;
+}
+header,main,footer {width:min(90%,1110px);margin-inline:auto}
+header,footer,button,.eyebrow,.consent {display:flex;align-items:center}
+header {justify-content:space-between;padding:24px 0;border-bottom:var(--rule)}
+.mark {font:750 clamp(21px,2.1vw,30px)/1 var(--title);letter-spacing:-.05em}
+.mark::after {content:"";display:inline-block;width:.21em;height:.21em;background:var(--gold);margin-left:.08em;border-radius:50%}
+.brand,.eyebrow {color:var(--gold);text-transform:uppercase;font:700 13px/1.4 var(--title);letter-spacing:.11em}
+.eyebrow span::before {content:"";display:inline-block;width:30px;height:2px;background:currentColor;vertical-align:middle;margin:0 14px 3px}
+main {
+  flex:1;
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(355px,1fr);
+  grid-template-areas:"intro signup" "photo signup";
+  align-content:center;
+  gap:30px clamp(44px,6.6vw,100px);
+  padding:clamp(36px,6svh,82px) 0;
+}
+.intro {grid-area:intro}
+h1,h2,p,ul {margin:0}
+h1 {font:700 clamp(44px,5.2vw,72px)/1.055 var(--title);letter-spacing:-.048em;margin:14px 0 24px}
+h1 em {display:block;color:var(--gold);font-weight:850;font-style:normal}
+ul {list-style:none;display:grid;gap:12px;padding:0;font-size:clamp(17px,1.38vw,19px);line-height:1.42;letter-spacing:-.012em}
+li {position:relative;padding-left:23px;text-wrap:pretty}
+li::before {content:"";position:absolute;inset:.51em auto auto 0;width:7px;height:7px;background:var(--gold);border-radius:50%}
+.photo {grid-area:photo;display:block;width:100%;height:auto;aspect-ratio:2.4;object-fit:cover;object-position:center 43%;border-radius:6px}
+.signup {grid-area:signup;align-self:center;color:var(--ink);background:var(--paper);border-top:5px solid var(--gold);border-radius:7px;padding:clamp(24px,3vw,42px);scroll-margin-top:24px}
+h2 {font:700 clamp(30px,3vw,42px)/1.13 var(--title);letter-spacing:-.043em}
+.signup p {font-size:15px;line-height:1.45;margin-top:10px;color:#39534c;text-wrap:pretty}
+form {margin-top:28px}
+label {font:650 16px/1.35 var(--title)}
+input[type=email],button {border-radius:5px;width:100%;font:inherit}
+input[type=email] {display:block;background:white;border:1px solid #83948c;margin-top:7px;min-height:50px;padding:10px 13px;color:var(--ink)}
+.consent {align-items:flex-start;gap:11px;margin:20px 0 24px;font:400 15px/1.42 "Helvetica Neue",Arial,sans-serif;cursor:pointer}
+input[type=checkbox] {flex:none;margin:1px 0 0;width:19px;height:19px;accent-color:var(--ink);cursor:pointer}
+a {color:inherit;text-underline-offset:3px}
+button {background:var(--gold);padding:15px 18px;min-height:54px;justify-content:space-between;border:none;color:var(--ink);font:700 18px/1.2 var(--title);letter-spacing:-.023em;cursor:pointer}
+button span {font:24px/1 Arial,sans-serif}
+button:hover {background:#ffe781}
+button:disabled {cursor:wait;opacity:.65}
+:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+#j27-error {color:#982622}
+#j27-success {color:var(--ink);border-top:1px solid #a7b9ae;margin-top:24px;padding-top:20px;font-weight:600}
+footer {border-top:var(--rule);flex-wrap:wrap;gap:0 24px;font-size:14px;padding:10px 0 max(16px,env(safe-area-inset-bottom))}
+footer a {display:flex;align-items:center;min-height:44px;text-decoration:none}
+footer a:hover {color:var(--gold);text-decoration:underline}
+::selection {background:var(--gold);color:var(--ink)}
+@media (max-width:860px) {
+  header,main,footer {max-width:580px}
+  header {padding:18px 0}
+  main {display:flex;flex-direction:column;gap:25px;padding:28px 0}
+  h1 {font-size:clamp(33px,10.4vw,58px);margin:10px 0 18px}
+  .brand,.eyebrow {font-size:11px}
+  ul {font-size:16px;gap:9px}
+  li {padding-left:18px}
+  .signup {width:100%;padding:22px}
+  form {margin-top:20px}
+  .signup p {font-size:14px}
+  .consent {font-size:14px;margin:16px 0 20px}
+  .photo {aspect-ratio:1.9}
+  footer {font-size:13px;column-gap:18px}
+}
+@media (max-width:370px) {
+  .signup {padding:17px}
+  footer {column-gap:12px;font-size:12px}
+  button {font-size:16px}
+}
+
+#measurement-choice {width:min(90%,1110px);margin-inline:auto}
+#measurement-choice:has(>div) {margin-bottom:12px}
+@media(max-width:860px) { #measurement-choice {max-width:580px} }
