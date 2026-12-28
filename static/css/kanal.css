@@ -1,0 +1,127 @@
+/* Visuelle Identität des Kanals, Fassung 13. Avenir Next bleibt eine lokale Systemschrift. */
+:root {
+  --tiefgruen:#02201c;
+  --sonne:#ffda49;
+  --warmweiss:#fffdf5;
+  --tinte:#07594e;
+  --titel:"Avenir Next",Avenir,"Segoe UI",Helvetica,Arial,sans-serif;
+  --text:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --kueste:url("/images/kueste.webp");
+}
+@media screen {
+  html, body {background-color:var(--warmweiss);color:var(--tiefgruen);font-family:var(--text);accent-color:var(--tinte)}
+  ::selection {color:var(--tiefgruen);background:var(--sonne)}
+  :focus-visible {outline:3px solid var(--tinte);outline-offset:4px}
+  /* Gemeinsame Navigation */
+  #anfang.book {--bar:clamp(64px,8svh,90px);--ink:var(--tiefgruen);--accent-ink:var(--tinte)}
+  #anfang.book header.wrap, #anfang.book.home header.wrap {
+    z-index:8;position:relative;inset:auto;margin:0;padding:0 var(--pad);height:var(--bar);
+    background:var(--tiefgruen);color:var(--warmweiss);border:0;
+  }
+  #anfang.book .mark {font-family:var(--titel);letter-spacing:-.045em;font-weight:750}
+  #anfang.book header .mark:after {background:var(--sonne)}
+  #anfang.book #menu, #anfang.book.home #menu {right:var(--pad);background:transparent;margin:0 -9px 0 0}
+  #anfang.book #menu:before,#anfang.book #menu:after {background:var(--sonne);height:2px}
+  #anfang.book header :focus-visible, #anfang.book .cover :focus-visible {outline-color:var(--sonne)}
+  #anfang.book header #menu[aria-expanded=true]+#links {
+    background:var(--tiefgruen);color:var(--warmweiss);border-top:1px solid #fff3;
+    width:min(100%,410px);right:0;left:auto;text-align:left;align-items:stretch;
+    padding:12px 20px 20px;overflow:auto;max-height:calc(96svh - var(--bar))
+  }
+  #anfang.book header #links a {font-family:var(--titel);font-size:clamp(17px,1.5vw,21px);padding:9px 12px;letter-spacing:-.022em}
+  #anfang.book header #links .navitem:hover {color:var(--sonne)}
+  #anfang.book footer.wrap {border-color:#b4c6b9;color:var(--tinte);font-family:var(--titel)}
+  /* Schrift und Kapitel */
+  #anfang.book :is(h1,h2,h3,h4,summary,.mark,.thema strong,.entry b,.auswahl strong,.leseweg a,.weitere strong,.forward,.rubrik,.eyebrow,.tag),
+  #anfang.book #j27-kurz .probe :is(h2,h3), #anfang.book .kurs summary .modtext b {
+    font-family:var(--titel);font-weight:700
+  }
+  #anfang.book :is(.regal,.storyview,.kurs) h1 {letter-spacing:-.048em;line-height:1.06;overflow-wrap:break-word}
+  #anfang.book :is(.regal,.storyview,.kurs) h1 em, #anfang.book :is(.leseweg,h2,h3,blockquote,.entry) em,
+  #anfang.book #j27-kurz .probe em, #anfang.book #faktoren em {
+    font-family:var(--titel);font-style:normal;font-weight:850;letter-spacing:-.04em;
+    line-height:1.08;color:var(--tinte);font-size:.99em
+  }
+  #anfang.book :is(.rubrik,.eyebrow,.tag,.leseweg small,.auswahl small,.lab small) {color:var(--tinte);font-family:var(--titel);font-weight:750}
+  #anfang.book :is(.rubrik,.eyebrow,.tag,.leseweg small,.lab small):before {
+    content:"";display:inline-block;vertical-align:middle;width:2.25em;height:3px;margin:0 .85em .2em 0;background:var(--sonne)
+  }
+  #anfang.book .leser :is(.essaytext,.anwendung) p, #anfang.book .regal .weg p {font-family:var(--text);letter-spacing:-.012em;color:var(--ink)}
+  #anfang.book .leser .essaytext h2, #anfang.book .leser .anwendung h2, #anfang.book .leser .weitere h2 {font-family:var(--titel);line-height:1.15;letter-spacing:-.035em}
+  #anfang.book .leser .essaytext a {text-decoration-color:var(--sonne);text-decoration-thickness:3px}
+  #anfang.book .leser .essaytext a:hover {text-decoration-color:currentColor}
+  #anfang.book .regal .weg .symbol, #anfang.book .entry .symbol {color:var(--tinte)}
+  #anfang.book :is(.auswahl span,.kurs summary small) {color:var(--tiefgruen);font:750 18px/1.4 var(--titel);background:linear-gradient(transparent 62%,var(--sonne) 62% 96%,transparent 96%);align-self:start;width:max-content}
+  #anfang.book .entry:hover, #anfang.book .auswahl a:hover, #anfang.book #j27-kurz .probe .options button:hover {background:#fff4bf;color:var(--tiefgruen)}
+  #anfang.book .forward, #anfang.book #workshop button, #anfang.book #j27-kurz .probe .cta {
+    background:var(--sonne);color:var(--tiefgruen);border-radius:6px;font:700 17px/1.28 var(--titel);letter-spacing:-.025em
+  }
+  #anfang.book .forward span {color:inherit}
+  #anfang.book .forward:hover, #anfang.book #workshop button:hover, #anfang.book #j27-kurz .probe .cta:hover {background:#ffe882}
+  #anfang.book #workshop, #anfang.book .lab {background:#e8f0e8;border-top:4px solid var(--sonne);border-radius:0}
+  #anfang.book #j27-kurz .probe {background:var(--warmweiss)}
+  /* Das Foto steht neben der typografischen Fläche. Auf dem Telefon steht es darüber. */
+  #anfang.book.home .cover {
+    background:var(--tiefgruen);display:grid;grid-template-columns:52% 48%;grid-template-rows:auto;
+    align-items:stretch;min-height:clamp(520px,calc(92svh - var(--bar)),940px);height:auto;
+    text-align:left;isolation:isolate;position:relative
+  }
+  #anfang.book.home .cover .scene {position:relative;grid-area:1/2;max-height:none;height:auto}
+  #anfang.book.home .cover .scene img {position:absolute;inset:0;filter:none;object-position:45% 42%}
+  #anfang.book.home .cover .covertext {
+    grid-area:1/1;align-content:center;justify-items:start;gap:clamp(28px,4vw,66px);
+    padding:clamp(36px,6vw,98px) 3vw clamp(45px,7vw,105px) var(--pad);
+    background:linear-gradient(0deg,#02201c 0%,rgba(2,32,28,.6) 55%,#02201c 100%),var(--kueste) 52% center/cover
+  }
+  #anfang.book.home .cover h1 {
+    font:700 clamp(39px,4.88vw,77px)/1.035 var(--titel);color:var(--warmweiss);
+    letter-spacing:-.051em;text-wrap:balance;text-align:left;margin:0;max-width:13ch
+  }
+  #anfang.book.home .cover h1 em {color:var(--sonne);font:850 .96em/1.055 var(--titel);margin-top:.12em;letter-spacing:-.047em;text-wrap:balance}
+  #anfang.book.home .home-links {display:flex;align-items:center;gap:16px clamp(18px,2vw,36px);flex-wrap:wrap}
+  #anfang.book.home .home-links a.forward {min-width:0;gap:14px;font-size:clamp(16px,1.3vw,20px);padding:12px 21px}
+  #anfang.book.home .home-links a.sub {font:600 16px/1.25 var(--titel);min-height:44px;display:flex;align-items:center;color:var(--warmweiss);margin:0;text-underline-offset:5px}
+  #anfang.book.home .home-links a.sub:hover {color:var(--sonne)}
+  /* Fotografien im Lesefluss */
+  #anfang.book .leser .moment {width:100%;max-width:860px;margin:clamp(26px,4vw,58px) auto}
+  #anfang.book .leser .moment img, #anfang.book .kurs img {display:block;object-fit:cover;aspect-ratio:16/8.5;width:100%;height:auto;filter:none;border-radius:0}
+  #anfang.book .leser .essaytext .moment {width:min(85vw,850px);position:relative;left:50%;transform:translateX(-50%)}
+  #anfang.book .kurs img {aspect-ratio:2.12;object-position:center 44%}
+  #anfang.book .regal h1 {padding:clamp(38px,6vw,82px) 5%;background:linear-gradient(rgba(2,32,28,.68),rgba(2,32,28,.68)),var(--kueste) center 49%/cover var(--tiefgruen);color:var(--warmweiss)}
+  #anfang.book .regal h1 em {color:var(--sonne)}
+  @media(max-width:840px) {
+    #anfang.book.home .cover {grid-template-columns:100%;grid-template-rows:clamp(205px,68vw,46svh) auto;min-height:auto}
+    #anfang.book.home .cover .scene {grid-area:1/1}
+    #anfang.book.home .cover .covertext {grid-area:2/1;gap:26px;padding:34px var(--pad) 42px}
+    #anfang.book.home .cover h1 {font-size:clamp(34px,9.45vw,60px);max-width:17ch}
+    #anfang.book.home .home-links {gap:10px 20px}
+    #anfang.book.home .home-links a.forward {padding:11px 15px;gap:8px;min-height:46px}
+    #anfang.book.home .home-links a.sub {font-size:15px}
+    #anfang.book .leser .essaytext .moment {width:100%}
+    #anfang.book .leser .moment img,#anfang.book .kurs img {aspect-ratio:1.42}
+  }
+  /* Ältere Angebotsseiten und Artikel */
+  body:not(:has(#anfang)) :is(.nav-name,.hero-h,.lh,.article-title,.tk-h,.post-title,.pub-name,h1,h2,h3,h4,.btn,.btn-primary,.btnstart,.nav-cta) {font-family:var(--titel)}
+  body:not(:has(#anfang)) :is(h1,h2,.hero-h,.nav-name) {font-weight:750;letter-spacing:-.04em}
+  body:not(:has(#anfang)) :is(.nav-cta,.btn,.btn-primary,.btnstart,.step-num) {background-color:var(--sonne);color:var(--tiefgruen)}
+  body:not(:has(#anfang)) :is(.nav-cta,.btn,.btn-primary,.btnstart):hover {background-color:var(--tiefgruen);color:var(--warmweiss)}
+}
+@media print { .moment img {width:100%;height:auto;break-inside:avoid} }
+@media screen {
+  #anfang.book .lesson :is(.thought,.number b),#anfang.book #preiswerk :is(span,output),#anfang.book .lesetext em {
+    font-family:var(--titel);font-style:normal;font-weight:650
+  }
+  #anfang.book :is(#faktoren,#selbsttest) :is(h2,.name) {font-family:var(--titel)}
+  body:not(:has(#anfang)) h1 {hyphens:auto;overflow-wrap:anywhere}
+  body:not(:has(#anfang)) nav:has(.nav-name), body .header:has(.logo) {
+    background:var(--tiefgruen);color:var(--warmweiss);border:0
+  }
+  body:not(:has(#anfang)) nav :is(.nav-name,.nav-back),body .header :is(.logo a,#menu a,#theme-toggle) {color:var(--warmweiss)}
+  body:not(:has(#anfang)) nav :is(.nav-name):after {content:".";color:var(--sonne)}
+  body nav .nav-icon {background:var(--sonne)}
+  body nav .nav-icon svg, body nav .nav-back svg {stroke:currentColor}
+  body nav .nav-icon svg {color:var(--tiefgruen)}
+  body:not(:has(#anfang)) nav .nav-cta:hover {background:var(--warmweiss);color:var(--tiefgruen)}
+  body:is(.list,.dark):has(.header .logo) {--theme:var(--warmweiss);--primary:var(--tiefgruen);--secondary:var(--tinte)}
+  .not-found {font-family:var(--titel);color:var(--tiefgruen)}
+}

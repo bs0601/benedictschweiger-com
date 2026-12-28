@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<meta name="theme-color" content="#ffffff"/>
+
 <title>Blog — {{ .Site.Title }}</title>
 <meta name="description" content="{{ .Params.description | default .Site.Params.description }}"/>
 <meta property="og:title" content="Blog — {{ .Site.Title }}"/>
@@ -13,9 +13,9 @@
 {{ with (index .Site.Params.images 0) }}<meta property="og:image" content="{{ . }}"/>{{ end }}
 <link rel="canonical" href="{{ .Permalink }}"/>
 <script defer src="/js/messung.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+
 <link rel="stylesheet" href="/css/style.css"/>
-</head>
+<meta name="theme-color" content="#02201C"><link rel="stylesheet" href="/css/kanal.css"></head>
 <body>
 
 <!-- NAV -->

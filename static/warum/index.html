@@ -10,7 +10,7 @@
 <meta property="og:locale" content="de_DE"><meta property="og:type" content="website">
 <meta property="og:url" content="https://benedictschweiger.com/warum/"><meta property="og:image" content="https://benedictschweiger.com/images/j27-742a93e637b8.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/css/junto27.css"><style>#anfang.book #beratung h2{font:700 1.5em/1.1 Arial;letter-spacing:-.045em;margin:2em auto .65em}#anfang #beratung{scroll-margin-top:60px}</style><link rel="stylesheet" href="/css/lesen.css"><link rel="stylesheet" href="/css/essays.css"><script defer src="/js/messung.js"></script></head><body><div id="anfang" class="book warum"><header class="wrap"><a class="mark" href="/">Benedict Schweiger</a><button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menü"></button><nav id="links"><a class="navitem" href="/">Startseite</a><a class="navitem" href="/warum/">Über mich</a><a class="navitem" href="/themen/">Alle Themen</a><a class="navitem" href="/fuehrung/">Führung</a><a class="navitem" href="/life-design/">Life Design</a><a class="navitem" href="/marketing-growth/">Marketing &amp; Growth</a><a class="navitem" href="/selbsttest/">Selbsttest</a><a class="navitem" href="/junto27/">Junto 27</a><a class="navitem" href="/warum/#beratung">Beratung</a><a class="navitem" href="/impressum/">Impressum</a><a class="navitem" href="/datenschutz/">Datenschutz</a></nav></header><main><article class="storyview leser"><div class="eyebrow">Benedict Schweiger</div><h1>Ich wollte Arbeit abgeben. <em>Mein Vertrag sah das anders.</em></h1><div class="essaytext"><p>Ich wollte bei ALTHERR ein Marketing aufbauen, das uns mehr Kunden bringt, als ich je selbst beraten könnte. Für jeden Kunden, den ich einem Kollegen überließ, verdiente ich allerdings weniger Geld. Wenn ich heute wissen will, warum jemand eine Aufgabe so ungern abgibt, denke ich oft an meinen ersten Vertrag.</p>
+<link rel="stylesheet" href="/css/junto27.css"><style>#anfang.book #beratung h2{font:700 1.5em/1.1 Arial;letter-spacing:-.045em;margin:2em auto .65em}#anfang #beratung{scroll-margin-top:60px}</style><link rel="stylesheet" href="/css/lesen.css"><link rel="stylesheet" href="/css/essays.css"><script defer src="/js/messung.js"></script><meta name="theme-color" content="#02201C"><link rel="stylesheet" href="/css/kanal.css"></head><body><div id="anfang" class="book warum"><header class="wrap"><a class="mark" href="/">Benedict Schweiger</a><button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menü"></button><nav id="links"><a class="navitem" href="/">Startseite</a><a class="navitem" href="/warum/">Über mich</a><a class="navitem" href="/themen/">Alle Themen</a><a class="navitem" href="/fuehrung/">Führung</a><a class="navitem" href="/life-design/">Life Design</a><a class="navitem" href="/marketing-growth/">Marketing &amp; Growth</a><a class="navitem" href="/selbsttest/">Selbsttest</a><a class="navitem" href="/junto27/">Junto 27</a><a class="navitem" href="/warum/#beratung">Beratung</a><a class="navitem" href="/impressum/">Impressum</a><a class="navitem" href="/datenschutz/">Datenschutz</a></nav></header><main><article class="storyview leser"><div class="eyebrow">Benedict Schweiger</div><h1>Ich wollte Arbeit abgeben. <em>Mein Vertrag sah das anders.</em></h1><div class="essaytext"><p>Ich wollte bei ALTHERR ein Marketing aufbauen, das uns mehr Kunden bringt, als ich je selbst beraten könnte. Für jeden Kunden, den ich einem Kollegen überließ, verdiente ich allerdings weniger Geld. Wenn ich heute wissen will, warum jemand eine Aufgabe so ungern abgibt, denke ich oft an meinen ersten Vertrag.</p>
 <p>Dabei hatte ich schon vor meinem ersten Arbeitstag beim Uhrenhändler ALTHERR klargemacht, wie wichtig mir die Freiheit war, auch von Brasilien aus arbeiten zu können. Ich wollte mit meiner Familie in Brasilien und in Europa leben.</p>
 <p>2020 habe ich überlegt, wie wir neue Kunden gewinnen können. Gleichzeitig habe ich unsere YouTube-Videos geschnitten und in der Filiale Uhren verkauft. Für jede Uhr, die ich selbst verkaufte, bekam ich zusätzlich Geld, eine sogenannte Provision.</p>
 <p>Wenn sich nach einem Video ein Kunde bei mir meldete und ich ihn an einen Kollegen weitergab, entging mir dieses Geld.</p>
@@ -101,7 +101,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu()
      const r=rad*(1+k*(v-.46)*1.3)
      const gain=core?1+.43*m:1-.32*m
      const alpha=core?1:1-ease(clamp((m-.68)/.32))
-     dot(g,X,Y,r*gain,core?'#c30819':'#ed1621',fade*(1-k*.48*v)*alpha)
+     dot(g,X,Y,r*gain,core?'#ffda49':'#07594e',fade*(1-k*.48*v)*alpha)
    }
   }
  }
@@ -110,14 +110,14 @@ document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu()
   const n=144
   for(let i=0;i<n;i++){
    const f=(i+.5)/n,r=w*.46*Math.sqrt(f)*(1+.025*s(t*.5-3*f)),a=i*angle+t*.02
-   dot(g,r*c(a),r*s(a),w*.022,f<=progress?'#d70d1b':'#c6c4c3',.95)
+   dot(g,r*c(a),r*s(a),w*.022,f<=progress?'#07594e':'#c6c4c3',.95)
   }
  }
  // Same incoming work in both scenes. Only the hand-off rules change.
  function flow24(g,w,h,t,second){
   const k=Math.min(w/400,h/242)
   g.scale(k,k);g.translate(-200,-121)
-  const red='#e31621',ink='#141414',cy=142
+  const signalGreen='#07594e',ink='#02201c',cy=142
   const ramp=(x,a,b)=>ease(clamp((x-a)/(b-a)))
   const leave=second?ramp(t,1,2.32):ramp(t,2.88,4.02)
   const open=second?ramp(t,1.46,3.12):0
@@ -130,27 +130,27 @@ document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu()
    const fan=ramp(d,17,114)
    return cy+lane*mix(4+50*fan,54,open)
   }
-  const bell=(x,y,r,a,colour=red,pattern=[])=>{
+  const bell=(x,y,r,a,colour=signalGreen,pattern=[])=>{
    g.globalAlpha=a;g.lineWidth=1.4;g.strokeStyle=colour;g.setLineDash(pattern)
    g.beginPath();g.arc(x,y,r,0,tau);g.stroke();g.setLineDash([])
   }
   const alpha=x=>ramp(x,12,31)*(1-ramp(x,369,388))
   // Thin outer contours make the physical neck visible on a phone.
   for(const sign of [-1,1]){
-   g.globalAlpha=.3;g.strokeStyle=red;g.lineWidth=1.25;g.beginPath()
+   g.globalAlpha=.3;g.strokeStyle=signalGreen;g.lineWidth=1.25;g.beginPath()
    for(let x=xLeft;x<=xRight;x+=2)g.lineTo(x,lineY(x,sign)+sign*19)
    g.stroke()
   }
   for(const lane of [-1,0,1]){
    g.lineCap='round'
-   g.globalAlpha=.28;g.strokeStyle=red;g.lineWidth=1.35;g.beginPath()
+   g.globalAlpha=.28;g.strokeStyle=signalGreen;g.lineWidth=1.35;g.beginPath()
    for(let x=xLeft;x<=xRight;x+=2)g.lineTo(x,lineY(x,lane))
    g.stroke()
    // Prior to delegation a single decision gets through at a time.
    const bead=(x,r=5.1,op=1)=>{
     if(x<xLeft||x>xRight||op<=0)return
     const y=lineY(x,lane)
-    dot(g,x,y,r,red,op*alpha(x))
+    dot(g,x,y,r,signalGreen,op*alpha(x))
    }
    const lag=(lane+1)*.34
    const countdown=second?time+2.95:time
@@ -182,7 +182,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu()
      const pulse=(t*.82+lane*.28+2)%1
      bell(200,y,14+8*pulse,owner*.4*(1-pulse))
      dot(g,200,y,15,'#fff',owner)
-     dot(g,200,y,11.5,red,owner)
+     dot(g,200,y,11.5,signalGreen,owner)
      dot(g,200,y,3.4,'#fff',owner)
     }
    }
@@ -207,7 +207,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu()
  }
  function reflect(g,w,h,t){
   const k=Math.min(w/400,h/242),u=ease(clamp((t-.62)/3.64)),settled=ease(clamp((t-1.7)/2.7))
-  const red='#dc101c',ink='#141414',center=33*u
+  const signalGreen='#07594e',ink='#02201c',center=33*u
   const z=mix(3.15,1,u),phase=2.55*(1-Math.exp(-1.2*t))+.09*t
   g.scale(k,k)
   g.save()
@@ -220,15 +220,15 @@ document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu()
   }
   for(const [i,j] of [[0,3],[1,3],[1,4],[2,4],[3,5],[4,5],[5,6],[5,7],[6,8],[6,9],[7,9],[7,10]]){
     const [x,y]=nodes[i],[a,b]=nodes[j]
-    g.globalAlpha=.32;g.lineWidth=1/z**.35;g.strokeStyle=red
+    g.globalAlpha=.32;g.lineWidth=1/z**.35;g.strokeStyle=signalGreen
     g.beginPath();g.moveTo(x,y);g.bezierCurveTo((x+a)/2,y,(x+a)/2,b,a,b);g.stroke()
     for(let d=0;d<2;d++){
      const f=(phase+.5*d+i*.27+j*.13)%1
-     dot(g,mix(x,a,1.5*f-1.5*f*f+f*f*f),mix(y,b,ease(f)),3.6,red,.92)
+     dot(g,mix(x,a,1.5*f-1.5*f*f+f*f*f),mix(y,b,ease(f)),3.6,signalGreen,.92)
     }
   }
   for(const [x,y] of nodes){
-   dot(g,x,y,8,red);dot(g,x,y,5,'white')
+   dot(g,x,y,8,signalGreen);dot(g,x,y,5,'white')
   }
   g.restore()
   g.globalAlpha=settled*.5;g.strokeStyle=ink;g.lineWidth=1.2;g.setLineDash([3,5])

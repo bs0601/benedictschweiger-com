@@ -1,9 +1,9 @@
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:#fff}
-body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#1a1a1a;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#02201c;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 :root{
-  --s:#C4622D;--slt:#F5EBE4;--smd:#E8D0C2;
-  --blk:#1a1a1a;--dg:#484848;--mg:#717171;--lg:#e0e0e0;--bg:#f7f7f7;--w:#fff;
+  --s:#07594e;--slt:#edf2e8;--smd:#cbdcd2;
+  --blk:#02201c;--dg:#484848;--mg:#717171;--lg:#e0e0e0;--bg:#f7f7f7;--w:#fff;
   --sh:0 2px 8px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
   --sh2:0 4px 20px rgba(0,0,0,.10),0 2px 6px rgba(0,0,0,.06);
   --r:16px;--rs:12px;
@@ -46,7 +46,7 @@ nav{
 
 /* CTA button */
 .btn-primary{width:100%;background:var(--s);color:#fff;border:none;border-radius:var(--rs);padding:16px 20px;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;min-height:52px;transition:background .15s;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn-primary:active{background:#a84f24}
+.btn-primary:active{background:#07594e}
 
 /* ── UTILS ── */
 .divider{height:1px;background:var(--lg);margin:36px 0}
@@ -57,7 +57,7 @@ nav{
 .newsletter-section{padding:0 20px 40px}
 .newsletter-inner{max-width:var(--max);margin:0 auto}
 .nl-card{background:var(--slt);border-radius:var(--r);padding:24px 20px}
-.nl-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(196,98,45,.15);color:var(--s);font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+.nl-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(2,32,28,.15);color:var(--s);font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
 .nl-title{font-size:22px;font-weight:800;letter-spacing:-.025em;color:var(--blk);line-height:1.15;margin-bottom:8px}
 .nl-sub{font-size:13px;line-height:1.65;color:var(--dg);margin-bottom:18px}
 .nl-input{width:100%;border:2px solid var(--smd);border-radius:var(--rs);padding:14px 16px;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:500;color:var(--blk);background:var(--w);outline:none;-webkit-appearance:none;transition:border-color .2s;margin-bottom:10px}
@@ -78,7 +78,7 @@ nav{
 .pillar-pricing{background:var(--slt);color:var(--s)}
 .pillar-marketing{background:#e8f5ee;color:#2a7a4e}
 .pillar-systems{background:#e8f0fe;color:#3949ab}
-.pillar-leadership{background:#fef3e2;color:#e65100}
+.pillar-leadership{background:#fef3e2;color:#07594e}
 .pillar-agentic{background:#f0eaff;color:#6b21a8}
 .post-date{font-size:11px;color:var(--mg)}
 .post-title{font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--blk);line-height:1.28;margin-bottom:7px}

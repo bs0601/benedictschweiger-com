@@ -132,11 +132,11 @@
   const css = document.createElement('style');
   css.textContent = `
   :host{all:initial}*{box-sizing:border-box;font:14px/1.4 system-ui,sans-serif}
-  section,button.settings{position:fixed;z-index:2147483646;bottom:max(12px,env(safe-area-inset-bottom));left:12px;background:#fffdf8;color:#20211f;border:1px solid #c8c7c0;box-shadow:0 4px 24px #0002;border-radius:14px}
+  section,button.settings{position:fixed;z-index:2147483646;bottom:max(12px,env(safe-area-inset-bottom));left:12px;background:#fffdf5;color:#02201c;border:1px solid #c8c7c0;box-shadow:0 4px 24px #0002;border-radius:14px}
   section{padding:18px;width:min(424px,calc(100vw - 24px));max-height:calc(100dvh - 30px);overflow:auto;text-align:left}
-  h2{margin:0;font-weight:650;font-size:17px}p{margin:8px 0 12px}a{color:inherit;text-decoration:underline}
-  button{background:transparent;color:inherit;padding:9px 10px;border:1px solid #62645e;cursor:pointer;border-radius:9px;flex:1;min-height:44px;font-weight:550}
-  button:hover,button:focus-visible{background:#eeeae1}div{display:flex;gap:10px}label{display:block;margin:0 0 10px}
+  h2{margin:0;font-family:"Avenir Next",Avenir,sans-serif;font-weight:700;font-size:17px}p{margin:8px 0 12px}a{color:inherit;text-decoration:underline}
+  button{background:transparent;color:inherit;padding:9px 10px;border:1px solid #07594e;cursor:pointer;border-radius:9px;flex:1;min-height:44px;font-weight:550}
+  button:hover,button:focus-visible{background:#ffda49}div{display:flex;gap:10px}label{display:block;margin:0 0 10px}
   button.settings{font:12px system-ui;min-height:34px;padding:6px 10px} [hidden]{display:none!important}`;
   const section = document.createElement('section');
   section.setAttribute('role','dialog');
