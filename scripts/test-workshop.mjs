@@ -4,7 +4,7 @@ import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync,privateDecrypt,createDecipheriv} from 'node:crypto';
 import {handle} from '../netlify/lib/junto.mjs';
-const {chromium}=createRequire(import.meta.url)('playwright');
+const {chromium,webkit}=createRequire(import.meta.url)('playwright');
 const origin='https://benedictschweiger.com';
 const rsa=generateKeyPairSync('rsa',{modulusLength:2048}), store=new Map();
 function read(v) {
@@ -15,7 +15,8 @@ function read(v) {
   return JSON.parse(Buffer.concat([d.update(buf('data').subarray(0,-16)),d.final()]));
 }
 const lanes=['eigenverantwortung','team-performance','freiheit'];
-const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN});
+const browser=process.env.TEST_WEBKIT ? await webkit.launch() :
+  await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN});
 try{
 for (const width of [390,1440,320,850]){
   const ctx=await browser.newContext({viewport:{width,height:width>800?950:844},serviceWorkers:'block'});
@@ -25,6 +26,12 @@ for (const width of [390,1440,320,850]){
     const request=route.request(),u=new URL(request.url());
     if(u.hostname==='connect.facebook.net') return route.fulfill({contentType:'application/javascript',body:'/* offline */'});
     if(u.origin!==origin)return route.abort();
+    if(['script','stylesheet'].includes(request.resourceType())){
+      errors.push('Unexpected extra JS/CSS request before first render: '+u.pathname);
+      return route.abort();
+    }
+    // With a blocked image, copy and form must still be usable.
+    if(width===850 && request.resourceType()==='image')return route.abort();
     if(u.pathname==='/.netlify/functions/junto-interest'){
       count++;
       const res=await handle(new Request(u,{method:'POST',body:request.postData(),headers:request.headers()}),{},{

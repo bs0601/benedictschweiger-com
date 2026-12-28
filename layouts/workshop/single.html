@@ -1,3 +1,7 @@
+{{- $formJS := readFile "static/js/junto-interest.js" -}}
+{{- $measureJS := readFile "static/js/messung.js" -}}
+{{- $formHash := (resources.FromString "js/workshop-form.js" $formJS | fingerprint "sha256").Data.Integrity -}}
+{{- $measureHash := (resources.FromString "js/workshop-measure.js" $measureJS | fingerprint "sha256").Data.Integrity -}}
 <!doctype html>
 <html lang="de">
 <head>
@@ -5,7 +9,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,follow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self' https://www.facebook.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self' https://www.facebook.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; script-src 'self' '{{ $formHash }}' '{{ $measureHash }}' https://connect.facebook.net; base-uri 'none'; form-action 'none'">
 <title>{{ .Title }} · Workshop mit Benedict Schweiger</title>
 <meta name="description" content="{{ .Params.lesson }}">
 <meta property="og:title" content="{{ .Title }}">
@@ -15,9 +19,7 @@
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:image" content="https://benedictschweiger.com/images/j27-742a93e637b8.webp">
 <link rel="canonical" href="{{ .Permalink }}">
-<link rel="stylesheet" href="/css/workshop.css">
-<script defer src="/js/messung.js"></script>
-<script defer src="/js/junto-interest.js"></script>
+<style>{{ readFile "static/css/workshop.css" | safeCSS }}</style>
 </head>
 <body>
 <header><span class="mark">Benedict Schweiger</span><span class="brand">Junto 27</span></header>
@@ -60,7 +62,7 @@
 <p>Bring eine Aufgabe mit, die immer wieder bei dir landet. Ich zeige dir fünf Führungsfehler, die deinem Team die Arbeit erschweren können. An deinem Fall prüfst du, wo du selbst ansetzen kannst.</p>
 <p>Am Ende hast du aufgeschrieben, welches Ergebnis du erwartest, was dein Team selbst entscheiden darf und wann es dich dazuholen soll. Damit kannst du gleich ins nächste Teamgespräch gehen.</p></section>
 <section class="host">
-<img src="/images/j27-742a93e637b8.webp" alt="Benedict Schweiger im Gespräch" width="1920" height="1080">
+<img loading="lazy" decoding="async" src="/images/j27-742a93e637b8.webp" alt="Benedict Schweiger im Gespräch" width="1920" height="1080">
 <div><h2>Warum ich diesen Workshop gebe</h2>
 <p>Als ich 2020 anfing, unser Marketing aufzubauen, schnitt ich die YouTube-Videos noch selbst. Heute führe ich das Team in Deutschland von Brasilien aus.</p>
 <p>Wie klar muss ich das Ziel beschreiben, damit ich meinen Kollegen den Weg dorthin überlassen kann? Genau daran arbeiten wir im Workshop.</p>
@@ -68,5 +70,7 @@
 </section>
 </main>
 <footer id="links"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></footer>
+<script>{{ $formJS | safeJS }}</script>
+<script>{{ $measureJS | safeJS }}</script>
 </body>
 </html>
