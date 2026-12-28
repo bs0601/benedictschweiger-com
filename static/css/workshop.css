@@ -1,0 +1,62 @@
+*{box-sizing:border-box}
+:root{--ink:#171715;--signal:#cb201e;--line:#d8d6d1;--paper:#f5f4f0;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+html{scroll-padding-top:22px}
+body{margin:0 auto;max-width:1336px;padding:0 clamp(22px,5.6vw,82px);background:#fff;color:var(--ink);font:18px/1.5 var(--sans);letter-spacing:-.014em;-webkit-font-smoothing:antialiased}
+a,summary,button{color:inherit;cursor:pointer;text-underline-offset:3px}
+:focus-visible{outline:3px solid #a72226;outline-offset:3px}
+[hidden]{display:none!important}
+::selection{color:white;background:var(--signal)}
+header,footer,.eyebrow,button{display:flex;align-items:center;justify-content:space-between}
+header{padding:26px 0 23px;border-bottom:1px solid var(--ink)}
+.mark{font-size:clamp(21px,2.2vw,30px);font-weight:750;line-height:1;letter-spacing:-.055em}
+.mark::after{content:"";display:inline-block;width:.21em;height:.21em;background:#ed1c24;margin-left:.08em;border-radius:50%}
+.brand,.eyebrow{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:650}
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(355px,1fr);column-gap:clamp(40px,6vw,96px);row-gap:38px;padding:clamp(38px,5vw,72px) 0;align-items:start}
+.eyebrow{justify-content:flex-start;flex-wrap:wrap;gap:4px 12px;color:#52514f}
+.eyebrow span{white-space:nowrap;color:var(--signal)}
+.eyebrow span:before{content:"";display:inline-block;background:var(--signal);height:1px;width:22px;vertical-align:middle;margin-right:12px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(50px,5.35vw,76px);line-height:1.015;letter-spacing:-.06em;font-weight:700;margin:22px 0 27px;text-wrap:balance}
+h1 em{color:var(--signal);font-style:normal}
+h2{font-weight:650;font-size:clamp(27px,2.45vw,34px);line-height:1.09;letter-spacing:-.047em;text-wrap:balance}
+p{margin-top:14px;text-wrap:pretty}
+.intro p{font-size:clamp(18px,1.55vw,22px);line-height:1.44}
+.signup{grid-area:1/2/3/3;background:var(--paper);padding:clamp(23px,2.8vw,40px);border-radius:12px;min-width:0}
+.signup p{font-size:16px;line-height:1.45;margin-top:12px}
+form{margin-top:23px}
+label,summary{display:block;font-size:15px;line-height:1.35;letter-spacing:-.01em;font-weight:550}
+input,select,button{font:inherit;color:inherit;width:100%}
+select,input[type=email]{display:block;border:1px solid #a29e97;background:white;border-radius:5px;margin:7px 0 15px;padding:11px;font-size:16px;font-weight:400;min-height:47px}
+summary{display:list-item;font-weight:500;padding:7px 0 10px}
+summary small{font:inherit;color:#555}
+details[open] summary{margin-bottom:10px}
+.consent{display:flex;align-items:flex-start;gap:11px;font-weight:400;font-size:14px;line-height:1.45;color:#43423f;margin:11px 0 22px}
+input[type=checkbox]{flex:none;width:19px;height:19px;accent-color:var(--ink);margin:1px 0 0}
+button{gap:8px;text-align:left;background:var(--signal);color:white;font-size:17px;letter-spacing:-.02em;line-height:1.2;font-weight:600;padding:15px 18px;border:0;border-radius:5px;transition:background .15s}
+button:hover{background:#a61817}
+button:disabled{opacity:.6;cursor:wait}
+button span{font:24px/1 var(--sans)}
+.note{display:block;color:#54514d;text-align:center;font-size:14px;margin-top:11px}
+#j27-error{color:#9e1718}
+#j27-success{margin-top:24px;border-top:1px solid;padding-top:20px;font-weight:600}
+.promise{border-top:1px solid var(--line);padding-top:30px}
+.host{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.06fr;align-items:center;gap:clamp(28px,5vw,80px);margin-top:22px;padding-top:48px;border-top:1px solid var(--line)}
+.host img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1.5;filter:grayscale(100%);border-radius:5px}
+.host a{display:inline-block;font-weight:600;margin-top:18px;color:#b01c1b}
+footer{flex-wrap:wrap;justify-content:flex-start;gap:8px 22px;padding:18px 0 34px;border-top:1px solid var(--ink);font-size:14px;color:#52514f}
+@media(max-width:955px){h1{font-size:clamp(41px,5.3vw,54px)}.eyebrow{font-size:11px;letter-spacing:.065em}}
+@media(max-width:810px){
+ body{max-width:670px;font-size:17px}
+ header{padding:20px 0}
+ main{display:flex;flex-direction:column;gap:28px;padding:32px 0 42px}
+ main>section{width:100%}
+ h1{font-size:clamp(37px,9.7vw,56px);margin:17px 0 18px}
+ .signup{padding:24px 21px}
+ .promise{padding-top:12px;border:0}
+ .host{display:block;padding-top:28px;margin:0}
+ .host img{height:auto;aspect-ratio:1.85;margin-bottom:24px}
+ .brand{font-size:11px}
+ .eyebrow span:before{display:none}
+}
+@media(max-width:390px){.signup{padding:22px 15px}.eyebrow{font-size:10px}button{font-size:16px;padding:14px 12px}body{padding:0 17px}}
+.intro .bridge{font-weight:550;font-size:clamp(17px,1.4vw,20px);margin-top:20px}

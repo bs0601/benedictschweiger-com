@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self' https://www.facebook.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net; base-uri 'none'; form-action 'none'">
+<title>{{ .Title }} · Workshop mit Benedict Schweiger</title>
+<meta name="description" content="{{ .Params.lesson }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ .Params.lesson }}">
+<meta property="og:locale" content="de_DE">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="https://benedictschweiger.com/images/j27-742a93e637b8.webp">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="stylesheet" href="/css/workshop.css">
+<script defer src="/js/messung.js"></script>
+<script defer src="/js/junto-interest.js"></script>
+</head>
+<body>
+<header><span class="mark">Benedict Schweiger</span><span class="brand">Junto 27</span></header>
+<main>
+<section class="intro">
+<div class="eyebrow">Workshop für Teamleiter und Inhaber <span>90 Minuten</span></div>
+<h1>{{ .Params.opening }} <em>{{ .Params.accent }}</em></h1>
+<p>{{ .Params.scene }}</p>
+<p>{{ .Params.lesson }}</p>
+<p class="bridge">Im Workshop erarbeitest du an einem eigenen Beispiel, welche Entscheidung du deinem Team ab morgen überlassen kannst.</p>
+</section>
+<section class="signup" id="warteliste" aria-labelledby="heading">
+<h2 id="heading">Auf die Warteliste</h2>
+<p>Sobald Termin und Preis feststehen, schicke ich dir eine E-Mail. Dann entscheidest du, ob du dabei sein möchtest.</p>
+<form method="post" id="j27-form" hidden>
+<label class="address">Deine E-Mail-Adresse<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+<input type="text" name="website" hidden tabindex="-1" autocomplete="off">
+<details>
+<summary>Mehr zu deinem Team <small>(freiwillig)</small></summary>
+<label>Was beschäftigt dich am meisten?
+<select name="problem"><option value="">Offenlassen</option><option value="responsibility">Ich muss zu oft nachhaken.</option><option value="performance">Die Ergebnisse bleiben hinter den Zielen zurück.</option><option value="freedom">Zu viele Entscheidungen landen bei mir.</option><option value="other">Etwas anderes</option></select></label>
+<label>Welche Rolle hast du?
+<select name="role"><option value="">Offenlassen</option><option value="owner">Mir gehört das Unternehmen.</option><option value="executive">Ich bin in der Geschäftsführung.</option><option value="manager">Ich leite ein Team.</option><option value="other">Eine andere Rolle</option></select></label>
+<label>Wie viele Menschen arbeiten im Unternehmen?
+<select name="company"><option value="">Offenlassen</option><option value="1-9">1 bis 9</option><option value="10-49">10 bis 49</option><option value="50-249">50 bis 249</option><option value="250+">250 oder mehr</option></select></label>
+<label>Wie viele Menschen führst du direkt?
+<select name="team"><option value="">Offenlassen</option><option value="0">Zurzeit niemanden</option><option value="1-5">1 bis 5</option><option value="6-15">6 bis 15</option><option value="16+">16 oder mehr</option></select></label>
+<label>Wer würde die Teilnahme bezahlen?
+<select name="payer"><option value="">Offenlassen</option><option value="self">Ich selbst</option><option value="company">Mein Arbeitgeber</option><option value="unknown">Das weiß ich noch nicht.</option></select></label>
+</details>
+<label class="consent"><input type="checkbox" name="consent" value="j27-interest-v1" required><span>Ich möchte diese einmalige E-Mail erhalten. Benedict darf meine Angaben dafür und zur Vorbereitung des Workshops speichern und auswerten. Ich kann meine <a href="/datenschutz/#workshop" target="_blank" rel="noopener">Einwilligung jederzeit widerrufen</a>.</span></label>
+<button type="submit">Unverbindlich vormerken <span aria-hidden="true">→</span></button>
+<small class="note">Keine Buchung, kein Newsletter.</small>
+<p id="j27-error" role="alert" hidden>Das hat leider nicht geklappt. Prüfe deine E-Mail-Adresse und versuche es noch einmal.</p>
+</form>
+<noscript>Bitte aktiviere JavaScript, um dich einzutragen.</noscript>
+<p id="j27-success" tabindex="-1" role="status" hidden>Danke, du stehst auf der Warteliste. Ich melde mich, sobald Termin und Preis feststehen.</p>
+</section>
+<section class="promise"><h2>Was du nach den 90&nbsp;Minuten in der Hand hast</h2>
+<p>Bring eine Aufgabe mit, die immer wieder bei dir landet. Ich zeige dir fünf Führungsfehler, die deinem Team die Arbeit erschweren können. An deinem Fall prüfst du, wo du selbst ansetzen kannst.</p>
+<p>Am Ende hast du aufgeschrieben, welches Ergebnis du erwartest, was dein Team selbst entscheiden darf und wann es dich dazuholen soll. Damit kannst du gleich ins nächste Teamgespräch gehen.</p></section>
+<section class="host">
+<img src="/images/j27-742a93e637b8.webp" alt="Benedict Schweiger im Gespräch" width="1920" height="1080">
+<div><h2>Warum ich diesen Workshop gebe</h2>
+<p>Als ich 2020 anfing, unser Marketing aufzubauen, schnitt ich die YouTube-Videos noch selbst. Heute führe ich das Team in Deutschland von Brasilien aus.</p>
+<p>Wie klar muss ich das Ziel beschreiben, damit ich meinen Kollegen den Weg dorthin überlassen kann? Genau daran arbeiten wir im Workshop.</p>
+<a href="#warteliste">Zur Warteliste <span aria-hidden="true">↑</span></a></div>
+</section>
+</main>
+<footer id="links"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></footer>
+</body>
+</html>

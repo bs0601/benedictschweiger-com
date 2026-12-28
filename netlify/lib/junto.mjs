@@ -5,7 +5,7 @@ const choices={
   role:['owner','executive','manager','other'],
   company:['1-9','10-49','50-249','250+'],
   team:['0','1-5','6-15','16+'],
-  problem:['marketing','responsibility','freedom','other'],
+  problem:['marketing','responsibility','performance','freedom','other'],
   payer:['self','company','unknown']
 };
 const legal='j27-interest-v1';
@@ -33,6 +33,7 @@ function lead(body){
   }
   const source={};
   if(body.measurement===true){
+    if(['eigenverantwortung','team-performance','freiheit'].includes(body.source?.lane))source.lane=body.source.lane;
     for (const field of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','ad_id']){
       const v=body.source?.[field];
       if(typeof v==='string' && /^[a-zA-Z0-9._-]{1,100}$/.test(v))source[field]=v;

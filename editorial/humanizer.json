@@ -67,7 +67,10 @@
       "marketing-growth/erste-anfrage/index.html#interaktiv": "085ea53bdd91da9e1776ebf6b0a67f2eca0a58b0fb1226bd45842a0f8e6594ee",
       "selbsttest/index.html#interaktiv": "0f66926a375978ea36da36c5b49e6f910c54885823f105348ad032b71f936ea8",
       "team/preisverhandlung/index.html#interaktiv": "d704b4835794f87aa84e64d0800984a0c250f6c233b1029c3064399df7cb4874",
-      "wachstum/preiserhoehung/index.html#interaktiv": "20ece55e5f00c001306c91f2ceb0e841dc61496fd61f82dedeca740c8df3b1d5"
+      "wachstum/preiserhoehung/index.html#interaktiv": "20ece55e5f00c001306c91f2ceb0e841dc61496fd61f82dedeca740c8df3b1d5",
+      "workshop/eigenverantwortung/index.html": "29e7d1ce066f35424d7b4bab9ec7d86e3d7f7714351e79331975c917c28836ca",
+      "workshop/freiheit/index.html": "e277aba281b6ebe820439f6b7adf5555f56468c61ae4199f64d467129422fb1b",
+      "workshop/team-performance/index.html": "a83df964fe8cf62c56d80cda97d1c1085171a45067e219e61f59d9d30e5b1d34"
     },
     "skill": "268af87d6b0df5a791fc90ae9fb7606df7a1a8f8883440caef37e903771806e4"
   },
@@ -142,7 +145,10 @@
     "wachstum/index.html": "012f45487cb0e043de2dca0920854bbb449e28304347f7aa3cb23a8f83136217",
     "wachstum/preiserhoehung/index.html": "dfb85c20c1acc8c29c0dd9603ecbc01f50483a262dac7c578521037575f4be69",
     "wachstum/preiserhoehung/index.html#interaktiv": "20ece55e5f00c001306c91f2ceb0e841dc61496fd61f82dedeca740c8df3b1d5",
-    "warum/index.html": "ce9b66d82b301078fbb03f4f94cd6b0f89d148208626a9222dab7aa62fcf1ac3"
+    "warum/index.html": "ce9b66d82b301078fbb03f4f94cd6b0f89d148208626a9222dab7aa62fcf1ac3",
+    "workshop/eigenverantwortung/index.html": "29e7d1ce066f35424d7b4bab9ec7d86e3d7f7714351e79331975c917c28836ca",
+    "workshop/freiheit/index.html": "e277aba281b6ebe820439f6b7adf5555f56468c61ae4199f64d467129422fb1b",
+    "workshop/team-performance/index.html": "a83df964fe8cf62c56d80cda97d1c1085171a45067e219e61f59d9d30e5b1d34"
   },
   "skill": "14fc8a965b6e0a8dc100ba4dffeab55cb94bbac112abbde7e014d5c15a35c202",
   "version": "2.11.2"

@@ -26,6 +26,11 @@
   const age = 180 * 86400000;
   const offers = {'/junto27':'junto27', '/training':'free-training', '/recording':'margin-os-recording'};
   const signups = {'/junto27':'workshop-v1', '/autonomy-score':'diagnostic', '/newsletter':'newsletter', '/workbook-signup':'workbook', '/methodology-preview':'waitlist'};
+  const lane = path.match(/^\/workshop\/(eigenverantwortung|team-performance|freiheit)$/)?.[1];
+  if (lane) {
+    offers[path]='workshop-'+lane;
+    signups[path]='workshop-v1';
+  }
   const sent = new Set();
   let running = false, gaRunning = false, memory;
   function read() {
@@ -62,6 +67,9 @@
     const fields = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','ad_id'];
     const params = new URLSearchParams(location.search);
     const current = Object.fromEntries(fields.filter(k=>params.has(k) && /^[a-zA-Z0-9._-]{1,100}$/.test(params.get(k))).map(k=>[k,params.get(k)]));
+    // The page identifies the landing experience independently of the creative.
+    // Do not reuse a previous lane's ad tags when the visitor opens a bare link.
+    if (lane) return {...current, lane};
     try {
       if (Object.keys(current).length) sessionStorage.setItem(attribution, JSON.stringify(current));
       else return JSON.parse(sessionStorage.getItem(attribution)) || {};
@@ -149,7 +157,7 @@
   settings.className = 'settings'; settings.textContent = t.settings;
   const no = section.querySelector('#no'), yes = section.querySelector('#yes');
   yes.textContent=t.yes;
-  const menu = document.querySelector('nav#links');
+  const menu = document.querySelector('nav#links, footer#links');
   if (menu) {
     const entry = document.createElement('a');
     entry.className='navitem'; entry.href='/datenschutz/#messung'; entry.textContent=t.settings;
