@@ -7,7 +7,7 @@ separate = {'auth-init','review','workflow','casa-maresias','casa-maresias-priva
 allowed = {
     'index.html','datenschutz/index.html','impressum/index.html','sitemap.xml',
     '_redirects','css/kanal.css','js/messung.js','images/terrasse.webp',
-    'images/kueste.webp','review-queue.json'
+    'images/arbeit.mp4','images/kueste.webp','review-queue.json'
 }
 actual = {p.relative_to(site).as_posix() for p in site.rglob('*')
           if p.is_file() and p.relative_to(site).parts[0] not in separate}

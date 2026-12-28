@@ -1,3 +1,5 @@
+{{- $filmJS := readFile "static/js/film.js" -}}
+{{- $filmHash := (resources.FromString "js/hero-film.js" $filmJS | fingerprint "sha256").Data.Integrity -}}
 {{- $formJS := readFile "static/js/junto-interest.js" -}}
 {{- $measureJS := readFile "static/js/messung.js" -}}
 {{- $formHash := (resources.FromString "js/workshop-form.js" $formJS | fingerprint "sha256").Data.Integrity -}}
@@ -9,7 +11,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#02201C">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self' https://www.facebook.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; script-src 'self' '{{ $formHash }}' '{{ $measureHash }}' https://connect.facebook.net; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; img-src data: 'self' https://www.facebook.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; script-src 'self' '{{ $filmHash }}' '{{ $formHash }}' '{{ $measureHash }}' https://connect.facebook.net; base-uri 'none'; form-action 'none'">
 <title>{{ .Title }} · Benedict Schweiger</title>
 <meta name="description" content="{{ .Params.summary }}">
 <meta property="og:title" content="{{ .Title }} · Benedict Schweiger">
@@ -25,6 +27,7 @@
 <main id="workshop">
   <section class="hero" aria-labelledby="thema">
     <img class="photo" fetchpriority="high" src="/images/terrasse.webp" alt="Benedict Schweiger am Laptop auf der Terrasse" width="1920" height="1080">
+    <video class="film" data-src="/images/arbeit.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
     <header><span class="mark">Benedict Schweiger</span><span class="brand">Junto 27</span></header>
     <div class="intro">
       <div class="eyebrow">Workshop für Führungskräfte <span>90 Minuten</span></div>
@@ -32,6 +35,12 @@
       <p>Ein schriftlicher Plan für dein nächstes Teamgespräch</p>
       <a class="jump" href="#warteliste">Zur Warteliste <span aria-hidden="true">↓</span></a>
     </div>
+    <button type="button" class="film-toggle" hidden aria-label="Hintergrundvideo abspielen">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path class="play" d="M5 2.5 17 10 5 17.5Z"/>
+        <path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/>
+      </svg>
+    </button>
   </section>
   <div class="details">
     <section class="result" aria-labelledby="plan">
@@ -64,5 +73,6 @@
 <footer id="links"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></footer>
 <script>{{ $formJS | safeJS }}</script>
 <script>{{ $measureJS | safeJS }}</script>
+<script>{{ $filmJS | safeJS }}</script>
 </body>
 </html>
