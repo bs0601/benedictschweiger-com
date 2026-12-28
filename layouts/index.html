@@ -22,14 +22,26 @@
 <style>{{ readFile "static/css/warteliste.css" | safeCSS }}</style>
 </head>
 <body>
-<header><span class="mark">Benedict Schweiger</span><span class="brand">Junto 27</span></header>
 <main id="workshop">
-  <section class="intro" aria-labelledby="thema">
-    <div class="eyebrow">Teamführung <span>90 Minuten</span></div>
-    <h1 id="thema">Workshop für <em>Führungskräfte</em></h1>
-    <ul>{{ range .Params.topics }}<li>{{ . }}</li>{{ end }}</ul>
+  <section class="hero" aria-labelledby="thema">
+    <img class="photo" fetchpriority="high" src="/images/terrasse.webp" alt="Benedict Schweiger am Laptop auf der Terrasse" width="1920" height="1080">
+    <header><span class="mark">Benedict Schweiger</span><span class="brand">Junto 27</span></header>
+    <div class="intro">
+      <div class="eyebrow">Workshop für Führungskräfte <span>90 Minuten</span></div>
+      <h1 id="thema">Weniger Nachhaken, <em>mehr Eigenverantwortung</em></h1>
+      <p>Ein schriftlicher Plan für dein nächstes Teamgespräch</p>
+      <a class="jump" href="#warteliste">Zur Warteliste <span aria-hidden="true">↓</span></a>
+    </div>
   </section>
-  <section class="signup" id="warteliste" aria-labelledby="heading">
+  <div class="details">
+    <section class="result" aria-labelledby="plan">
+      <div class="eyebrow">Fünf Führungsfehler <span>Übung am eigenen Fall</span></div>
+      <h2 id="plan">Dein Plan für eine Aufgabe aus deinem Team</h2>
+      <ul>{{ range .Params.topics }}
+        <li><strong>{{ .label }}</strong><span>{{ .detail }}</span></li>{{ end }}
+      </ul>
+    </section>
+  <section class="signup" id="warteliste" tabindex="-1" aria-labelledby="heading">
     <h2 id="heading">Warteliste</h2>
     <p>Unverbindlich · Keine Buchung · Kein Newsletter</p>
     <form method="post" id="j27-form" hidden>
@@ -46,7 +58,7 @@
     <noscript>JavaScript für die Anmeldung erforderlich</noscript>
     <p id="j27-success" tabindex="-1" role="status" hidden>Eintrag bestätigt · Termin und Preis per E-Mail</p>
   </section>
-  <img class="photo" src="/images/terrasse.webp" alt="Benedict Schweiger am Laptop auf der Terrasse" width="1920" height="1080">
+  </div>
 </main>
 <div id="measurement-choice"></div>
 <footer id="links"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></footer>

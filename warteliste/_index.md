@@ -1,8 +1,11 @@
 ---
-title: Workshop für Führungskräfte
-summary: "Teamführung · 90 Minuten mit Benedict Schweiger · Unverbindliche Warteliste"
+title: "Weniger Nachhaken, mehr Eigenverantwortung"
+summary: "90 Minuten mit Benedict Schweiger · Ein schriftlicher Plan für dein nächstes Teamgespräch"
 topics:
-  - "Fünf Führungsfehler und ihre Folgen für die Teamleistung"
-  - "Übung an einer wiederkehrenden Aufgabe aus deinem Team"
-  - "Klare Ziele, Entscheidungsspielraum und Grenzen für diese Aufgabe"
+  - label: Ziel
+    detail: "Das erwartete Ergebnis und ein Maßstab für gute Arbeit"
+  - label: Spielraum
+    detail: "Entscheidungen, die dein Team ohne Rückfrage treffen darf"
+  - label: Grenzen
+    detail: "Situationen, in denen dein Team dich dazuholt"
 ---
