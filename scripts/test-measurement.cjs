@@ -22,7 +22,7 @@ async function test() {
     const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
     const page=await ctx.newPage();
     page.setDefaultTimeout(3000);
-    let sdk=0,response={},google=0;
+    let body;let sdk=0,response={},google=0;
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('console',m=>{if(m.text().includes('Content Security Policy'))errors.push(m.text())});
@@ -34,6 +34,7 @@ async function test() {
       }
       if(u.hostname==='www.googletagmanager.com') google++;
       if(u.origin!==url)return route.abort();
+      if(u.pathname==='/.netlify/functions/junto-interest'){body=route.request().postDataJSON();return route.fulfill({json:response,status:response.status||200});}
       if(u.pathname==='/.netlify/functions/subscribe')return route.fulfill({json:response,status:response.status||200});
       const path='public'+u.pathname+(u.pathname.endsWith('/')?'index.html':'');
       return fs.existsSync(path)?route.fulfill({path}):route.fulfill({status:404,body:''});
@@ -47,11 +48,40 @@ async function test() {
     await press('#no');
     await visit('/junto27/');
     assert.equal(sdk,0);
+    async function workshop(allowed, created) {
+      const select=page.locator('#j27-form');
+      await select.locator('input[type=email]').fill('test@example.org');
+      await select.locator('select[name=problem]').selectOption('responsibility');
+      await select.locator('input[type=checkbox]').check();
+      response={status:503};
+      await select.locator('button').click();
+      await page.waitForSelector('#j27-error');
+      assert.ok(!(await events()).includes('Lead'));
+      response={ok:true,created};
+      await select.locator('button').click();
+      await page.waitForSelector('#j27-success');
+      assert.equal(body.measurement,allowed);
+      assert.equal(body.source?.ad_id,allowed?'12345':undefined);
+      assert.equal(body.consent,'j27-interest-v1');
+      assert.equal(body.problem,'responsibility');
+      assert.equal((await events()).includes('Lead'),allowed && created);
+      assert.ok(!JSON.stringify(await calls()).includes('example.org'));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    await workshop(false,true);
     await press('#menu');
     await page.getByText('Cookie-Einstellungen',{exact:true}).first().click();
     await press('#yes');
     assert.deepEqual(await events(),['PageView','ViewContent']);
     assert.deepEqual((await calls()).find(a=>a[0]==='init'),['init','1031340199571007']);
+    await visit('/?utm_source=meta&ad_id=12345');
+    await visit('/junto27/#workshop');
+    await workshop(true,false);
+    await page.setViewportSize({width:1440,height:960});
+    await visit('/junto27/#workshop');
+    await page.reload();
+    await workshop(true,true);
+    await page.setViewportSize({width:390,height:844});
     await visit('/selbsttest/');
     await press('.options button');await press('.options button');
     assert.deepEqual(await events(),['PageView','SelfTestCompleted']);

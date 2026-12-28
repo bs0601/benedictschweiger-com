@@ -25,7 +25,7 @@
   const hasAnalytics = /^\/blog(?:\/|$)/.test(path) || ['/newsletter','/resources','/thanks','/autonomy-score'].includes(path);
   const age = 180 * 86400000;
   const offers = {'/junto27':'junto27', '/training':'free-training', '/recording':'margin-os-recording'};
-  const signups = {'/autonomy-score':'diagnostic', '/newsletter':'newsletter', '/workbook-signup':'workbook', '/methodology-preview':'waitlist'};
+  const signups = {'/junto27':'workshop-v1', '/autonomy-score':'diagnostic', '/newsletter':'newsletter', '/workbook-signup':'workbook', '/methodology-preview':'waitlist'};
   const sent = new Set();
   let running = false, gaRunning = false, memory;
   function read() {
@@ -38,7 +38,7 @@
     return !document.prerendering && !/@|%40/i.test(location.href + document.referrer) &&
       !/[^#a-zA-Z0-9_-]/.test(location.hash) &&
       [...new URLSearchParams(location.search)].every(([name,v]) =>
-        /^(utm_(source|medium|campaign|content|term|id)|fbclid|gclid|gad_source|igshid|ref)$/.test(name) &&
+        /^(utm_(source|medium|campaign|content|term|id)|ad_id|fbclid|gclid|gad_source|igshid|ref)$/.test(name) &&
         /^[a-zA-Z0-9 ._~-]{0,512}$/.test(v));
   }
   function event(name, label, custom=false) {
@@ -56,6 +56,18 @@
     s.src = src;
     document.head.append(s);
   }
+  const attribution = key+'.source';
+  function source() {
+    if (!read()?.meta || navigator.globalPrivacyControl || !safePage()) return null;
+    const fields = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','ad_id'];
+    const params = new URLSearchParams(location.search);
+    const current = Object.fromEntries(fields.filter(k=>params.has(k) && /^[a-zA-Z0-9._-]{1,100}$/.test(params.get(k))).map(k=>[k,params.get(k)]));
+    try {
+      if (Object.keys(current).length) sessionStorage.setItem(attribution, JSON.stringify(current));
+      else return JSON.parse(sessionStorage.getItem(attribution)) || {};
+    } catch {}
+    return current;
+  }
   function start() {
     if (settingsOnly || !safePage()) return;
     const choice = read();
@@ -69,6 +81,7 @@
       load('https://www.googletagmanager.com/gtag/js?id=G-BE73N9F42M');
     }
     if (running || !choice?.meta) return;
+    source();
     if (!window.fbq) {
       const q = function(){ q.callMethod ? q.callMethod.apply(q,arguments) : q.queue.push(arguments); };
       window.fbq = window._fbq = q;
@@ -83,6 +96,7 @@
     if (offers[path]) event('ViewContent',offers[path]);
   }
   function stop() {
+    try { sessionStorage.removeItem(attribution); } catch {}
     if (running) {
       running = false;
       try { window.fbq('consent','revoke'); } catch {}
@@ -94,6 +108,7 @@
     }
   }
   window.bsMeasurement = {
+    source,
     quiz() { if (path === '/selbsttest') event('SelfTestCompleted',null,true); },
     signup() {
       if (!signups[path] || !read()?.meta || !running || !safePage()) return;

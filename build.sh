@@ -5,14 +5,6 @@
 hugo || exit 1
 python3 scripts/humanizer.py verify || exit 1
 
-# Inject Brevo API key from environment variable into the built HTML
-if [ ! -z "$BREVO_API_KEY" ]; then
-  sed -i "s|var BREVO_API_KEY = \"\"|var BREVO_API_KEY = \"$BREVO_API_KEY\"|" public/index.html
-  echo "✓ Brevo API key injected"
-else
-  echo "⚠ Warning: BREVO_API_KEY environment variable not set"
-fi
-
 # Inject Google Client ID into auth-init page
 if [ ! -z "$GOOGLE_CLIENT_ID" ]; then
   find public -name "*.html" -exec sed -i "s|GOOGLE_CLIENT_ID_PLACEHOLDER|$GOOGLE_CLIENT_ID|g" {} \;
