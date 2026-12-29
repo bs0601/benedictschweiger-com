@@ -4,7 +4,9 @@ const hash=s=>createHash('sha256').update(s).digest('hex');
 const choices={
   role:['owner','executive','manager','other'],
   company:['1-9','10-49','50-249','250+'],
-  team:['0','1-5','6-15','16+'],
+  team:['0','1-5','6-15','16+','6-10','11-20','21+'],
+  leadership:['yes','no'],
+  experience:['<1','1-3','4-8','8+'],
   problem:['marketing','responsibility','performance','freedom','other'],
   payer:['self','company','unknown']
 };
@@ -27,10 +29,14 @@ function lead(body){
   if(email.length>254||!/^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,63}$/.test(email))return;
   const profile={};
   for(const [field,options] of Object.entries(choices)){
-    if(!body[field])continue;
+    if(body[field]===undefined || body[field]==='')continue;
     if(!options.includes(body[field]))return;
     profile[field]=body[field];
   }
+  if(profile.leadership==='yes'){
+    if(!['1-5','6-10','11-20','21+'].includes(profile.team)||!profile.experience)return;
+  }else if(profile.experience || (profile.leadership==='no' && profile.team)
+           || ['6-10','11-20','21+'].includes(profile.team))return;
   const source={};
   if(body.measurement===true){
     if(['eigenverantwortung','team-performance','freiheit'].includes(body.source?.lane))source.lane=body.source.lane;

@@ -1,4 +1,4 @@
-// Run after build.sh. Serve only the three local resources used by the hero.
+// Run after build.sh. Serve only the local resources used by the hero.
 // Support byte ranges so WebKit runs its normal media pipeline.
 const {chromium, webkit} = require('playwright');
 const http = require('node:http');
@@ -7,6 +7,7 @@ const assert = require('node:assert/strict');
 
 const files = new Map([
   ['/', ['public/index.html', 'text/html; charset=utf-8']],
+  ['/images/zuhoeren.webp', ['public/images/zuhoeren.webp', 'image/webp']],
   ['/images/arbeit.mp4', ['public/images/arbeit.mp4', 'video/mp4']],
   ['/images/terrasse.webp', ['public/images/terrasse.webp', 'image/webp']]
 ]);
@@ -61,6 +62,9 @@ async function check(engine) {
     await control.waitFor({state:'hidden'});
     assert.ok(await p.locator('.photo').evaluate(i => i.complete && i.naturalWidth > 0));
     await p.locator('.jump').click();
+    assert.equal(new URL(p.url()).hash,'#check');
+    await p.locator('.case').first().click();
+    await p.locator('#lesson1 a').click();
     assert.equal(new URL(p.url()).hash,'#warteliste');
     assert.deepEqual(errors,[]);
     console.log(engine.name(), 'OK · reduced motion, play, pause, loop, fallback, CTA');

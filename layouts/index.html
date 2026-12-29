@@ -28,38 +28,67 @@
   <section class="hero" aria-labelledby="thema">
     <img class="photo" fetchpriority="high" src="/images/terrasse.webp" alt="Benedict Schweiger am Laptop auf der Terrasse" width="1920" height="1080">
     <video class="film" data-src="/images/arbeit.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
-    <header><span class="mark">Benedict Schweiger</span><span class="brand">Junto 27</span></header>
-    <div class="intro">
-      <div class="eyebrow">Workshop für Führungskräfte <span>90 Minuten</span></div>
-      <h1 id="thema">2027 bewusster führen <em>und das Beste aus<br> deinem Team herausholen</em></h1>
-      <p>Ein schriftlicher Plan für dein nächstes Teamgespräch</p>
-      <a class="jump" href="#warteliste">Zur Warteliste <span aria-hidden="true">↓</span></a>
-    </div>
-    <button type="button" class="film-toggle" hidden aria-label="Hintergrundvideo abspielen">
+    <header><span class="mark">Benedict Schweiger</span><a class="toplink" href="#warteliste">Warteliste ↗</a></header>
+<div class="intro">
+<div class="eyebrow">Leadership-Workshop 2027 <span>90 Minuten</span></div>
+<h1 id="thema">Mehr Verantwortung<br>für dich. <em>Mehr Eigenverantwortung<br>im Team.</em></h1>
+<p>Finde heraus, wo dein Team dich braucht und welche Entscheidungen du abgeben kannst.</p>
+<a class="jump" href="#check">Meinen nächsten Schritt finden <span aria-hidden="true">↓</span></a></div>    <button type="button" class="film-toggle" hidden aria-label="Hintergrundvideo abspielen">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path class="play" d="M5 2.5 17 10 5 17.5Z"/>
         <path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/>
       </svg>
     </button>
-  </section>
-  <div class="details">
-    <section class="result" aria-labelledby="plan">
-      <div class="eyebrow">Fünf Führungsfehler <span>Übung an einer Aufgabe aus deinem Team</span></div>
-      <h2 id="plan">Deinen Führungsstil aktiv prägen</h2>
-      <ul>{{ range .Params.topics }}
-        <li><strong>{{ .label }}</strong><span>{{ .detail }}</span></li>{{ end }}
-      </ul>
-    </section>
+</section>
+<section id="check" class="light"><div class="wrap">
+<div class="eyebrow">Die 5 Bausteine <span>Selbstcheck</span></div>
+<h2>Was bremst dein Team gerade?</h2>
+<div class="spread"><div class="options">
+  {{ range $i, $t := .Params.topics }}
+    <button class="case" aria-controls="lesson{{ add $i 1 }}" aria-expanded="false" type="button"><small>0{{ add $i 1 }}</small>{{ $t.symptom }}<span aria-hidden="true">↗</span></button>
+  {{ end }}
+</div>
+<div class="answer"><div class="starter"><div class="eyebrow">Dein Einstieg</div><h3>Eine Situation auswählen</h3><p>Direkt zur passenden Übung und einer Frage für dein nächstes Teamgespräch.</p><small>Ohne E-Mail-Adresse</small></div>
+  {{ range $i, $t := .Params.topics }}
+    <article class="lesson" id="lesson{{ add $i 1 }}" hidden tabindex="-1">
+      <div class="eyebrow">Baustein 0{{ add $i 1 }} / 05</div>
+      <h3>{{ $t.label }}</h3><b>{{ $t.focus }}</b>
+      <p>{{ $t.action }}</p>
+      <blockquote>{{ $t.prompt }}</blockquote>
+      <a href="#warteliste">Zur Warteliste <span>↓</span></a>
+    </article>
+  {{ end }}
+<button class="again" type="button" hidden>← Andere Situation wählen</button></div></div>
+</div></section>
+<section class="wrap host spread"><figure><img src="/images/zuhoeren.webp" alt="Benedict im Videogespräch auf der Terrasse"></figure>
+<div class="bio"><div class="eyebrow">Dein Gastgeber</div><h2>Benedict Schweiger</h2><div class="role">CMO · Unternehmer · Berater</div>
+<small>2020</small><blockquote>„Ich habe alles selber gemacht, von der Strategie bis zum Schneiden der YouTube-Videos.“</blockquote>
+<small>Heute</small><blockquote>„Ich sehe mich dann vor allem als Coach und Sparringspartner. Ich gucke mir die Entwicklung der Zahlen an und wenn wir nicht auf dem richtigen Weg sind, stecken wir die Köpfe zusammen und überlegen, was wir anders machen können.“</blockquote></div></section>
+<section class="wrap finish spread"><div><div class="eyebrow">Workshop 2027 <span>90 Minuten</span></div><h2>Dein nächster Schritt als Führungskraft</h2>
+<ol class="agenda"><li><small>01</small><div><b>Dein Fall</b>Eine konkrete Situation aus deinem Führungsalltag</div></li>
+<li><small>02</small><div><b>Dein Anteil</b>Der eigene Führungsstil unter Druck</div></li>
+<li><small>03</small><div><b>Dein nächster Versuch</b>Eine Veränderung für die kommende Woche und ein Zeichen, an dem du ihre Wirkung erkennst</div></li></ol></div>
   <section class="signup" id="warteliste" tabindex="-1" aria-labelledby="heading">
     <h2 id="heading">Warteliste</h2>
-    <p>Unverbindlich · Keine Buchung · Kein Newsletter</p>
+    <p>Einmalige E-Mail mit Termin und Preis · Keine Buchung · Kein Newsletter</p>
+    <details id="profile" hidden>
+      <summary>3 freiwillige Angaben zu deinem Team</summary>
+      {{ range $i, $q := .Params.questions }}
+      <div class="step" data-field="{{ $q.key }}">
+        <h3 id="q{{ $i }}" tabindex="-1">{{ $q.question }}</h3>
+        <div class="answers" role="group" aria-labelledby="q{{ $i }}">{{ range $q.options }}
+          <button type="button" value="{{ index . 0 }}">{{ index . 1 }}</button>{{ end }}
+        </div>
+      </div>{{ end }}
+    </details>
+    <p id="partial" hidden>Unvollständige Angaben · Anmeldung ohne Profil</p>
     <form method="post" id="j27-form" hidden>
       <label for="email">E-Mail-Adresse</label>
       <input id="email" type="email" name="email" autocomplete="email" required maxlength="254">
       <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
       <label class="consent">
         <input type="checkbox" name="consent" value="j27-interest-v1" required>
-        <span>Einwilligung zur einmaligen E-Mail mit Termin und Preis sowie zur Speicherung und Auswertung meiner Angaben für die Workshopplanung · <a href="/datenschutz/#workshop" target="_blank" rel="noopener">Jederzeit widerrufbar</a></span>
+        <span>Einwilligung zur einmaligen E-Mail mit Termin und Preis sowie zur Speicherung und Auswertung meiner Angaben für die Workshopplanung <span id="with-quiz" hidden>(inklusive meiner freiwilligen Profilangaben)</span> · <a href="/datenschutz/#workshop" target="_blank" rel="noopener">Jederzeit widerrufbar</a></span>
       </label>
       <button type="submit">Auf die Warteliste <span aria-hidden="true">→</span></button>
       <p id="j27-error" role="alert" hidden>Eintrag fehlgeschlagen · E-Mail-Adresse prüfen und erneut versuchen</p>
@@ -67,7 +96,7 @@
     <noscript>JavaScript für die Anmeldung erforderlich</noscript>
     <p id="j27-success" tabindex="-1" role="status" hidden>Eintrag bestätigt · Termin und Preis per E-Mail</p>
   </section>
-  </div>
+</section>
 </main>
 <div id="measurement-choice"></div>
 <footer id="links"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></footer>

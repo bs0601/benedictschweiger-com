@@ -19,6 +19,7 @@ module:
         - "css/kanal.css"
         - "js/messung.js"
         - "images/terrasse.webp"
+        - "images/zuhoeren.webp"
         - "images/arbeit.mp4"
         - "images/kueste.webp"
         # Separate applications on the same domain

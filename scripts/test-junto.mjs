@@ -26,6 +26,7 @@ global.fetch=async(url,{body,headers})=>{
   if(url.endsWith('lists/99'))return Response.json({id:99,name});
   assert.equal(url,'https://api.brevo.com/v3/contacts');
   assert.deepEqual(JSON.parse(body).listIds,[99]);
+  assert.deepEqual(Object.keys(JSON.parse(body)).sort(),['email','listIds','updateEnabled']);
   calls++;if(!up)throw Error(); return new Response(null,{status:204});
 };
 assert.equal((await req({op:'export'},{'x-j27-signature':'bad'})).status,403);
@@ -55,3 +56,18 @@ const record=JSON.parse(Buffer.concat([d.update(buf('data').subarray(0,-16)),d.f
 assert.equal(record.email,email);assert.deepEqual(record.source,{});
 assert.equal(calls,2);
 console.log('PASS Junto 27: isolated list, signature, encryption, consent, idempotency, Brevo outage and retry.');
+
+for (const profile of [
+  {leadership:'yes'}, {leadership:'yes',team:'11-20'}, {leadership:'no',team:'1-5'},
+  {leadership:'no',experience:'8+'}, {experience:'1-3'}, {leadership:'wrong'},
+  {leadership:'yes',team:'16+',experience:'1-3'}, {leadership:'yes',team:'1-5',experience:'bad'}
+]) assert.equal((await req({...lead,...profile})).status,400);
+for(const team of ['1-5','6-10','11-20','21+']){
+  for(const experience of ['<1','1-3','4-8','8+']){
+    const input={email:'quiz'+calls+'@example.invalid',consent:lead.consent,leadership:'yes',team,experience};
+    assert.equal((await (await req(input)).json()).created,true);
+  }
+}
+assert.equal((await (await req({email:'no@example.invalid',consent:lead.consent,leadership:'no'})).json()).created,true);
+assert.equal(calls,19);
+console.log('PASS: 16 profiles, non-leader and invalid combinations');

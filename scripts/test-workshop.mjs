@@ -34,6 +34,8 @@ for (const width of [390,1440,320,850]){
     if(width===850 && request.resourceType()==='image')return route.abort();
     if(u.pathname==='/.netlify/functions/junto-interest'){
       count++;
+      const data=request.postDataJSON();
+      assert.ok(Object.keys(data).every(k=>['email','website','consent','measurement','source','leadership','team','experience'].includes(k)));
       const res=await handle(new Request(u,{method:'POST',body:request.postData(),headers:request.headers()}),{},{
         get:()=>null,setJSON:(k,v,opt)=>{
           if(store.has(k)&&opt?.onlyIfNew)return {modified:false};
@@ -70,6 +72,52 @@ for (const width of [390,1440,320,850]){
     assert.equal(await p.locator('form').count(),1);
     assert.deepEqual(await events(),consent?['PageView','ViewContent']:[]);
     if(i<3&&[1440,390].includes(width))await p.screenshot({path:'/tmp/j27-'+lane+'-'+width+'.png',fullPage:true});
+    const pick=async (key,value)=>p.locator('[data-field="'+key+'"] button[value="'+value+'"]').click();
+    let expected={};
+    const before=await events();
+    const profile=p.locator('#profile');
+    if(i===0){
+      await p.locator('.jump').click();
+      assert.equal(new URL(p.url()).hash,'#check');
+      for(let n=1;n<=5;n++){
+        const option=p.locator('[aria-controls="lesson'+n+'"]');
+        await option.click();
+        assert.equal(await option.getAttribute('aria-expanded'),'true');
+        assert.equal(await p.locator('.lesson:visible').count(),1);
+        assert.ok(await p.locator('#lesson'+n+' blockquote').isVisible());
+        await fits();
+        if(n===5) await p.locator('#lesson5 a').click();
+        else await p.locator('.again').click();
+      }
+      assert.equal(new URL(p.url()).hash,'#warteliste');
+    }
+    if(i!==2)await profile.locator('summary').click();
+    if(i===0){
+      await pick('leadership','yes');
+      await pick('team','6-10');
+      await pick('team','11-20');
+      await p.locator('[name=consent]').check();
+      await pick('experience','4-8');
+      assert.equal(await p.locator('[name=consent]').isChecked(),false);
+      expected={leadership:'yes',team:'11-20',experience:'4-8'};
+    } else if(i===1){
+      await pick('leadership','yes');
+      await pick('team','6-10');
+      await pick('leadership','no');
+      assert.ok(!await p.locator('[data-field="team"]').isVisible());
+      assert.equal(await profile.locator('[aria-pressed=true]').count(),1);
+      expected={leadership:'no'};
+    } else if(i===3){
+      await pick('leadership','yes');
+      await pick('team','21+');
+      await pick('team','21+');
+      assert.equal(await profile.locator('[aria-pressed=true]').count(),1);
+      assert.ok(await p.locator('#partial').isVisible());
+    }
+    assert.equal(count,i);
+    await fits();
+    assert.deepEqual(await events(),before);
+    assert.equal(await p.locator('#with-quiz').isVisible(),i<2);
     const f=p.locator('form');
     await f.locator('[name=email]').fill('demo'+width+'-'+(i%3)+'@example.invalid');
     await f.locator('button').click();
@@ -82,7 +130,8 @@ for (const width of [390,1440,320,850]){
     if(i<3){
       assert.equal(record.source.lane,consent?lane:undefined);
       assert.equal(record.source.utm_content,consent&&i!==2?ad:undefined);
-      assert.deepEqual(record.profile,{});
+      assert.deepEqual(record.profile,expected);
+      assert.ok(!(await profile.isVisible()));
       if(!consent)assert.deepEqual(record.source,{});
     }
     assert.equal((await events()).includes('Lead'),consent&&i===0);
